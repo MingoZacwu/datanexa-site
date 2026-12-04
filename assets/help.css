@@ -66,7 +66,7 @@ body.docs-page { background: var(--bg); }
   background: transparent; pointer-events: none;
 }
 .docs-progress i {
-  display: block; height: 100%; width: 0%;
+  display: block; height: 100%; width: 0;
   background: linear-gradient(90deg, #2563eb, #0ea5e9 60%, #7c3aed);
   box-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
   transition: width 0.08s linear;
@@ -79,29 +79,7 @@ body.docs-page { background: var(--bg); }
   overflow: hidden;
 }
 
-.docs-hero::before {
-  content: "";
-  position: absolute; inset: 0 0 auto;
-  height: 420px;
-  background:
-    radial-gradient(ellipse 60% 80% at 18% 0%, var(--glow-a), transparent 70%),
-    radial-gradient(ellipse 50% 70% at 88% 8%, var(--glow-b), transparent 72%);
-  pointer-events: none;
-}
-
-/* 极细网格底纹，只在头图区出现 */
-.docs-hero::after {
-  content: "";
-  position: absolute; inset: 0 0 auto;
-  height: 420px;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 90% at 50% 0%, #000 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 0%, #000 20%, transparent 78%);
-  pointer-events: none;
-}
+/* 头图区不再叠第二层网格，沿用全站共享的 .bg-grid，避免网格线颜色偏深 */
 
 .docs-hero-inner { position: relative; z-index: 1; }
 
@@ -364,11 +342,13 @@ body.docs-page { background: var(--bg); }
   top: 86px;
   align-self: start;
   max-height: calc(100vh - 110px);
-  max-height: calc(100dvh - 110px);
   display: flex; flex-direction: column;
   gap: 14px;
   padding-right: 4px;
   padding-bottom: 4px;
+}
+@supports (height: 100dvh) {
+  .docs-side { max-height: calc(100dvh - 110px); }
 }
 .docs-side-toggle { display: none; }
 
@@ -1159,7 +1139,7 @@ kbd {
 
 /* 打印：保留正文与截图位，隐藏导航 */
 @media print {
-  .nav, .docs-side, .docs-hero::before, .docs-hero::after,
+  .nav, .docs-side,
   .docs-search, .docs-quick, .docs-top, .docs-progress, .footer,
   .docs-search-fab, .docs-search-modal { display: none !important; }
   .docs-hero { padding: 0 0 12px; }
@@ -1173,10 +1153,4 @@ kbd {
 /* 窗口较矮时优先保证目录完整可见 */
 @media (min-width: 901px) and (max-height: 760px) {
   .docs-side-card { display: none; }
-}
-
-/* 小屏 Hero 更矮：搜索展开时放开裁剪后，避免背景网格压到正文 */
-@media (max-width: 900px) {
-  .docs-hero::before,
-  .docs-hero::after { height: 300px; }
 }

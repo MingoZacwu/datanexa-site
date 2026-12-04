@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DataNexa 帮助文档</title>
-  <meta name="description" content="DataNexa 官方帮助文档：安装、数据库连接、JDBC、MCP 服务与 Agent 接入、七个 MCP 工具、访问控制、审计日志和设置的操作说明与排错方法。">
-  <meta name="keywords" content="DataNexa, 帮助文档, MCP, 数据库连接, SQLite, MySQL, PostgreSQL, JDBC, Agent 接入, 访问控制, 审计日志">
+  <meta name="description" content="DataNexa 官方帮助文档：安装、数据库连接、JDBC、MCP 服务与 Agent 接入、十个 MCP 工具、访问控制、受控写入、审计日志和设置的操作说明与排错方法。">
+  <meta name="keywords" content="DataNexa, 帮助文档, MCP, 数据库连接, SQLite, MySQL, PostgreSQL, JDBC, Agent 接入, 访问控制, 受控写入, 审计日志">
   <meta name="author" content="Zachary Wu">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="light dark">
@@ -17,10 +17,10 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="DataNexa">
   <meta property="og:title" content="DataNexa 帮助文档">
-  <meta property="og:description" content="安装、数据库连接、JDBC、MCP 服务与 Agent 接入、七个 MCP 工具、访问控制、审计日志和设置的操作说明与排错方法。">
+  <meta property="og:description" content="安装、数据库连接、JDBC、MCP 服务与 Agent 接入、十个 MCP 工具、访问控制、受控写入、审计日志和设置的操作说明与排错方法。">
   <meta property="og:url" content="https://mingozacwu.github.io/datanexa-site/help.html">
   <meta property="og:image" content="https://mingozacwu.github.io/datanexa-site/assets/logo.png">
-  <meta property="og:image:alt" content="DataNexa — 本地只读数据库 MCP 网关">
+  <meta property="og:image:alt" content="DataNexa — 本地数据库 MCP 网关">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta property="og:locale" content="zh_CN">
@@ -29,9 +29,9 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="DataNexa 帮助文档">
-  <meta name="twitter:description" content="安装、数据库连接、JDBC、MCP 服务与 Agent 接入、七个 MCP 工具、访问控制、审计日志和设置的操作说明与排错方法。">
+  <meta name="twitter:description" content="安装、数据库连接、JDBC、MCP 服务与 Agent 接入、十个 MCP 工具、访问控制、受控写入、审计日志和设置的操作说明与排错方法。">
   <meta name="twitter:image" content="https://mingozacwu.github.io/datanexa-site/assets/logo.png">
-  <meta name="twitter:image:alt" content="DataNexa — 本地只读数据库 MCP 网关">
+  <meta name="twitter:image:alt" content="DataNexa — 本地数据库 MCP 网关">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" href="assets/icon.png">
@@ -145,7 +145,7 @@
               <div class="docs-search-results" id="docSearchResults" role="listbox" aria-label="搜索结果" hidden></div>
             </div>
             <div class="docs-meta">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg><span data-i18n="doc.hero.updated">上次更新：<b>2026-10</b></span></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg><span data-i18n="doc.hero.updated">上次更新：<b>2026-12</b></span></span>
             </div>
           </div>
 
@@ -155,6 +155,7 @@
               <li><a href="#start"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.install">安装与首次启动</span></a></li>
               <li><a href="#quickstart"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.connect">四步接入 Agent</span></a></li>
               <li><a href="#connections"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.db">配置数据库连接</span></a></li>
+              <li><a href="#write"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.write">配置受控写入</span></a></li>
               <li><a href="#tools"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.tools">MCP 工具速查</span></a></li>
               <li><a href="#faq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span data-i18n="doc.quick.faq">常见问题排查</span></a></li>
             </ul>
@@ -187,6 +188,7 @@
             <a href="#jdbc" data-i18n="doc.nav.jdbc">JDBC 支持</a>
             <a href="#service" data-i18n="doc.nav.service">MCP 服务与接入</a>
             <a href="#access" data-i18n="doc.nav.access">访问控制</a>
+            <a href="#write" data-i18n="doc.nav.write">受控写入</a>
           </div>
           <div class="doc-nav-group">
             <span class="doc-nav-title" data-i18n="doc.nav.group.reference">参考</span>
@@ -217,12 +219,8 @@
         <section class="doc-section" id="start">
           <div class="doc-chapter"><span>01</span><span data-i18n="doc.ch.start">开始使用</span></div>
           <h2><span data-i18n="doc.start.title">第一次打开 DataNexa</span><a class="doc-anchor" href="#start" aria-label="链接到本节">#</a></h2>
-          <p class="doc-lead" data-i18n="doc.start.lead">DataNexa 是一个运行在你本机的数据库 MCP 网关。它把 SQLite、MySQL、PostgreSQL 以及通过 JDBC 接入的数据库，统一成一份 MCP 服务提供给 AI Agent，并在查询到达数据库之前完成只读校验、资源限制与审计记录。</p>
+          <p class="doc-lead" data-i18n="doc.start.lead">DataNexa 是一个运行在你本机的数据库 MCP 网关。它把 SQLite、MySQL、PostgreSQL 以及通过 JDBC 接入的数据库，统一成一份 MCP 服务提供给 AI Agent；常规数据访问走只读策略、资源限制与审计，原生数据库还可选用受控写入，由本机用户逐次审批。</p>
 
-          <div class="doc-tldr">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-            <div><b data-i18n="doc.start.tldrLabel">要点：</b><span data-i18n="doc.start.tldr">Agent 不再直连数据库，而是连到 DataNexa；DataNexa 只放行只读查询，并留下每一条调用记录。</span></div>
-          </div>
 
           <h3 class="doc-h3" data-i18n="doc.start.installTitle">安装与首次启动</h3>
           <ol>
@@ -272,8 +270,8 @@
         <!-- 02 界面导览 -->
         <section class="doc-section" id="interface">
           <div class="doc-chapter"><span>02</span><span data-i18n="doc.ch.interface">界面导览</span></div>
-          <h2><span data-i18n="doc.interface.title">六个页面分别做什么</span><a class="doc-anchor" href="#interface" aria-label="链接到本节">#</a></h2>
-          <p class="doc-lead" data-i18n="doc.interface.lead">DataNexa 的左侧导航固定为六项：概览、数据库连接、工具、访问控制、审计日志、设置。日常使用基本沿着这条路径：先在「数据库连接」里准备数据源，再到「概览」启动服务，最后把配置交给 Agent。</p>
+          <h2><span data-i18n="doc.interface.title">七个页面分别做什么</span><a class="doc-anchor" href="#interface" aria-label="链接到本节">#</a></h2>
+          <p class="doc-lead" data-i18n="doc.interface.lead">DataNexa 的左侧导航固定为七项：概览、数据库连接、工具、访问控制、受控写入、审计日志、设置。日常使用基本沿着这条路径：先准备数据源与权限，再到「概览」启动服务，最后把配置交给 Agent。</p>
 
           <div class="doc-table-wrap">
             <div class="doc-table-scroll">
@@ -284,8 +282,9 @@
                 <tbody>
                   <tr><td><span data-i18n="doc.nav.overview">概览</span></td><td data-i18n="doc.interface.r1">看服务状态与近 24 小时调用，启动/停止服务，复制接入配置，处理首次使用的引导。</td><td><a href="#service" data-i18n="doc.interface.link1">MCP 服务与接入</a></td></tr>
                   <tr><td><span data-i18n="doc.nav.connections">数据库连接</span></td><td data-i18n="doc.interface.r2">新增、编辑、启停连接，测试与诊断，紧急断连，导入导出。</td><td><a href="#connections" data-i18n="doc.interface.link2">数据库连接</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.tools">工具</span></td><td data-i18n="doc.interface.r3">逐个开关 7 件 MCP 工具，控制 Agent 能看见、能调用的能力。</td><td><a href="#tools" data-i18n="doc.interface.link3">MCP 工具参考</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.tools">工具</span></td><td data-i18n="doc.interface.r3">开关十个 MCP 工具，控制 Agent 能看见、能调用的能力。</td><td><a href="#tools" data-i18n="doc.interface.link3">MCP 工具参考</a></td></tr>
                   <tr><td><span data-i18n="doc.nav.access">访问控制</span></td><td data-i18n="doc.interface.r4">创建命名令牌，为不同 Agent 分配不同的数据库与工具权限。</td><td><a href="#access" data-i18n="doc.interface.link4">访问控制</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.write">受控写入</span></td><td data-i18n="doc.interface.write">为连接和令牌设置写入范围，查看待审批请求。</td><td><a href="#write" data-i18n="doc.nav.write">受控写入</a></td></tr>
                   <tr><td><span data-i18n="doc.nav.audit">审计日志</span></td><td data-i18n="doc.interface.r5">按时间、工具、连接、状态筛选调用记录，查看 SQL 与结果详情。</td><td><a href="#audit" data-i18n="doc.interface.link5">审计日志</a></td></tr>
                   <tr><td><span data-i18n="doc.nav.settings">设置</span></td><td data-i18n="doc.interface.r6">外观、语言、服务策略、审计保留、JDBC 驱动与运行时、存储与更新。</td><td><a href="#settings" data-i18n="doc.interface.link6">设置</a></td></tr>
                 </tbody>
@@ -297,12 +296,12 @@
             <div class="shot-frame" style="--shot-ratio: 891 / 1687">
               <div class="shot-placeholder" aria-hidden="true">
                 <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
-                <span class="shot-label">截图占位 · 02</span>
-                <code class="shot-name">02-sidebar-navigation.png</code>
-                <span class="shot-desc">左侧导航栏特写：六个菜单项、底部服务状态与主题切换。</span>
-                <span class="shot-size">建议 720 × 1000 · PNG · 深色主题</span>
+                <span class="shot-label" data-i18n="doc.interface.shotLabel">截图占位 · 22</span>
+                <code class="shot-name">22-sidebar-navigation.png</code>
+                <span class="shot-desc" data-i18n="doc.interface.shotDesc">左侧导航栏特写：七个菜单项、底部服务状态与主题切换。</span>
+                <span class="shot-size" data-i18n="doc.interface.shotSize">建议 720 × 1000 · PNG · 深色主题</span>
               </div>
-              <img src="assets/help/02-sidebar-navigation.png" alt="DataNexa 左侧导航栏，包含概览、数据库连接、工具、访问控制、审计日志与设置" loading="lazy" decoding="async">
+              <img src="assets/help/02-sidebar-navigation.png" alt="DataNexa 左侧导航栏，包含概览、数据库连接、工具、访问控制、受控写入、审计日志与设置" loading="lazy" decoding="async">
             </div>
             <figcaption><span class="shot-num">图 2-1</span><span data-i18n="doc.fig.sidebar">左侧导航是唯一的全局入口，底部会一直显示服务状态。</span></figcaption>
           </figure>
@@ -379,10 +378,6 @@
   <h2><span data-i18n="doc.connections.title">添加数据库连接</span><a class="doc-anchor" href="#connections" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.connections.lead">这一章说明一条连接怎么建、怎么测、怎么停，以及密码最后落在哪里。做完之后你会得到一条「能连、能查、能停」的只读连接，后面的 MCP 服务与 Agent 才有数据可用。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.connections.tldrLabel">要点：</b><span data-i18n="doc.connections.tldr">连接是「名称 + 类型 + 地址 + 凭证引用 + 限额」的一条配置；元数据写进配置文件的 TOML，密码只进本机凭证库。只读由 DataNexa 在 SQL 策略和数据库会话两层强制，不需要在数据库里改任何设置。</span></div>
-  </div>
 
   <h3 class="doc-h3" id="conn-list" data-i18n="doc.connections.listTitle">连接列表与右侧检查器</h3>
   <p data-i18n="doc.connections.listP1">「数据库连接」页面分两栏：左边是全部连接，右边是当前选中连接的明细。每条记录显示数据库图标、名称、状态标签和一行地址摘要：SQLite 显示数据库文件，MySQL 与 PostgreSQL 显示 <code>host:port</code>，JDBC 显示 JDBC URL。</p>
@@ -494,7 +489,7 @@
 
   <div class="callout callout-tip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.readonlyTitle">建议使用数据库只读账号</span><span data-i18n="doc.connections.readonlyText">DataNexa 会在 SQL 策略和数据库会话两层限制读写，但这两层都是「软件层」。给 Agent 用的账号建议在数据库里就只授予 <code>SELECT</code>，这样即使某一层被绕过，数据库仍然会拒绝写入。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.writeNoteTitle">只读连接的可选扩展</span><span data-i18n="doc.connections.writeNote">数据库连接默认保持只读使用。只有明确启用「受控写入」并为目标表、令牌和操作授权后，才会开放有限写入；普通 SQL 工具仍然拒绝写操作。未启用时，数据库账号建议只授予 <code>SELECT</code>。</span></div>
   </div>
 
   <h3 class="doc-h3" id="conn-test" data-i18n="doc.connections.testTitle">「测试连接」与「诊断连接」的区别</h3>
@@ -550,10 +545,6 @@
   <h2><span data-i18n="doc.jdbc.title">通过 JDBC 连接其他数据库</span><a class="doc-anchor" href="#jdbc" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.jdbc.lead">SQLite、MySQL、PostgreSQL 之外，DataNexa 可以借 JDBC 驱动连到更多数据库。这一章讲清楚三件事的先后关系——Java 运行时、驱动 Bundle、连接，以及这项能力在哪里会失效。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.jdbc.tldrLabel">要点：</b><span data-i18n="doc.jdbc.tldr">JDBC 是通用通道，不是通用保证：驱动来自 Maven 或本地 JAR，打包成不可变的 Bundle；只读与超时是 DataNexa 自己兜底的，未知方言下这层保护会变薄，所以生产库请配只读账号。</span></div>
-  </div>
 
   <h3 class="doc-h3" id="jdbc-why" data-i18n="doc.jdbc.whyTitle">JDBC 支持的范围与限制</h3>
   <p data-i18n="doc.jdbc.whyP1">原生连接只覆盖三种数据库，且每种都做了针对性适配。其他数据库（例如各类国产库、ClickHouse、Hive、Oracle 等）没有一个统一的协议，只能借 JDBC 驱动去连。设置页把这一项标成「JDBC 支持」，标签上带一个「预览」角标，意思是功能可用但还在演进。</p>
@@ -693,10 +684,6 @@
   <h2><span data-i18n="doc.service.title">启动 MCP 服务并接入 Agent</span><a class="doc-anchor" href="#service" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.service.lead">这一章说明 MCP 服务怎么启动、端点长什么样、鉴权如何开启，以及「复制接入配置」到底生成了什么。照着走一遍，你的 Agent 就能通过本机地址访问已启用的只读连接。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.service.tldrLabel">要点：</b><span data-i18n="doc.service.tldr">服务只监听本机，用一个固定的 <code>/mcp</code> 端点接收 JSON-RPC 请求；默认要求 Bearer 密钥，复制的接入配置是一份通用的 MCP 客户端配置。</span></div>
-  </div>
 
   <h3 class="doc-h3" id="svc-lifecycle" data-i18n="doc.service.lifeTitle">服务生命周期</h3>
   <p data-i18n="doc.service.lifeP1">入口在概览页顶部的状态卡。按钮在「启动服务」与「停止服务」之间切换，同一张卡片上还显示已启用的连接数、已启用的工具数和近 24 小时调用次数。侧边栏底部始终显示服务状态与端口，任何页面都能看到。</p>
@@ -871,10 +858,6 @@
   <h2><span data-i18n="doc.access.title">创建和管理访问令牌</span><a class="doc-anchor" href="#access" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.access.lead">访问控制把同一个本地服务的权限拆成多个命名令牌：每个 Agent 用自己的密钥，只能看到被允许的连接与工具。这一章讲清楚令牌怎么建、密钥什么时候失效，以及熔断之后怎么恢复。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.access.tldrLabel">要点：</b><span data-i18n="doc.access.tldr">令牌只做减法：新令牌默认能用所有已启用的连接和工具，你关掉哪一项，这个 Agent 就少哪一项；停用、轮换、删除都会让旧密钥立刻失效。</span></div>
-  </div>
 
   <h3 class="doc-h3" id="acl-prereq" data-i18n="doc.access.preTitle">前提：先开启 Bearer</h3>
   <p data-i18n="doc.access.preP1">访问控制依赖 Bearer 鉴权。开启 Bearer 时，请求先由密钥识别出令牌身份，再按令牌的权限过滤数据库和工具；关闭 Bearer 时，请求没有身份，令牌也就无从约束。</p>
@@ -1043,25 +1026,148 @@
   </div>
 </section>
 
-        <!-- 08 MCP 工具参考 -->
-<section class="doc-section" id="tools">
-  <div class="doc-chapter"><span>08</span><span data-i18n="doc.ch.tools">MCP 工具参考</span></div>
-  <h2><span data-i18n="doc.tools.title">七个工具的参数与用法</span><a class="doc-anchor" href="#tools" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.tools.lead">Agent 能做什么，取决于你开放了哪些工具。这一章逐个说明七个工具的用途、参数、返回和限制，以及只读策略在它们背后如何生效。</p>
+        <!-- 08 受控写入 -->
+<section class="doc-section" id="write">
+  <div class="doc-chapter"><span>08</span><span data-i18n="doc.ch.write">受控写入</span></div>
+  <h2><span data-i18n="doc.write.title">Agent 提交修改，你在 DataNexa 确认</span><a class="doc-anchor" href="#write" aria-label="链接到本节">#</a></h2>
+  <p class="doc-lead" data-i18n="doc.write.lead">DataNexa 0.9 加入了受控写入（预览功能）。Agent 可以请求新增、修改或删除一条记录，但不能直接提交 SQL。每次请求都会在 DataNexa 打开确认窗口；你点「批准」后才会执行。原来的 SQL 查询仍然只能读取数据。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.tools.tldrLabel">要点：</b><span data-i18n="doc.tools.tldr">先用结构发现工具看清有什么，再用只读查询取数；所有语句在到达数据库前都要经过同一套只读策略。</span></div>
+
+  <h3 class="doc-h3" data-i18n="doc.write.gatesTitle">使用前先打开这些设置</h3>
+  <p data-i18n="doc.write.prereq">在「访问控制」页点击「开启 Bearer 密钥」，让 DataNexa 通过访问令牌识别 Agent。受控写入支持 SQLite、MySQL 和 PostgreSQL；JDBC 暂不支持。</p>
+  <div class="doc-table-wrap">
+    <div class="doc-table-scroll">
+      <table class="doc-table">
+        <thead><tr><th data-i18n="doc.write.gateTh1">需要设置的项目</th><th data-i18n="doc.write.gateTh2">怎么设置</th><th data-i18n="doc.write.gateTh3">初始状态</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="doc.write.gate1a">受控写入总开关</td><td data-i18n="doc.write.gate1b">可在「工具」页或「受控写入」页顶部操作。这是同一个开关，两处状态会同步，任选一处打开即可。打开后，Agent 才能查看可写表、提交修改请求和查询结果。</td><td data-i18n="doc.write.gate1c">关闭</td></tr>
+          <tr><td data-i18n="doc.write.gate2a">数据库连接</td><td data-i18n="doc.write.gate2b">在「受控写入」页选中一个已启用的连接，打开「允许此连接申请写入」。</td><td data-i18n="doc.write.gate2c">关闭</td></tr>
+          <tr><td data-i18n="doc.write.gate3a">可写的表</td><td data-i18n="doc.write.gate3b">点击「添加表」并选择要开放的表。列表会说明每张表支持新增、修改、删除中的哪些操作。</td><td data-i18n="doc.write.gate3c">未添加</td></tr>
+          <tr><td data-i18n="doc.write.gate4a">Agent 的访问令牌</td><td data-i18n="doc.write.gate4b">为令牌打开该连接和写入工具的权限，再选择允许新增、修改或删除。</td><td data-i18n="doc.write.gate4c">未授权</td></tr>
+          <tr><td data-i18n="doc.write.gate5a">每次确认</td><td data-i18n="doc.write.gate5b">Agent 每次请求修改数据，都会等你在 DataNexa 窗口检查并点击「批准」。60 秒内未处理会自动拒绝。</td><td data-i18n="doc.write.gate5c">每次都需要</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
+  <h3 class="doc-h3" data-i18n="doc.write.setupTitle">配置步骤</h3>
+  <ol>
+    <li data-i18n="doc.write.setup1">先确认 MySQL 或 PostgreSQL 账号有 <code>SELECT</code>，以及这次需要的 <code>INSERT</code>、<code>UPDATE</code> 或 <code>DELETE</code> 权限，只授予实际需要的权限。使用 SQLite 时，DataNexa 所在系统账号还要能写数据库文件。然后到「访问控制」页点击「开启 Bearer 密钥」，为 Agent 创建一个访问令牌。</li>
+    <li data-i18n="doc.write.setup2">在「工具」页或「受控写入」页顶部任选一处打开受控写入开关。两处开关控制同一项设置，状态会同步；打开后，查看可写表、提交请求和查询结果所需的三个工具也会启用。</li>
+    <li data-i18n="doc.write.setup3">打开「受控写入」页，选择数据库连接，开启「允许此连接申请写入」，再点「添加表」选择需要的表。列表会说明每张表支持哪些操作；有些表不能写时也会显示原因。改动会自动保存，不用再点保存按钮。</li>
+    <li data-i18n="doc.write.setup4">在「令牌授权」区域，给 Agent 使用的令牌选择允许的新增、修改或删除操作。再到「访问控制」确认这个令牌能访问刚才选的连接和受控写入工具。</li>
+    <li data-i18n="doc.write.setup5">让 Agent 先调用 <code>datanexa_list_write_targets</code> 查看可用的表，再提交修改请求。请求会在 DataNexa 打开确认窗口；你批准后，Agent 可以调用 <code>datanexa_get_write_status</code> 查询结果。</li>
+  </ol>
+
+  <figure class="doc-shot">
+    <div class="shot-frame" style="--shot-ratio: 1600 / 1000">
+      <div class="shot-placeholder" aria-hidden="true">
+        <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+        <span class="shot-label" data-i18n="doc.write.shot1Label">截图占位 · 19</span>
+        <code class="shot-name">19-write-center.png</code>
+        <span class="shot-desc" data-i18n="doc.write.shot1Desc">受控写入页：连接开关、可写表及令牌的操作授权。</span>
+        <span class="shot-size" data-i18n="doc.write.shotSize">建议 1600 × 1000 · PNG · 显示已配置的演示连接和令牌</span>
+      </div>
+    </div>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 8-1</span><span data-i18n="doc.write.fig1">在这里选择哪些连接、表和操作可以申请修改。</span></figcaption>
+  </figure>
+
+  <h3 class="doc-h3" data-i18n="doc.write.scopeTitle">可以新增、修改或删除什么</h3>
+  <ul>
+    <li data-i18n="doc.write.scope1"><strong>新增（INSERT）：</strong>添加一条记录。编号、时间等由数据库自动生成的字段可以不填，审批窗口会列出来。</li>
+    <li data-i18n="doc.write.scope2"><strong>修改（UPDATE）：</strong>修改一条记录。必须提供完整主键；不能修改主键，也不能再添加其他筛选条件。</li>
+    <li data-i18n="doc.write.scope3"><strong>删除（DELETE）：</strong>按完整主键删除一条记录。删除提交后，DataNexa 无法撤销。</li>
+    <li data-i18n="doc.write.scope4">只有普通数据表可以写，而且必须有不会为空的主键。视图、没有主键的表、启用了 PostgreSQL 行级安全策略或改写规则的表，以及 MySQL 非 InnoDB 表都不支持。JDBC 连接也不支持。</li>
+    <li data-i18n="doc.write.scope5">有触发器、外键或 CHECK/唯一约束时，页面会给出提示。数据库仍可能拒绝操作；触发器也可能连带修改其他数据。</li>
+  </ul>
+
+  <h3 class="doc-h3" data-i18n="doc.write.approvalTitle">收到请求后怎么确认</h3>
+  <p data-i18n="doc.write.approvalP">确认窗口会显示 Agent 用的数据库连接和访问令牌、要修改的表和记录、字段变化，以及 Agent 填写的修改理由。理由由 Agent 提供，只作参考；请按实际修改内容判断。</p>
+  <ul>
+    <li data-i18n="doc.write.approval1">修改记录时会并排显示修改前后的值；新增时显示将写入的值；删除时显示用来定位记录的主键。</li>
+    <li data-i18n="doc.write.approval2">窗口会标出由数据库自动填写的字段和表的相关提示。展开「SQL 与请求编号」可查看 DataNexa 将执行的语句。</li>
+    <li data-i18n="doc.write.approval3">确认无误后，点「批准插入」「批准更新」或「批准删除」；有疑问就点「拒绝」。每个请求有 60 秒处理时间，过期后会自动拒绝。</li>
+    <li data-i18n="doc.write.approval4">点批准后，DataNexa 会在事务中再次检查记录当前的值。如果你查看期间记录已经变化，这次修改会失败，避免覆盖新数据。</li>
+  </ul>
+
+  <figure class="doc-shot">
+    <div class="shot-frame" style="--shot-ratio: 1200 / 760">
+      <div class="shot-placeholder" aria-hidden="true">
+        <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+        <span class="shot-label" data-i18n="doc.write.shot2Label">截图占位 · 20</span>
+        <code class="shot-name">20-write-approval.png</code>
+        <span class="shot-desc" data-i18n="doc.write.shot2Desc">独立审批窗口：操作类型、请求来源、主键、字段变更、倒计时和批准/拒绝按钮。</span>
+        <span class="shot-size" data-i18n="doc.write.shot2Size">建议 1200 × 760 · PNG · 使用脱敏的演示数据</span>
+      </div>
+    </div>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 8-2</span><span data-i18n="doc.write.fig2">批准前查看要修改的记录和字段。</span></figcaption>
+  </figure>
+
+  <h3 class="doc-h3" data-i18n="doc.write.toolsTitle">Agent 会用到的三个工具</h3>
+  <div class="doc-table-wrap">
+    <div class="doc-table-scroll">
+      <table class="doc-table">
+        <thead><tr><th data-i18n="doc.write.toolTh1">工具</th><th data-i18n="doc.write.toolTh2">用途与主要参数</th></tr></thead>
+        <tbody>
+          <tr><td><code>datanexa_list_write_targets</code></td><td data-i18n="doc.write.toolTargets">必须提供 <code>connection_id</code>。返回这个令牌可以修改的表和 <code>target_id</code>。也可以传入 <code>target_id</code>，查看表支持哪些操作和提示。</td></tr>
+          <tr><td><code>datanexa_submit_write</code></td><td data-i18n="doc.write.toolSubmit">必须提供连接、操作类型、修改理由、防重复提交标识 <code>idempotency_key</code> 和目标（优先用 <code>target_id</code>，也可以提供 <code>schema</code> 与 <code>table</code>）。新增/修改还要提供字段和值（<code>values</code>）；修改/删除还要提供完整主键（<code>primary_key</code>）。不能传 SQL。</td></tr>
+          <tr><td><code>datanexa_get_write_status</code></td><td data-i18n="doc.write.toolStatus">用 <code>request_id</code> 查询请求状态；如果没收到提交回执，可用原来的 <code>connection_id</code> 和 <code>idempotency_key</code> 找回。<code>wait_ms</code> 可设为 0–10000 毫秒，默认不等待。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3 class="doc-h3" data-i18n="doc.write.exampleTitle">更新请求示例</h3>
+  <p data-i18n="doc.write.exampleNote">以下请求仅用演示标识和值说明参数结构；实际请求应使用 <code>datanexa_list_write_targets</code> 返回的目标 ID。</p>
+  <div class="doc-code" data-lang="json">
+<pre><code>{
+  "connection_id": "DEMO_CONNECTION_ID",
+  "operation": "update",
+  "target_id": "DEMO_TARGET_ID",
+  "primary_key": { "item_id": { "type": "text", "value": "DEMO-042" } },
+  "values": { "stock_limit": { "type": "number", "value": "30" } },
+  "idempotency_key": "demo-update-001",
+  "reason": "Update a demo inventory threshold."
+}</code></pre>
+  </div>
+  <p data-i18n="doc.write.valuesNote">字段值会注明类型：文本、布尔值、数字或 <code>null</code>。数字以十进制文本传送，例如 <code>"12.50"</code>，避免金额精度丢失。<code>idempotency_key</code> 用来识别重复请求：同一请求重试时沿用原值；新的修改请求要使用新的值。</p>
+  <p data-i18n="doc.write.asyncNote"><code>datanexa_submit_write</code> 会先返回请求编号，不会等你确认。状态为 <code>pending</code> 时，请在 DataNexa 确认窗口处理请求，然后让 Agent 调用 <code>datanexa_get_write_status</code> 查看结果。等待期间不要再次提交同一请求。</p>
+
+  <h3 class="doc-h3" data-i18n="doc.write.statusTitle">请求结果怎么处理</h3>
+  <div class="doc-table-wrap">
+    <div class="doc-table-scroll">
+      <table class="doc-table">
+        <thead><tr><th data-i18n="doc.write.statusTh1">状态</th><th data-i18n="doc.write.statusTh2">含义与处理</th></tr></thead>
+        <tbody>
+          <tr><td><code>pending</code></td><td data-i18n="doc.write.statusPending">请求正在等你确认。到 DataNexa 确认窗口批准或拒绝后，再查询状态。</td></tr>
+          <tr><td><code>executing</code> / <code>committing</code></td><td data-i18n="doc.write.statusProgress">正在写入或保存结果，请稍后查询，不要重复提交。</td></tr>
+          <tr><td><code>committed</code> / <code>rolled_back</code></td><td data-i18n="doc.write.statusDone">写入已保存 / 已回滚。可查看影响行数和错误信息。</td></tr>
+          <tr><td><code>rejected</code> / <code>cancelled</code> / <code>expired</code></td><td data-i18n="doc.write.statusNoWrite">请求被拒绝、取消或超时，没有修改数据。要重新请求时，用新的 <code>idempotency_key</code>。</td></tr>
+          <tr><td><code>failed</code></td><td data-i18n="doc.write.statusFailed">请求准备或执行失败。先查看错误和审计记录，确认原因后再决定是否重试；重新请求时使用新的 <code>idempotency_key</code>。</td></tr>
+          <tr><td><code>unknown</code></td><td data-i18n="doc.write.statusUnknown">DataNexa 无法确认数据库最后是否完成了修改。先检查那条记录和数据库日志；不要自动重试，也不要换一个键再提交。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="doc-h3" data-i18n="doc.write.auditTitle">写入记录和敏感信息</h3>
+  <p data-i18n="doc.write.auditP">审计日志会记录每次写入的操作、数据表、结果、Agent 填写的理由和 SQL。理由会保存在本机。「设置 → 通用 → 审计日志」里的「脱敏 SQL 字面量」开关默认关闭；关闭时，写入的具体值可能出现在审计详情和 <code>audit.db</code> 中。处理敏感数据时请打开脱敏，也不要把个人信息或机密内容写进修改理由。</p>
+</section>
+
+        <!-- 09 MCP 工具参考 -->
+<section class="doc-section" id="tools">
+  <div class="doc-chapter"><span>09</span><span data-i18n="doc.ch.tools">MCP 工具参考</span></div>
+  <h2><span data-i18n="doc.tools.title">MCP 工具参数与用法</span><a class="doc-anchor" href="#tools" aria-label="链接到本节">#</a></h2>
+  <p class="doc-lead" data-i18n="doc.tools.lead">Agent 能做什么，取决于你开放了哪些工具。本章逐个说明七个结构发现、数据访问和分析工具的参数与限制；三个受控写入工具及其审批流程见「受控写入」一章。</p>
+
+
   <h3 class="doc-h3" data-i18n="doc.tools.overviewTitle">工具总表</h3>
-  <p data-i18n="doc.tools.overviewP">七个工具分为三组，与「工具」页上的分组一致。关闭任意一个工具，Agent 的 <code>tools/list</code> 里就不会再出现它。</p>
+  <p data-i18n="doc.tools.overviewP">十个工具分为四组，与「工具」页上的分组一致。受控写入工具的专门说明见<a href="#write">受控写入</a>。关闭任意一个工具，Agent 的 <code>tools/list</code> 里就不会再出现它。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
         <thead>
-          <tr><th data-i18n="doc.tools.thTool">工具</th><th data-i18n="doc.tools.thGroup">分组</th><th data-i18n="doc.tools.thPurpose">作用</th><th data-i18n="doc.tools.thData">读取业务数据</th></tr>
+          <tr><th data-i18n="doc.tools.thTool">工具</th><th data-i18n="doc.tools.thGroup">分组</th><th data-i18n="doc.tools.thPurpose">作用</th><th data-i18n="doc.tools.thData">读取 / 写入业务数据</th></tr>
         </thead>
         <tbody>
           <tr><td><code>datanexa_list_connections</code><br><span data-i18n="doc.tools.listName">列出连接</span></td><td data-i18n="doc.tools.gDiscovery">结构发现</td><td data-i18n="doc.tools.listP">返回当前启用且被授权的连接清单，不包含密码与完整 DSN。</td><td data-i18n="doc.tools.no">否</td></tr>
@@ -1071,6 +1177,9 @@
           <tr><td><code>datanexa_execute_readonly_sql</code><br><span data-i18n="doc.tools.executeName">执行只读 SQL</span></td><td data-i18n="doc.tools.gAccess">数据访问</td><td data-i18n="doc.tools.executeP">执行一条经过策略校验的只读查询，能力最强，也最需要谨慎开放。</td><td data-i18n="doc.tools.yes">是</td></tr>
           <tr><td><code>datanexa_explain_sql</code><br><span data-i18n="doc.tools.explainName">解释 SQL</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.explainP">返回查询计划，帮助 Agent 分析 SQL，而不是读取业务数据。</td><td data-i18n="doc.tools.no">否</td></tr>
           <tr><td><code>datanexa_policy_check</code><br><span data-i18n="doc.tools.policyName">策略检查</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.policyP">只做静态策略预检，不连接数据库；适合在真正执行前验证一条 SQL。</td><td data-i18n="doc.tools.no">否</td></tr>
+          <tr><td><code>datanexa_list_write_targets</code><br><span data-i18n="doc.write.targetsName">发现可写目标</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeTargetsPurpose">列出该令牌获准写入的表和目标标识。</td><td data-i18n="doc.tools.no">否</td></tr>
+          <tr><td><code>datanexa_submit_write</code><br><span data-i18n="doc.write.submitName">提交写入请求</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeSubmitPurpose">提交单行插入、更新或删除，须经本机用户审批。</td><td data-i18n="doc.tools.write">写入</td></tr>
+          <tr><td><code>datanexa_get_write_status</code><br><span data-i18n="doc.write.statusName">查询写入状态</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeStatusPurpose">查询审批进度和执行结果，不执行写入。</td><td data-i18n="doc.tools.no">否</td></tr>
         </tbody>
       </table>
     </div>
@@ -1080,14 +1189,13 @@
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
       <div class="shot-placeholder" aria-hidden="true">
         <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
-        <span class="shot-label">截图占位 · 13</span>
-        <code class="shot-name">13-tools-grid.png</code>
-        <span class="shot-desc">工具页全貌：三个分组、七张工具卡与开关，顶部显示已启用数量。</span>
-        <span class="shot-size">建议 1600 × 1000 · PNG · 深色主题</span>
+        <span class="shot-label" data-i18n="doc.tools.shotLabel">截图占位 · 21</span>
+        <code class="shot-name">21-tools-grid.png</code>
+        <span class="shot-desc" data-i18n="doc.tools.shotDesc">工具页全貌：四个分组、十张工具卡与开关，顶部显示已启用数量。</span>
+        <span class="shot-size" data-i18n="doc.tools.shotSize">建议 1600 × 1000 · PNG · 深色主题</span>
       </div>
-      <img src="assets/help/13-tools-grid.png" alt="DataNexa 工具页，按结构发现、数据访问、分析与策略分组展示七个 MCP 工具" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 8-1</span><span data-i18n="doc.fig.toolsGrid">工具页是全局的能力开关入口，分组与这里的工具总表一一对应。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 9-1</span><span data-i18n="doc.fig.toolsGrid">工具页是全局的能力开关入口，分组与这里的工具总表一一对应。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.tools.discoveryTitle">结构发现：先看清有什么</h3>
@@ -1332,7 +1440,7 @@
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.tools.policyTitle">只读策略会拦下什么</h3>
-  <p data-i18n="doc.tools.policyP1">凡是让 Agent 自己写 SQL 的入口，都走同一套策略引擎：执行只读查询、解释 SQL，以及在执行前做静态预检。引擎先按方言把语句解析成语法树，再逐条检查，判断依据是语句结构而不是字符串匹配，所以注释或字符串字面量里出现的关键词不会造成误判。用结构化参数传表名的工具不经过这套解析，它们只拼出一条固定的 <code>SELECT</code>，并按标识符白名单校验表名。</p>
+  <p data-i18n="doc.tools.policyP1">只读 SQL、查询计划和策略预检会经过同一套只读策略引擎：引擎按连接方言解析 SQL 并检查语句结构。受控写入走独立工具，只接受结构化字段和值，限制为获准表上的单行操作，并要求本机用户审批；它不接受 Agent 自行编写的 SQL。</p>
 
   <div class="doc-split">
     <div class="doc-panel doc-panel-good">
@@ -1368,16 +1476,12 @@
   <p data-i18n="doc.tools.adviceP">实践建议：始终保留 <code>datanexa_list_connections</code> 与 <code>datanexa_get_schema</code>；<code>datanexa_sample_rows</code> 按需开放；<code>datanexa_execute_readonly_sql</code> 只给确实需要自由查询的 Agent，并配合最小权限令牌。</p>
 </section>
 
-        <!-- 09 审计日志 -->
+        <!-- 10 审计日志 -->
 <section class="doc-section" id="audit">
-  <div class="doc-chapter"><span>09</span><span data-i18n="doc.ch.audit">审计日志</span></div>
+  <div class="doc-chapter"><span>10</span><span data-i18n="doc.ch.audit">审计日志</span></div>
   <h2><span data-i18n="doc.audit.title">查看审计日志</span><a class="doc-anchor" href="#audit" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.audit.lead">把数据库交给 Agent 之后，最想知道的是它到底做了什么。审计日志按时间记录每一次工具调用：谁发起的、查了哪个库、执行了什么 SQL、结果如何。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.audit.tldrLabel">要点：</b><span data-i18n="doc.audit.tldr">审计日志回答三个问题——哪个令牌、在什么时候、通过哪个工具对哪个连接做了什么，结果是被允许、拒绝、超时还是被截断。</span></div>
-  </div>
 
   <h3 class="doc-h3" data-i18n="doc.audit.recordTitle">记录了什么</h3>
   <p data-i18n="doc.audit.recordP">每次工具调用都会写入本地 SQLite，包括成功、被策略拒绝、超时、结果被截断与执行出错。服务启动等系统动作也会记录，来源显示为「系统」。审计写入失败会直接让调用失败，不会出现「执行了但没有记录」的情况。</p>
@@ -1415,7 +1519,7 @@
       </div>
       <img src="assets/help/15-audit-list.png" alt="DataNexa 审计日志列表，展示时间、令牌、工具、连接、状态和详情列" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 9-1</span><span data-i18n="doc.fig.auditList">审计列表把每次调用压成一行，失败与截断会直接用状态色标出来。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-1</span><span data-i18n="doc.fig.auditList">审计列表把每次调用压成一行，失败与截断会直接用状态色标出来。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.audit.detailTitle">详情：一次调用到底发生了什么</h3>
@@ -1433,7 +1537,7 @@
       </div>
       <img src="assets/help/16-audit-detail.png" alt="DataNexa 审计日志详情弹窗，展示状态、耗时、行数、原因和 SQL 文本" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 9-2</span><span data-i18n="doc.fig.auditDetail">详情里的 SQL 是实际执行的版本，可以直接复制到客户端里复现。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-2</span><span data-i18n="doc.fig.auditDetail">详情里的 SQL 是实际执行的版本，可以直接复制到客户端里复现。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.audit.redactTitle">脱敏与保留</h3>
@@ -1487,16 +1591,12 @@
   </div>
 </section>
 
-        <!-- 10 设置 -->
+        <!-- 11 设置 -->
 <section class="doc-section" id="settings">
-  <div class="doc-chapter"><span>10</span><span data-i18n="doc.ch.settings">设置</span></div>
+  <div class="doc-chapter"><span>11</span><span data-i18n="doc.ch.settings">设置</span></div>
   <h2><span data-i18n="doc.settings.title">设置项说明</span><a class="doc-anchor" href="#settings" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.settings.lead">设置页决定 DataNexa 怎样运行：服务开不开、Agent 手里有多少权限、日志留多久、驱动与运行时放在哪里。下面按 5 个标签页说明每组选项改的是什么、会影响哪些地方，以及什么时候需要改。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/></svg>
-    <div><b data-i18n="doc.settings.tldrLabel">要点：</b><span data-i18n="doc.settings.tldr">设置改动即时保存，没有「保存」按钮；凡是牵涉服务与鉴权的选项，改完就对你所有的 Agent 生效。</span></div>
-  </div>
 
   <div class="callout callout-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>
@@ -1550,7 +1650,7 @@
       </div>
       <img src="assets/help/17-settings-general.png" alt="设置通用标签页：MCP 服务策略的监听地址与端口、界面语言与主题、启动与后台开关、审计日志保留天数与脱敏开关" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-1</span><span data-i18n="doc.fig.settingsGeneral">设置 → 通用：服务策略、显示、启动与后台、审计日志按组排列，改完即时生效。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 11-1</span><span data-i18n="doc.fig.settingsGeneral">设置 → 通用：服务策略、显示、启动与后台、审计日志按组排列，改完即时生效。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="set-security" data-i18n="doc.settings.securityTitle">安全：拦截统计、六层防护、自动熔断</h3>
@@ -1573,7 +1673,7 @@
       </div>
       <img src="assets/help/18-settings-security.png" alt="设置安全标签页：过去 24 小时拦截次数、L1 到 L6 六层防护说明、令牌自动熔断的窗口与阈值" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-2</span><span data-i18n="doc.fig.settingsSecurity">设置 → 安全：顶部是拦截统计，中间是六层防护状态，底部是熔断参数。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 11-2</span><span data-i18n="doc.fig.settingsSecurity">设置 → 安全：顶部是拦截统计，中间是六层防护状态，底部是熔断参数。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="set-jdbc" data-i18n="doc.settings.jdbcTitle">JDBC 支持：只在这里管运行时与驱动</h3>
@@ -1606,16 +1706,12 @@
   </ul>
 </section>
 
-        <!-- 11 安全模型 -->
+        <!-- 12 安全模型 -->
 <section class="doc-section" id="security">
-  <div class="doc-chapter"><span>11</span><span data-i18n="doc.ch.security">安全模型</span></div>
+  <div class="doc-chapter"><span>12</span><span data-i18n="doc.ch.security">安全模型</span></div>
   <h2><span data-i18n="doc.security.title">它防什么，不防什么</span><a class="doc-anchor" href="#security" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.security.lead">这一章把 DataNexa 的防护拆成可以逐条核对的清单：假设了什么前提、每一道防护各挡什么、哪些风险留在防护之外，以及凭据到底放在哪里。看完你应该能判断自己的部署还差哪一层。</p>
 
-  <div class="doc-tldr">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-    <div><b data-i18n="doc.security.tldrLabel">要点：</b><span data-i18n="doc.security.tldr">DataNexa 防的是 Agent 的误操作与越权读取，不防本机被攻破，也不替代数据库自己的只读账号。</span></div>
-  </div>
 
   <h3 class="doc-h3" id="sec-threat" data-i18n="doc.security.threatTitle">威胁模型：三个前提</h3>
   <p data-i18n="doc.security.threatP1">DataNexa 的假设很具体：本机的操作系统与登录账户可信，安装包没有被替换，数据库账号由你在连接里配置。在这些前提下，它要保证的是「Agent 提议的操作在到达数据库之前被检查」。</p>
@@ -1627,7 +1723,7 @@
           <tr><th data-i18n="doc.security.threatTh1">威胁</th><th data-i18n="doc.security.threatTh2">DataNexa 的做法</th><th data-i18n="doc.security.threatTh3">剩下的风险</th></tr>
         </thead>
         <tbody>
-          <tr><td data-i18n="doc.security.threatR1a">Agent 写出 DDL、DML 或多条语句</td><td data-i18n="doc.security.threatR1b">AST 只读校验直接拒绝，并给查询补上外层行数上限。</td><td data-i18n="doc.security.threatR1c">解析器不认识的方言可能漏判，JDBC 路径最明显。</td></tr>
+          <tr><td data-i18n="doc.security.threatR1a">Agent 在只读 SQL 工具里提交 DDL、DML 或多条语句</td><td data-i18n="doc.security.threatR1b">AST 只读校验直接拒绝，并给查询补上外层行数上限；受控写入只能走独立的结构化单行请求与审批。</td><td data-i18n="doc.security.threatR1c">解析器不认识的方言可能漏判；被明确授权的受控写入仍可改变数据。</td></tr>
           <tr><td data-i18n="doc.security.threatR2a">Agent 读到不该读的数据库</td><td data-i18n="doc.security.threatR2b">令牌按数据库连接与工具分别授权。</td><td data-i18n="doc.security.threatR2c">令牌泄露，等于把这份权限交给别人。</td></tr>
           <tr><td data-i18n="doc.security.threatR3a">一次查询把整张表拖回来</td><td data-i18n="doc.security.threatR3b">行数、超时、连接池、结果大小与调用速率限额。</td><td data-i18n="doc.security.threatR3c">复杂查询即使结果被截断，也可能已在数据库侧消耗资源。</td></tr>
           <tr><td data-i18n="doc.security.threatR4a">远端或网页调用本机端口</td><td data-i18n="doc.security.threatR4b">只监听回环地址，逐个请求校验 Host 与 Origin，界面启用严格 CSP。</td><td data-i18n="doc.security.threatR4c">本机其他进程仍可访问这个端口。</td></tr>
@@ -1637,8 +1733,8 @@
     </div>
   </div>
 
-  <h3 class="doc-h3" id="sec-layers" data-i18n="doc.security.layersTitle">六层防护，再加两道令牌闸门</h3>
-  <p data-i18n="doc.security.layersP">下面的顺序就是一次调用的实际经历：先过网络与认证，再过语法与数据库，最后被资源限额和审计收尾。前六行与设置页「安全」标签里的 L1–L6 一一对应，最后两行是令牌自带的两道闸门。任何一层拒绝，调用都不会继续往下走。</p>
+  <h3 class="doc-h3" id="sec-layers" data-i18n="doc.security.layersTitle">DataNexa 会检查哪些环节</h3>
+  <p data-i18n="doc.security.layersP">一次请求会依次经过网络、身份验证、SQL 检查、数据库权限、资源限制和审计。访问令牌还会限制 Agent 能使用哪些连接和工具；任何一步不通过，请求都会被拒绝。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -1649,7 +1745,7 @@
           <tr><td data-i18n="doc.security.L1a">L1 网络</td><td data-i18n="doc.security.L1b">只绑定 127.0.0.1 或 localhost；每个 MCP 请求校验 Host 与 Origin；界面使用严格 CSP。</td><td data-i18n="doc.security.L1c">其他机器与网页发起的请求。</td></tr>
           <tr><td data-i18n="doc.security.L2a">L2 认证</td><td data-i18n="doc.security.L2b">默认要求 Bearer 密钥；令牌可免重启轮换，停用或轮换后旧密钥立即失效。</td><td data-i18n="doc.security.L2c">本机其他程序随手调用你的服务。</td></tr>
           <tr><td data-i18n="doc.security.L3a">L3 语法</td><td data-i18n="doc.security.L3b">基于 SQL 语法树的校验：只放行单条 SELECT、安全的 WITH SELECT 与只读 EXPLAIN，拒绝 DDL、DML、SELECT INTO、锁、文件读写、dblink 与 sleep 类函数。</td><td data-i18n="doc.security.L3c">Agent 写错语句，或借函数产生副作用。</td></tr>
-          <tr><td data-i18n="doc.security.L4a">L4 数据库</td><td data-i18n="doc.security.L4b">SQLite 以只读方式打开；MySQL 会话设为只读并下发语句超时；PostgreSQL 设 default_transaction_read_only。</td><td data-i18n="doc.security.L4c">语法层漏过的写入意图，在数据库侧再拦一次。</td></tr>
+          <tr><td data-i18n="doc.security.L4a">L4 数据库</td><td data-i18n="doc.security.L4b">只读查询使用数据库只读设置；受控写入使用独立事务，仍受数据库账号授予的表权限约束。</td><td data-i18n="doc.security.L4c">数据库权限是最后一道边界；不要授予受控写入不需要的操作权限。</td></tr>
           <tr><td data-i18n="doc.security.L5a">L5 资源</td><td data-i18n="doc.security.L5b">最大行数、查询超时、连接池、结果字节上限；工具调用限速 2 次/秒（突发 20），并发上限 8。</td><td data-i18n="doc.security.L5c">一次调用拖垮数据库或本机。</td></tr>
           <tr><td data-i18n="doc.security.L6a">L6 审计</td><td data-i18n="doc.security.L6b">每次工具调用写本地审计库：工具、连接、状态、耗时、行数、SQL；可脱敏字面量，按天裁剪。</td><td data-i18n="doc.security.L6c">事后无法还原 Agent 做过什么。</td></tr>
           <tr><td data-i18n="doc.security.tokenA">令牌权限</td><td data-i18n="doc.security.tokenB">每个令牌可以单独禁用某些数据库连接与工具，改动即时生效。</td><td data-i18n="doc.security.tokenC">一个 Agent 越权到别的库，或调用它用不到的工具。</td></tr>
@@ -1666,7 +1762,7 @@
       <ul>
         <li data-i18n="doc.security.good1">在只读工具里提交 DDL、DML、多语句或 SELECT INTO：AST 层直接拒绝，请求不会到达数据库。</li>
         <li data-i18n="doc.security.good2">没带正确 Bearer 密钥的请求返回 401；Host 或 Origin 不是本机回环的请求返回 403。</li>
-        <li data-i18n="doc.security.good3">SQLite、MySQL、PostgreSQL 上的写入意图：数据库层的只读设置会再拦一次。</li>
+        <li data-i18n="doc.security.good3">只读查询连接上的写入意图会被数据库层再次拦截；受控写入则只使用明确授予的操作权限。</li>
         <li data-i18n="doc.security.good4">查询跑太久、返回行数或结果过大：被超时、行数上限或截断收住。</li>
         <li data-i18n="doc.security.good5">同一个令牌反复被拒：达到阈值后自动停用。</li>
         <li data-i18n="doc.security.good6">事后追查：审计日志按令牌、连接与工具记录每一次调用。</li>
@@ -1677,7 +1773,7 @@
       <ul>
         <li data-i18n="doc.security.bad1">本机被攻破、DataNexa 被替换或进程被注入：应用自身已不可信。</li>
         <li data-i18n="doc.security.bad2">恶意 JDBC 驱动：它以你的权限运行本地 Java 代码。</li>
-        <li data-i18n="doc.security.bad3">数据库账号本身带写权限时的人为越权：真正的最后一道闸是只读账号。</li>
+        <li data-i18n="doc.security.bad3">Agent 通过受控写入获批的操作：审批代表你明确授权该单行变更，提交后不能由 DataNexa 撤回。</li>
         <li data-i18n="doc.security.bad4">未知方言的隐蔽副作用：JDBC 路径只能做有限的语法与词法判断。</li>
         <li data-i18n="doc.security.bad5">数据本身敏感：只读不等于不泄露，读到的内容仍然会交给 Agent。</li>
         <li data-i18n="doc.security.bad6">审计日志被本机用户修改或删除：日志是本地文件，没有远端副本。</li>
@@ -1721,7 +1817,7 @@
 
   <h3 class="doc-h3" id="sec-checklist" data-i18n="doc.security.checklistTitle">建议这样配置</h3>
   <ol>
-    <li data-i18n="doc.security.checklist1">给 DataNexa 单独建只读账号，只授 SELECT 与读取元数据所需的权限。</li>
+    <li data-i18n="doc.security.checklist1">不启用受控写入时，给 DataNexa 使用只读账号，仅授予 SELECT 与读取元数据所需权限；启用时只增加确实需要的 DML 权限。</li>
     <li data-i18n="doc.security.checklist2">保持「要求 Bearer 密钥」开启，一个 Agent 一个令牌。</li>
     <li data-i18n="doc.security.checklist3">只勾选该 Agent 真正需要的数据库连接与工具，不要一律全开。</li>
     <li data-i18n="doc.security.checklist4">开启自动熔断，并按调用量调整统计窗口与阈值。</li>
@@ -1739,9 +1835,9 @@
   <p data-i18n="doc.security.limitP2">需要更强保证时，请在数据库侧收紧权限与网络访问，而不是只依赖 DataNexa。发现可疑记录，先从<a href="#audit">审计日志</a>找到那次调用，再到<a href="#access">访问控制</a>核对该令牌的权限是否合理。</p>
 </section>
 
-        <!-- 12 常见问题 -->
+        <!-- 13 常见问题 -->
 <section class="doc-section" id="faq">
-  <div class="doc-chapter"><span>12</span><span data-i18n="doc.ch.faq">常见问题</span></div>
+  <div class="doc-chapter"><span>13</span><span data-i18n="doc.ch.faq">常见问题</span></div>
   <h2><span data-i18n="doc.faq.title">常见问题</span><a class="doc-anchor" href="#faq" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.faq.lead">这一章按「症状 → 原因 → 处理」整理排错路径。多数问题在概览页状态、审计日志和调试日志里就能定位，不需要重装。</p>
 
@@ -1779,6 +1875,15 @@
     <li data-i18n="doc.faq.deniedFix3">到「访问控制」核对该令牌的数据库与工具权限；提示会区分「工具未授权」与「连接未授权」。</li>
     <li data-i18n="doc.faq.deniedFix4">到「工具」页确认工具开关；被关闭的工具不会出现在 Agent 的工具列表里。</li>
     <li data-i18n="doc.faq.deniedFix5">若提示紧急断连生效，先在「数据库连接」页顶部或概览页服务状态卡退出紧急断连，再让 Agent 重试。</li>
+  </ol>
+
+  <h3 class="doc-h3" data-i18n="doc.faq.writeTitle">受控写入不可用或结果未知</h3>
+  <p data-i18n="doc.faq.writeSymptom"><strong>症状：</strong>Agent 看不到受控写入工具、提交被拒，或请求长时间显示等待审批。</p>
+  <p data-i18n="doc.faq.writeCause"><strong>原因：</strong>Bearer、写入工具组、连接开关、可写表或令牌操作授权中有一项未开启；JDBC 连接不支持受控写入。审批请求最多等待 60 秒。</p>
+  <ol>
+    <li data-i18n="doc.faq.writeFix1">按「受控写入」一章检查工具开关、数据库连接、可写表和令牌权限；也确认数据库账号有这项操作需要的权限。</li>
+    <li data-i18n="doc.faq.writeFix2">状态为 <code>pending</code> 时，在 DataNexa 审批窗口批准或拒绝，再让 Agent 调用 <code>datanexa_get_write_status</code> 查询。</li>
+    <li data-i18n="doc.faq.writeFix3">状态为 <code>unknown</code> 时先人工核对数据库记录和数据库日志，不要自动重试或换幂等键再次提交。</li>
   </ol>
 
   <h3 class="doc-h3" data-i18n="doc.faq.timeoutTitle">查询超时，或结果被截断</h3>
@@ -1871,9 +1976,9 @@
   </ol>
 </section>
 
-        <!-- 13 附录 -->
+        <!-- 14 附录 -->
 <section class="doc-section" id="appendix">
-  <div class="doc-chapter"><span>13</span><span data-i18n="doc.ch.appendix">附录</span></div>
+  <div class="doc-chapter"><span>14</span><span data-i18n="doc.ch.appendix">附录</span></div>
   <h2><span data-i18n="doc.appendix.title">附录</span><a class="doc-anchor" href="#appendix" aria-label="链接到本节">#</a></h2>
   <p class="doc-lead" data-i18n="doc.appendix.lead">这一章把散落在各章的查表信息集中起来：文件位置、配置示例、默认值、工具名、术语与链接。排错时可以把它当作对照表使用。</p>
 
@@ -1891,6 +1996,7 @@
           <tr><td><span data-i18n="doc.appendix.rowConfigFile">配置文件</span></td><td><code>config.toml</code></td><td><code>config.toml</code></td></tr>
           <tr><td><span data-i18n="doc.appendix.rowAudit">审计数据库</span></td><td><code>audit.db</code></td><td><code>audit.db</code></td></tr>
           <tr><td><span data-i18n="doc.appendix.rowAccess">访问控制数据库</span></td><td><code>access-control.db</code></td><td><code>access-control.db</code></td></tr>
+          <tr><td><span data-i18n="doc.appendix.rowWrite">写入请求日志</span></td><td><code>write-operations.db</code></td><td><code>write-operations.db</code></td></tr>
           <tr><td><span data-i18n="doc.appendix.rowDrivers">JDBC 驱动</span></td><td><code>jdbc-drivers/</code></td><td><code>jdbc-drivers/</code></td></tr>
           <tr><td><span data-i18n="doc.appendix.rowMaven">Maven 缓存</span></td><td><code>maven-repository/</code></td><td><code>maven-repository/</code></td></tr>
           <tr><td><span data-i18n="doc.appendix.rowRuntime">Java 运行时</span></td><td><code>jdbc-runtime/</code></td><td><code>jdbc-runtime/</code></td></tr>
@@ -1973,7 +2079,7 @@ max_result_bytes = 1048576</code></pre>
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.appendix.toolsTitle">工具名速查</h3>
-  <p data-i18n="doc.appendix.toolsP">七个工具分三组；工具名需要在客户端或提示词里精确引用，区分大小写。关闭的工具不会出现在 Agent 的工具列表里，详细参数见第 08 章。</p>
+  <p data-i18n="doc.appendix.toolsP">十个工具分为四组；工具名需要在客户端或提示词里精确引用，区分大小写。关闭的工具不会出现在 Agent 的工具列表里，详细参数见第 09 章，受控写入说明见第 08 章。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -1988,6 +2094,9 @@ max_result_bytes = 1048576</code></pre>
           <tr><td><code>datanexa_execute_readonly_sql</code></td><td data-i18n="doc.appendix.gAccess2">数据访问</td><td data-i18n="doc.appendix.t5">执行单条只读查询。</td></tr>
           <tr><td><code>datanexa_explain_sql</code></td><td data-i18n="doc.appendix.gAnalysis">分析与策略</td><td data-i18n="doc.appendix.t6">返回查询计划。</td></tr>
           <tr><td><code>datanexa_policy_check</code></td><td data-i18n="doc.appendix.gAnalysis2">分析与策略</td><td data-i18n="doc.appendix.t7">静态策略检查，不连库，但会写审计。</td></tr>
+          <tr><td><code>datanexa_list_write_targets</code></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.appendix.t8">列出获准写入的表和目标标识。</td></tr>
+          <tr><td><code>datanexa_submit_write</code></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.appendix.t9">提交单行写入请求，等待本机审批。</td></tr>
+          <tr><td><code>datanexa_get_write_status</code></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.appendix.t10">查询请求审批与执行状态。</td></tr>
         </tbody>
       </table>
     </div>

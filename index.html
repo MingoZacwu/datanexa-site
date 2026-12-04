@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataNexa — 面向 AI Agent 的本地只读数据库 MCP 网关</title>
-  <meta name="description" content="DataNexa 是运行在本机的数据库 MCP 服务，为 AI Agent 提供统一、受控且可审计的只读数据访问入口，原生支持 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 支持连接任意 JDBC 兼容数据库。">
-  <meta name="keywords" content="DataNexa, MCP, Model Context Protocol, AI Agent, 数据库, 只读, SQLite, MySQL, PostgreSQL, JDBC, JDBC 驱动, JDBC 支持, MCP 网关, MCP Server, read-only database gateway">
+  <title>DataNexa — 面向 AI Agent 的本地数据库 MCP 网关</title>
+  <meta name="description" content="DataNexa 为 AI Agent 提供可审计的本地数据库访问。支持只读查询和经本机审批的受控写入，原生连接 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 接入更多数据库。">
+  <meta name="keywords" content="DataNexa, MCP, Model Context Protocol, AI Agent, 数据库, 只读查询, 受控写入, SQLite, MySQL, PostgreSQL, JDBC, MCP 网关, MCP Server">
   <meta name="author" content="Zachary Wu">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="color-scheme" content="light dark">
@@ -19,11 +19,11 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DataNexa">
-  <meta property="og:title" content="DataNexa — 面向 AI Agent 的本地只读数据库 MCP 网关">
-  <meta property="og:description" content="DataNexa 是运行在本机的数据库 MCP 服务，为 AI Agent 提供统一、受控且可审计的只读数据访问入口，原生支持 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 支持连接任意 JDBC 兼容数据库。">
+  <meta property="og:title" content="DataNexa — 面向 AI Agent 的本地数据库 MCP 网关">
+  <meta property="og:description" content="DataNexa 为 AI Agent 提供可审计的本地数据库访问。支持只读查询和经本机审批的受控写入，原生连接 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 接入更多数据库。">
   <meta property="og:url" content="https://mingozacwu.github.io/datanexa-site/">
   <meta property="og:image" content="https://mingozacwu.github.io/datanexa-site/assets/logo.png">
-  <meta property="og:image:alt" content="DataNexa — 本地只读数据库 MCP 网关">
+  <meta property="og:image:alt" content="DataNexa — 本地数据库 MCP 网关">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta property="og:locale" content="zh_CN">
@@ -31,10 +31,10 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="DataNexa — 面向 AI Agent 的本地只读数据库 MCP 网关">
-  <meta name="twitter:description" content="运行在本机的数据库 MCP 服务，为 AI Agent 提供统一、受控且可审计的只读数据访问入口，原生支持 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 支持连接任意 JDBC 兼容数据库。">
+  <meta name="twitter:title" content="DataNexa — 面向 AI Agent 的本地数据库 MCP 网关">
+  <meta name="twitter:description" content="DataNexa 为 AI Agent 提供可审计的本地数据库访问。支持只读查询和经本机审批的受控写入，原生连接 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 接入更多数据库。">
   <meta name="twitter:image" content="https://mingozacwu.github.io/datanexa-site/assets/logo.png">
-  <meta name="twitter:image:alt" content="DataNexa — 本地只读数据库 MCP 网关">
+  <meta name="twitter:image:alt" content="DataNexa — 本地数据库 MCP 网关">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" href="assets/icon.png">
@@ -54,7 +54,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "MCP Server",
         "operatingSystem": "Windows, macOS",
-        "description": "DataNexa 是运行在本机的数据库 MCP 服务，为 AI Agent 提供统一、受控且可审计的只读数据访问入口，原生支持 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 支持连接任意 JDBC 兼容数据库。",
+        "description": "DataNexa 为 AI Agent 提供可审计的本地数据库访问。支持只读查询和经本机审批的受控写入，原生连接 SQLite、MySQL 与 PostgreSQL，并通过 JDBC 接入更多数据库。",
         "url": "https://mingozacwu.github.io/datanexa-site/",
         "downloadUrl": "https://github.com/MingoZacwu/DataNexa/releases",
         "codeRepository": "https://github.com/MingoZacwu/DataNexa",
@@ -68,6 +68,7 @@
           "统一连接管理（SQLite / MySQL / PostgreSQL）",
           "JDBC 支持：连接任意 JDBC 兼容数据库（技术预览）",
           "SQL 语法树级只读校验",
+          "按表和令牌授权、逐笔本机审批的单行受控写入（0.9 Beta）",
           "操作系统凭证库存储数据库密码",
           "行数 / 超时 / 连接池资源限额",
           "本地审计日志与 SQL 字面量脱敏",
@@ -170,7 +171,7 @@
           <span class="grad-text" data-i18n="hero.title2">连接你的数据库</span>
         </h1>
         <p class="hero-sub reveal d2" data-i18n="hero.sub">
-          DataNexa 是运行在本机的数据库 MCP 服务。它为 AI Agent 提供统一、受控且可审计的数据访问入口——查询前强制只读策略，并限制返回行数、执行时间与连接数量。
+          DataNexa 是运行在本机的数据库 MCP 服务，为 AI Agent 提供统一、受控且可审计的数据访问入口。只读查询经过语法校验，并受到行数、执行时间与连接数量限制。
         </p>
         <div class="hero-cta reveal d3">
           <a class="btn btn-primary js-download" href="https://github.com/MingoZacwu/DataNexa/releases" target="_blank" rel="noopener">
@@ -259,7 +260,7 @@
             <span data-i18n="flow.db">你的数据库</span>
           </div>
         </div>
-        <p class="flow-caption reveal" data-i18n="flow.caption">所有查询经由 SQL 语法树校验，仅放行只读语句 —— Agent 永远无法写入你的数据</p>
+        <p class="flow-caption reveal" data-i18n="flow.caption">每条查询都经过 SQL 语法树校验，查询入口仅放行只读语句。</p>
       </div>
     </section>
 
@@ -268,8 +269,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag" data-i18n="features.tag">功能特性</span>
-          <h2 data-i18n="features.title">为「受控访问」而生的每一处设计</h2>
-          <p data-i18n="features.sub">从连接管理到审计追踪，DataNexa 把数据库安全边界前移到 Agent 与数据之间。</p>
+          <h2 data-i18n="features.title">为安全的只读访问而设计</h2>
+          <p data-i18n="features.sub">DataNexa 将连接管理、语法校验、资源限制和审计结合起来，让 AI Agent 更可控地访问数据库。</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card reveal">
@@ -277,14 +278,14 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg>
             </div>
             <h3 data-i18n="f1.title">统一连接管理</h3>
-            <p data-i18n="f1.desc">集中管理 SQLite、MySQL 与 PostgreSQL 只读连接，并通过 JDBC 支持接入更多数据库，支持连接诊断与导入导出。</p>
+            <p data-i18n="f1.desc">集中管理 SQLite、MySQL 与 PostgreSQL 连接，通过 JDBC 接入更多数据库，支持连接诊断与导入导出。</p>
           </article>
           <article class="feature-card reveal d1">
             <div class="feature-icon f-violet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-3 8-7 9-4-1-7-4.6-7-9V7l7-4z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
             </div>
             <h3 data-i18n="f2.title">语法树级只读校验</h3>
-            <p data-i18n="f2.desc">基于 SQL 语法树逐条校验查询语句，从结构上拒绝任何写入与 DDL 操作。</p>
+            <p data-i18n="f2.desc">基于 SQL 语法树逐条校验查询，只读 SQL 入口拒绝写入与 DDL 语句。</p>
           </article>
           <article class="feature-card reveal d2">
             <div class="feature-icon f-cyan">
@@ -318,6 +319,91 @@
       </div>
     </section>
 
+    <!-- ============ OPTIONAL RESTRICTED WRITES ============ -->
+    <section class="restricted-writes section-pad" id="restricted-writes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag section-tag-with-preview"><span data-i18n="write.section.tag">受控写入</span><span class="section-tag-preview">Preview</span></span>
+          <h2 data-i18n="write.section.title">需要 Agent 协助写入?<br><span class="grad-text">写入权限仍由你掌控</span></h2>
+          <p data-i18n="write.section.sub">为需要 Agent 帮忙更新数据、又不想交出完整权限的场景，单独开启受控写入。</p>
+        </div>
+        <figure class="write-approval-showcase reveal">
+          <img class="preview-img-light" src="assets/write-approval-light.webp" width="1440" height="1120" loading="lazy" alt="DataNexa 本机受控写入审批窗口，显示单行变更内容和审批选项" data-i18n-attr="src:write.preview.light;alt:write.preview.alt">
+          <img class="preview-img-dark" src="assets/write-approval-dark.webp" width="1440" height="1120" loading="lazy" alt="DataNexa 本机受控写入审批窗口深色主题预览" data-i18n-attr="src:write.preview.dark;alt:write.preview.alt">
+        </figure>
+        <div class="ui-grid write-grid">
+          <article class="ui-card reveal">
+            <div class="ui-demo write-switch-stage">
+              <div class="write-switch-demo-control">
+                <span class="write-switch-name" data-i18n="write.switch.titlebar">受控写入</span>
+                <button type="button" class="write-top-switch" id="writeDemoSwitch" role="switch" aria-checked="false" aria-label="启用或关闭受控写入工具组" data-i18n-attr="aria-label:write.switch.label">
+                  <span class="write-top-switch-lever" aria-hidden="true"><i></i></span>
+                </button>
+                <span class="write-demo-refresh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.4-2.8L20 9M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.4 2.8L4 15"/></svg></span>
+              </div>
+            </div>
+            <h3 data-i18n="write.switch.title">默认关闭，一键切换</h3>
+            <p data-i18n="write.switch.desc">只在需要的连接上开启；随时一键关闭写入，不影响只读查询。</p>
+          </article>
+          <article class="ui-card reveal d1">
+            <div class="ui-demo write-table-stage">
+              <div class="mini-tools write-picker-demo" role="group" aria-label="可写入的表" data-i18n-attr="aria-label:write.table.group">
+                <button type="button" class="write-picker-row selected" aria-pressed="true" aria-label="inventory_demo · 已选择" data-selected="inventory_demo · 已选择" data-unselected="inventory_demo · 未选择" data-i18n-attr="aria-label:write.table.inventory.selected;data-selected:write.table.inventory.selected;data-unselected:write.table.inventory.unselected">
+                  <span class="write-picker-check checked" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.3 6.1 2.2 2.2 5-5"/></svg></span>
+                  <code>inventory_demo</code>
+                  <span class="write-picker-ops"><span class="write-op-pill insert" data-i18n="write.table.insert">插入</span><span class="write-op-pill update" data-i18n="write.table.update">更新</span></span>
+                </button>
+                <button type="button" class="write-picker-row selected" aria-pressed="true" aria-label="order_notes · 已选择" data-selected="order_notes · 已选择" data-unselected="order_notes · 未选择" data-i18n-attr="aria-label:write.table.orderNotes.selected;data-selected:write.table.orderNotes.selected;data-unselected:write.table.orderNotes.unselected">
+                  <span class="write-picker-check checked" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.3 6.1 2.2 2.2 5-5"/></svg></span>
+                  <code>order_notes</code>
+                  <span class="write-picker-ops"><span class="write-op-pill insert" data-i18n="write.table.insert">插入</span><span class="write-op-pill update" data-i18n="write.table.update">更新</span><span class="write-op-pill delete" data-i18n="write.table.delete">删除</span></span>
+                </button>
+                <button type="button" class="write-picker-row" aria-pressed="false" aria-label="archive_demo · 未选择" data-selected="archive_demo · 已选择" data-unselected="archive_demo · 未选择" data-i18n-attr="aria-label:write.table.archive.unselected;data-selected:write.table.archive.selected;data-unselected:write.table.archive.unselected">
+                  <span class="write-picker-check" aria-hidden="true"></span>
+                  <code>archive_demo</code>
+                  <span class="write-picker-ops"><span class="write-op-pill update" data-i18n="write.table.update">更新</span></span>
+                </button>
+              </div>
+            </div>
+            <h3 data-i18n="write.table.title">只开放指定的表</h3>
+            <p data-i18n="write.table.desc">明确选择允许申请写入的表，未选中的表继续保持只读。</p>
+          </article>
+          <article class="ui-card reveal">
+            <div class="ui-demo write-token-stage">
+              <div class="write-token-list write-token-demo" role="group" aria-label="令牌写入授权" data-i18n-attr="aria-label:write.token.group">
+                <div class="write-token">
+                  <span class="write-token-name"><strong data-i18n="write.token.agent">Codex</strong></span>
+                  <div class="write-grants" role="group" aria-label="Codex 权限" data-i18n-attr="aria-label:write.token.group.inventory">
+                    <button type="button" class="write-grant insert" data-operation="insert" aria-pressed="false" aria-label="插入 · 已关闭" data-on="插入 · 已开启" data-off="插入 · 已关闭" data-i18n-attr="aria-label:write.token.insert.off;data-on:write.token.insert.on;data-off:write.token.insert.off"><span class="write-grant-label" data-i18n="write.token.insert">插入</span></button>
+                    <button type="button" class="write-grant update on" data-operation="update" aria-pressed="true" aria-label="更新 · 已开启" data-on="更新 · 已开启" data-off="更新 · 已关闭" data-i18n-attr="aria-label:write.token.update.on;data-on:write.token.update.on;data-off:write.token.update.off"><span class="write-grant-label" data-i18n="write.token.update">更新</span></button>
+                    <button type="button" class="write-grant delete" data-operation="delete" aria-pressed="false" aria-label="删除 · 已关闭" data-on="删除 · 已开启" data-off="删除 · 已关闭" data-i18n-attr="aria-label:write.token.delete.off;data-on:write.token.delete.on;data-off:write.token.delete.off"><span class="write-grant-label" data-i18n="write.token.delete">删除</span></button>
+                  </div>
+                </div>
+                <div class="write-token">
+                  <span class="write-token-name"><strong data-i18n="write.token.agent.order">ZCode</strong></span>
+                  <div class="write-grants" role="group" aria-label="ZCode 权限" data-i18n-attr="aria-label:write.token.group.order">
+                    <button type="button" class="write-grant insert on" data-operation="insert" aria-pressed="true" aria-label="插入 · 已开启" data-on="插入 · 已开启" data-off="插入 · 已关闭" data-i18n-attr="aria-label:write.token.insert.on;data-on:write.token.insert.on;data-off:write.token.insert.off"><span class="write-grant-label" data-i18n="write.token.insert">插入</span></button>
+                    <button type="button" class="write-grant update on" data-operation="update" aria-pressed="true" aria-label="更新 · 已开启" data-on="更新 · 已开启" data-off="更新 · 已关闭" data-i18n-attr="aria-label:write.token.update.on;data-on:write.token.update.on;data-off:write.token.update.off"><span class="write-grant-label" data-i18n="write.token.update">更新</span></button>
+                    <button type="button" class="write-grant delete on" data-operation="delete" aria-pressed="true" aria-label="删除 · 已开启" data-on="删除 · 已开启" data-off="删除 · 已关闭" data-i18n-attr="aria-label:write.token.delete.on;data-on:write.token.delete.on;data-off:write.token.delete.off"><span class="write-grant-label" data-i18n="write.token.delete">删除</span></button>
+                  </div>
+                </div>
+                <div class="write-token">
+                  <span class="write-token-name"><strong data-i18n="write.token.agent.archive">DSH</strong></span>
+                  <div class="write-grants" role="group" aria-label="DSH 权限" data-i18n-attr="aria-label:write.token.group.archive">
+                    <button type="button" class="write-grant insert" data-operation="insert" aria-pressed="false" aria-label="插入 · 已关闭" data-on="插入 · 已开启" data-off="插入 · 已关闭" data-i18n-attr="aria-label:write.token.insert.off;data-on:write.token.insert.on;data-off:write.token.insert.off"><span class="write-grant-label" data-i18n="write.token.insert">插入</span></button>
+                    <button type="button" class="write-grant update on" data-operation="update" aria-pressed="true" aria-label="更新 · 已开启" data-on="更新 · 已开启" data-off="更新 · 已关闭" data-i18n-attr="aria-label:write.token.update.on;data-on:write.token.update.on;data-off:write.token.update.off"><span class="write-grant-label" data-i18n="write.token.update">更新</span></button>
+                    <button type="button" class="write-grant delete" data-operation="delete" aria-pressed="false" aria-label="删除 · 已关闭" data-on="删除 · 已开启" data-off="删除 · 已关闭" data-i18n-attr="aria-label:write.token.delete.off;data-on:write.token.delete.on;data-off:write.token.delete.off"><span class="write-grant-label" data-i18n="write.token.delete">删除</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="write.token.title">按令牌、按操作授权</h3>
+            <p data-i18n="write.token.desc">给每个令牌分别授予插入、更新、删除权限，也可以完全不授予写权限。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ NATIVE DATABASES ============ -->
     <section class="native-db section-pad" id="databases">
       <div class="container">
@@ -333,7 +419,7 @@
               <h3>SQLite</h3>
               <span class="native-badge" data-i18n="native.badge.embedded">嵌入式</span>
             </div>
-            <p data-i18n="native.sqlite.desc">单文件嵌入式数据库，本地开发与小型项目的首选。DataNexa 以只读模式直接打开数据库文件，无需任何服务进程。</p>
+            <p data-i18n="native.sqlite.desc">单文件嵌入式数据库，本地开发与小型项目的首选。执行查询时，DataNexa 以只读模式直接打开数据库文件，无需任何服务进程。</p>
             <div class="native-meta">
               <span data-i18n="native.m.zerodeploy">零部署</span>
               <span data-i18n="native.m.roopen">只读打开</span>
@@ -346,7 +432,7 @@
               <h3>MySQL</h3>
               <span class="native-badge" data-i18n="native.badge.protocol">原生协议</span>
             </div>
-            <p data-i18n="native.mysql.desc">DataNexa 通过 SQLx 的原生协议直连，执行前自动将会话切换为只读事务，无需安装任何驱动。</p>
+            <p data-i18n="native.mysql.desc">DataNexa 通过 SQLx 的原生协议直连，查询会话使用只读事务，无需安装任何驱动。</p>
             <div class="native-meta">
               <span data-i18n="native.m.tcp">TCP 直连</span>
               <span data-i18n="native.m.tls">TLS 加密</span>
@@ -359,7 +445,7 @@
               <h3>PostgreSQL</h3>
               <span class="native-badge" data-i18n="native.badge.protocol">原生协议</span>
             </div>
-            <p data-i18n="native.pg.desc">同样使用 SQLx 原生协议直连，会话自动开启 <code>default_transaction_read_only</code>，配合语法树校验双保险。</p>
+            <p data-i18n="native.pg.desc">同样使用 SQLx 原生协议直连，查询会话开启 <code>default_transaction_read_only</code>，并进行语法树校验。</p>
             <div class="native-meta">
               <span data-i18n="native.m.tcp">TCP 直连</span>
               <span data-i18n="native.m.tls">TLS 加密</span>
@@ -374,13 +460,13 @@
     <section class="jdbc section-pad" id="jdbc">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag"><span class="tag-new">NEW</span><span data-i18n="jdbc.tag">JDBC 支持</span></span>
+          <span class="section-tag section-tag-with-preview"><span data-i18n="jdbc.tag">JDBC 支持</span><span class="section-tag-preview">Preview</span></span>
           <h2 data-i18n="jdbc.title">没有原生支持的数据库<br><span class="grad-text">DataNexa 也能搞定</span></h2>
           <p data-i18n="jdbc.sub">企业数据库、国产数据库、行业老系统——只要厂商提供了 JDBC 驱动，装进 DataNexa、填一条连接地址就能接入，只读校验和审计照常生效。</p>
         </div>
         <div class="jdbc-panel reveal">
           <div>
-            <h3><span data-i18n="jdbc.panel.title">DataNexa 现已支持 JDBC 连接</span><span class="jdbc-ver" data-i18n="jdbc.ver">技术预览</span></h3>
+            <h3 data-i18n="jdbc.panel.title">DataNexa 现已支持 JDBC 连接</h3>
             <p data-i18n="jdbc.panel.desc">像创建原生连接一样：选好已安装的驱动、填上 JDBC 地址，测试通过后保存，就能交给 AI Agent 查询。</p>
             <div class="driver-chips">
               <span class="driver-chips-label" data-i18n="jdbc.drivers">驱动获取方式</span>
@@ -437,8 +523,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag" data-i18n="tools.tag">MCP 工具</span>
-          <h2 data-i18n="tools.title">七件趁手的只读工具</h2>
-          <p data-i18n="tools.sub">基于 Streamable HTTP 与 JSON-RPC 2.0，按「发现 / 访问 / 分析」三类组织，每件工具均可独立开关。</p>
+          <h2 data-i18n="tools.title">七项只读工具，覆盖数据库访问</h2>
+          <p data-i18n="tools.sub">从发现连接和表结构，到读取数据、执行只读查询和分析 SQL。</p>
         </div>
         <div class="tool-groups">
           <div class="tool-group reveal">
@@ -452,7 +538,7 @@
             <div class="tool-list">
               <div class="tool-item">
                 <span class="tool-name">datanexa_list_connections</span>
-                <span class="tool-desc" data-i18n="t1.desc">列出已启用的本地只读数据库连接。</span>
+                <span class="tool-desc" data-i18n="t1.desc">列出已启用的本地数据库连接。</span>
               </div>
               <div class="tool-item">
                 <span class="tool-name">datanexa_get_schema</span>
@@ -661,7 +747,7 @@
         <div class="section-head reveal">
           <span class="section-tag" data-i18n="def.tag">纵深防御</span>
           <h2 data-i18n="def.title">多层约束，逐层降低风险</h2>
-          <p data-i18n="def.sub">从网络到审计，全链路逐层设防。</p>
+          <p data-i18n="def.sub">从网络到审计，查询请求经过多层校验。</p>
         </div>
         <div class="defense-stage reveal">
           <div class="attack-stream" aria-hidden="true">
@@ -709,7 +795,7 @@
           <span class="legend-item"><i class="legend-dot dot-red"></i><span data-i18n="def.legend.block">已拦截</span></span>
           <span class="legend-item"><i class="legend-dot dot-green"></i><span data-i18n="def.legend.pass">只读放行</span></span>
         </div>
-        <p class="defense-caption reveal" data-i18n="def.caption">写入与危险语句在抵达数据库之前就被拦下，只有只读查询得以通行</p>
+        <p class="defense-caption reveal" data-i18n="def.caption">只读 SQL 入口拦截写入与危险语句。受控写入走独立的授权与审批流程。</p>
         <div class="defense-grid">
           <article class="defense-card reveal">
             <div class="defense-card-head">
@@ -736,7 +822,7 @@
               </div>
             </div>
             <h3 data-i18n="def.l3.name">语法层</h3>
-            <p data-i18n="def.l3.body">基于 <code>sqlparser</code> AST 校验，拒绝 DDL / DML / SELECT INTO / 行锁 / EXPLAIN ANALYZE，并拦截 pg_sleep、dblink、lo_* 等副作用函数。未知 JDBC 方言走通用 AST 基线加词法检查兜底，风险最高的场景也能覆盖。</p>
+            <p data-i18n="def.l3.body">只读 SQL 入口基于 <code>sqlparser</code> AST 校验，拒绝 DDL / DML / SELECT INTO / 行锁 / EXPLAIN ANALYZE，并拦截 pg_sleep、dblink、lo_* 等副作用函数。未知 JDBC 方言会再经过通用 AST 与词法检查。</p>
           </article>
           <article class="defense-card reveal">
             <div class="defense-card-head">
@@ -745,7 +831,7 @@
               </div>
             </div>
             <h3 data-i18n="def.l4.name">数据库层</h3>
-            <p data-i18n="def.l4.body">SQLite 只读打开；MySQL 执行 <code>SET SESSION TRANSACTION READ ONLY</code>；PostgreSQL 设置 <code>default_transaction_read_only=on</code>。</p>
+            <p data-i18n="def.l4.body">执行查询时，SQLite 以只读模式打开，MySQL 执行 <code>SET SESSION TRANSACTION READ ONLY</code>，PostgreSQL 设置 <code>default_transaction_read_only=on</code>。</p>
           </article>
           <article class="defense-card reveal d1">
             <div class="defense-card-head">
@@ -775,8 +861,8 @@
         <div class="security-panel reveal">
           <div class="security-text">
             <span class="section-tag" data-i18n="sec.tag">安全说明</span>
-            <h2 data-i18n="sec.title">「只读」是护栏，不是全部</h2>
-            <p data-i18n="sec.desc">只读策略是降低风险的防护措施，不等同于绝对安全。接入真实数据前，建议同时落实以下措施：</p>
+            <h2 data-i18n="sec.title">接入真实数据前的安全设置</h2>
+            <p data-i18n="sec.desc">为查询和受控写入设置与业务相符的权限。</p>
             <ul class="security-list">
               <li data-i18n="sec.i1">为 DataNexa 单独创建最小权限数据库账号</li>
               <li data-i18n="sec.i2">对敏感表、字段与生产网络设置额外访问控制</li>

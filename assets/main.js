@@ -72,6 +72,73 @@
     });
   }
 
+  /* ---------- Restricted write control demos ---------- */
+  var writeDemoSwitch = document.getElementById("writeDemoSwitch");
+  var writeTableDemo = document.querySelector(".write-picker-demo");
+  var writeTokenDemo = document.querySelector(".write-token-demo");
+
+  function syncWriteDemoControls() {
+    if (writeTableDemo) {
+      writeTableDemo.querySelectorAll(".write-picker-row").forEach(function (row) {
+        var selected = row.getAttribute("aria-pressed") === "true";
+        row.setAttribute("aria-label", row.getAttribute(selected ? "data-selected" : "data-unselected"));
+      });
+    }
+    if (writeTokenDemo) {
+      writeTokenDemo.querySelectorAll(".write-grant").forEach(function (grant) {
+        var enabled = grant.getAttribute("aria-pressed") === "true";
+        grant.setAttribute("aria-label", grant.getAttribute(enabled ? "data-on" : "data-off"));
+      });
+    }
+  }
+
+  if (writeDemoSwitch) {
+    writeDemoSwitch.addEventListener("click", function () {
+      var enabled = writeDemoSwitch.getAttribute("aria-checked") !== "true";
+      writeDemoSwitch.setAttribute("aria-checked", String(enabled));
+      writeDemoSwitch.classList.toggle("on", enabled);
+      syncWriteDemoControls();
+    });
+  }
+  if (writeTableDemo) {
+    writeTableDemo.addEventListener("click", function (event) {
+      var row = event.target.closest(".write-picker-row");
+      if (!row) return;
+      var selected = row.getAttribute("aria-pressed") !== "true";
+      row.setAttribute("aria-pressed", String(selected));
+      row.classList.toggle("selected", selected);
+      row.querySelector(".write-picker-check").classList.toggle("checked", selected);
+      if (selected) {
+        var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        icon.setAttribute("viewBox", "0 0 12 12");
+        icon.setAttribute("aria-hidden", "true");
+        path.setAttribute("d", "m2.3 6.1 2.2 2.2 5-5");
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.7");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        icon.appendChild(path);
+        row.querySelector(".write-picker-check").replaceChildren(icon);
+      } else {
+        row.querySelector(".write-picker-check").replaceChildren();
+      }
+      syncWriteDemoControls();
+    });
+  }
+  if (writeTokenDemo) {
+    writeTokenDemo.addEventListener("click", function (event) {
+      var grant = event.target.closest(".write-grant");
+      if (!grant) return;
+      var enabled = grant.getAttribute("aria-pressed") !== "true";
+      grant.setAttribute("aria-pressed", String(enabled));
+      grant.classList.toggle("on", enabled);
+      syncWriteDemoControls();
+    });
+  }
+  document.addEventListener("datanexa:langchange", syncWriteDemoControls);
+  window.addEventListener("pageshow", syncWriteDemoControls);
   /* ---------- i18n ---------- */
   var i18n = {
     en: {
@@ -87,11 +154,51 @@
       "hero.badge": "Local read-only MCP gateway",
       "hero.title1": "Connect AI Agents to",
       "hero.title2": "your databases, safely",
-      "hero.sub": "DataNexa is a database MCP service running on your machine. It gives AI Agents a unified, controlled and auditable data access entry — enforcing read-only policies before queries, with limits on returned rows, execution time and connections.",
+      "hero.sub": "DataNexa is a local database MCP service for unified, controlled, and auditable access. Read-only queries are validated and constrained by row, time, and connection limits.",
       "hero.download": "Download",
       "hero.changelog": "Changelog",
       "hero.support": "Supported Databases",
       "hero.jdbc": "JDBC Support",
+      "write.section.tag": "Restricted writes",
+      "write.section.title": "Need an agent to update data?<br><span class=\"grad-text\">You stay in control of writes</span>",
+      "write.section.sub": "For tasks where an agent needs to help write data, while you keep control over database permissions.",
+      "write.switch.titlebar": "Restricted writes",
+      "write.switch.label": "Enable or disable restricted writes",
+      "write.switch.title": "Off by default, a click to switch",
+      "write.switch.desc": "Enable writes only on connections that need them. Switch them off any time without affecting read-only queries.",
+      "write.table.group": "Writable table examples",
+      "write.table.title": "Choose which tables can be written to",
+      "write.table.desc": "Select the tables that can receive write requests. Unselected tables stay read-only.",
+      "write.table.insert": "Insert",
+      "write.table.update": "Update",
+      "write.table.delete": "Delete",
+      "write.table.inventory.selected": "inventory_demo · Selected",
+      "write.table.inventory.unselected": "inventory_demo · Not selected",
+      "write.table.orderNotes.selected": "order_notes · Selected",
+      "write.table.orderNotes.unselected": "order_notes · Not selected",
+      "write.table.archive.selected": "archive_demo · Selected",
+      "write.table.archive.unselected": "archive_demo · Not selected",
+      "write.token.group": "Write grants for this token",
+      "write.token.group.inventory": "Write grants for Codex",
+      "write.token.group.order": "Write grants for ZCode",
+      "write.token.group.archive": "Write grants for DSH",
+      "write.token.agent": "Codex",
+      "write.token.agent.order": "ZCode",
+      "write.token.agent.archive": "DSH",
+      "write.token.insert": "Insert",
+      "write.token.update": "Update",
+      "write.token.delete": "Delete",
+      "write.token.insert.on": "Insert · Allowed",
+      "write.token.insert.off": "Insert · Not allowed",
+      "write.token.update.on": "Update · Allowed",
+      "write.token.update.off": "Update · Not allowed",
+      "write.token.delete.on": "Delete · Allowed",
+      "write.token.delete.off": "Delete · Not allowed",
+      "write.token.title": "Grant access by token and operation",
+      "write.token.desc": "Grant INSERT, UPDATE and DELETE separately for each token, or leave it with no write permissions.",
+      "write.preview.alt": "DataNexa local approval window showing a single-row change and the approval choices.",
+      "write.preview.light": "assets/write-approval-light-en.webp",
+      "write.preview.dark": "assets/write-approval-dark-en.webp",
       "why.lead1": "Connecting AI to a database is easy. Making it ",
       "why.lead2": "controlled and trustworthy",
       "why.lead3": " is the hard part.",
@@ -106,14 +213,14 @@
       "why.r3.note": "A complete local audit trail: which SQL, when it ran, and how it turned out — every access is traceable.",
       "flow.agent": "AI Agent",
       "flow.db": "Your Database",
-      "flow.caption": "Every query is validated against the SQL syntax tree — only read-only statements pass, so Agents can never write to your data",
+      "flow.caption": "Every SQL query passes syntax tree validation. The query endpoint only accepts read-only statements.",
       "features.tag": "Features",
-      "features.title": "Every detail designed for controlled access",
-      "features.sub": "From connection management to audit trails, DataNexa moves the database security boundary between the Agent and your data.",
+      "features.title": "Designed for safe read-only access",
+      "features.sub": "DataNexa combines connection management, query validation, resource limits, and auditing to help keep agent access to your data under control.",
       "f1.title": "Unified Connections",
-      "f1.desc": "Manage read-only connections for SQLite, MySQL and PostgreSQL in one place, reach more databases via JDBC support, with diagnostics and import/export.",
+      "f1.desc": "Manage SQLite, MySQL and PostgreSQL connections in one place. Reach more databases via JDBC, with connection diagnostics and import and export.",
       "f2.title": "AST-Level Read-Only Validation",
-      "f2.desc": "Queries are validated against the SQL syntax tree, structurally rejecting any writes or DDL operations.",
+      "f2.desc": "Queries are validated against the SQL syntax tree. The read-only SQL endpoint rejects writes and DDL.",
       "f3.title": "Secure Credential Storage",
       "f3.desc": "Database passwords live in the OS credential store, never in plain config files. Tokens support manual rotation.",
       "f4.title": "Resource Guardrails",
@@ -123,15 +230,15 @@
       "f6.title": "Fine-Grained Controls",
       "f6.desc": "Per-tool toggles and an emergency kill switch expose only the MCP tools your task requires.",
       "tools.tag": "MCP Tools",
-      "tools.title": "Seven handy read-only tools",
-      "tools.sub": "Built on Streamable HTTP and JSON-RPC 2.0, grouped into Discovery / Access / Analysis, each independently toggleable.",
+      "tools.title": "Seven read-only tools for database access",
+      "tools.sub": "Discover connections and schemas, inspect and read data, run read-only queries, and analyze SQL.",
       "tools.g1.title": "Discovery",
       "tools.g1.count": "3 tools",
       "tools.g2.title": "Access",
       "tools.g2.count": "2 tools",
       "tools.g3.title": "Analysis",
       "tools.g3.count": "2 tools",
-      "t1.desc": "List enabled local read-only database connections.",
+      "t1.desc": "List enabled local database connections.",
       "t2.desc": "List all tables and views under a connection.",
       "t3.desc": "Describe the columns of a given table.",
       "t4.desc": "Read a small bounded sample from a table.",
@@ -169,9 +276,9 @@
       "native.sub": "Built on SQLx from the Rust ecosystem. Support for all three databases ships inside DataNexa — just fill in the connection details. No JVM, no drivers to install.",
       "native.badge.embedded": "Embedded",
       "native.badge.protocol": "Native protocol",
-      "native.sqlite.desc": "A single-file embedded database, the go-to for local development and small projects. DataNexa opens the file read-only — no server process required.",
-      "native.mysql.desc": "DataNexa connects over SQLx's native protocol, switching the session to a read-only transaction before execution. No drivers to install.",
-      "native.pg.desc": "Also connected via the SQLx native protocol, with <code>default_transaction_read_only</code> enabled on the session — plus AST validation as a second line of defense.",
+      "native.sqlite.desc": "A single-file embedded database for local development and small projects. Queries open the file read-only without a server process.",
+      "native.mysql.desc": "DataNexa connects over the native SQLx protocol and uses read-only transactions for queries. No drivers to install.",
+      "native.pg.desc": "DataNexa connects over the native SQLx protocol, sets <code>default_transaction_read_only</code> for query sessions and validates queries against the SQL syntax tree.",
       "native.m.zerodeploy": "Zero setup",
       "native.m.roopen": "Read-only open",
       "native.m.singlefile": "Single file",
@@ -182,7 +289,6 @@
       "jdbc.title": "Databases without native support?<br><span class=\"grad-text\">DataNexa can still reach them</span>",
       "jdbc.sub": "Enterprise databases, domestic databases, legacy systems — if the vendor ships a JDBC driver, add it to DataNexa, paste a connection URL, and you are in. The same read-only checks and audit trail still apply.",
       "jdbc.panel.title": "DataNexa now supports JDBC connections",
-      "jdbc.ver": "Tech Preview",
       "jdbc.panel.desc": "Just like creating a native connection: pick an installed driver, paste the JDBC URL, test and save — then hand it to your AI Agent to query.",
       "jdbc.drivers": "Get a driver by",
       "jdbc.driver.maven": "Maven coordinates",
@@ -211,25 +317,25 @@
       "s4.desc": "Copy the connection config into any MCP-capable client.",
       "def.tag": "Defense in Depth",
       "def.title": "Multiple constraints, reducing risk layer by layer",
-      "def.sub": "From network to audit, guarded across the full chain.",
+      "def.sub": "Multiple safeguards protect each query, from the local connection to the audit log.",
       "def.legend.block": "Blocked",
       "def.legend.pass": "Read-only pass",
-      "def.caption": "Writes and dangerous statements are stopped long before they reach your database — only read-only queries get through.",
+      "def.caption": "The read-only SQL endpoint blocks writes and unsafe statements. Restricted writes follow a separate authorization and approval flow.",
       "def.l1.name": "Network",
       "def.l1.body": "Listens only on <code>127.0.0.1</code> / <code>localhost</code>, with a strict CSP and Host / Origin header checks, keeping traffic on the local machine.",
       "def.l2.name": "Authentication",
       "def.l2.body": "Bearer token (UUIDv4) on by default, with manual rotation that needs no server restart.",
       "def.l3.name": "Syntax",
-      "def.l3.body": "Validated via the <code>sqlparser</code> AST — rejects DDL / DML / SELECT INTO / row locks / EXPLAIN ANALYZE, and blocks side-effect functions like pg_sleep, dblink and lo_*. Unknown JDBC dialects go through a generic AST baseline plus lexical fallback, so even the highest-risk dialects are covered.",
+      "def.l3.body": "The read-only SQL endpoint validates via the <code>sqlparser</code> AST — rejecting DDL / DML / SELECT INTO / row locks / EXPLAIN ANALYZE and blocking side-effect functions like pg_sleep, dblink and lo_*. Unknown JDBC dialects go through a generic AST baseline and lexical fallback.",
       "def.l4.name": "Database",
-      "def.l4.body": "SQLite opened read-only; MySQL runs <code>SET SESSION TRANSACTION READ ONLY</code>; PostgreSQL sets <code>default_transaction_read_only=on</code>.",
+      "def.l4.body": "For queries, SQLite opens read-only, MySQL runs <code>SET SESSION TRANSACTION READ ONLY</code>, and PostgreSQL sets <code>default_transaction_read_only=on</code>.",
       "def.l5.name": "Resource",
       "def.l5.body": "Rows 1–5000, timeout 500–60000ms, pool 1–3, result 64KB–8MB, global concurrency 8, rate limit 2/s — constraining the blast radius of runaway queries.",
       "def.l6.name": "Audit",
       "def.l6.body": "Local SQLite (WAL) records 5 statuses, SQL literals can be redacted, old entries are purged by a configurable retention window (3/7/15/30 days), and error messages are redacted too.",
       "sec.tag": "Security",
-      "sec.title": "Read-only is a guardrail, not everything",
-      "sec.desc": "Read-only policies reduce risk but are not absolute safety. Before connecting real data, consider these measures:",
+      "sec.title": "Prepare database access carefully",
+      "sec.desc": "Use least-privilege credentials and review access permissions for real data:",
       "sec.i1": "Create a dedicated least-privilege database account for DataNexa",
       "sec.i2": "Add extra access controls for sensitive tables, fields and production networks",
       "sec.i3": "Keep Bearer Token authentication on and never leak the token",
@@ -299,7 +405,7 @@
       });
       root.setAttribute("lang", "en");
       langBtn.textContent = "EN";
-      document.title = document.body.getAttribute("data-title-en") || "DataNexa — Local Read-Only Database MCP Gateway for AI Agents";
+      document.title = document.body.getAttribute("data-title-en") || "DataNexa — Local Database MCP Gateway for AI Agents";
     } else {
       nodes.forEach(function (node) {
         var key = node.getAttribute("data-i18n");
@@ -308,7 +414,7 @@
       });
       root.setAttribute("lang", "zh-CN");
       langBtn.textContent = "中";
-      document.title = document.body.getAttribute("data-title-zh") || "DataNexa — 面向 AI Agent 的本地只读数据库 MCP 网关";
+      document.title = document.body.getAttribute("data-title-zh") || "DataNexa — 面向 AI Agent 的本地数据库 MCP 网关";
     }
 
     /* Attribute translations (placeholders, aria-labels…) live in their own cache,
