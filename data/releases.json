@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-10-30T05:45:26.325Z",
+  "generatedAt": "2026-12-12T07:47:30.355Z",
   "source": {
     "repository": "MingoZacwu/DataNexa",
     "releasesUrl": "https://github.com/MingoZacwu/DataNexa/releases",
@@ -11,9 +11,46 @@
       "sections": 1
     }
   },
-  "latest": "v0.8.3",
-  "latestStable": "v0.8.3",
+  "latest": "v0.9.0",
+  "latestStable": "v0.9.0",
   "releases": [
+    {
+      "tag": "v0.9.0",
+      "version": "0.9.0",
+      "name": "DataNexa v0.9.0",
+      "publishedAt": "2026-12-12T07:47:11Z",
+      "date": "2026-12-12",
+      "url": "https://github.com/MingoZacwu/DataNexa/releases/tag/v0.9.0",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "DataNexa_0.9.0_universal.dmg",
+          "platform": "macos",
+          "sizeBytes": 43268816,
+          "downloadUrl": "https://github.com/MingoZacwu/DataNexa/releases/download/v0.9.0/DataNexa_0.9.0_universal.dmg"
+        },
+        {
+          "name": "DataNexa_0.9.0_x64-setup.exe",
+          "platform": "windows",
+          "sizeBytes": 18121002,
+          "downloadUrl": "https://github.com/MingoZacwu/DataNexa/releases/download/v0.9.0/DataNexa_0.9.0_x64-setup.exe"
+        }
+      ],
+      "notesSource": "changelog",
+      "notes": {
+        "zh": {
+          "html": "<h2 id=\"v0.9.0--版本亮点\">版本亮点</h2>\n<ul>\n  <li>SQLite、MySQL 和 PostgreSQL 新增受控写入(预览版)。允许用户在有需要的时候让 Agent 可以通过 DataNexa 进行受控的写入动作。</li>\n  <li>新增恢复模式。配置文件无法加载时，DataNexa 不再直接退出，可从恢复页面打开配置目录，或备份后重置。</li>\n</ul>\n<h2 id=\"v0.9.0--新增功能\">新增功能</h2>\n<h3 id=\"v0.9.0--受控写入预览版\">受控写入（预览版）</h3>\n<ul>\n  <li>支持向已授权的表插入单行，或按完整主键更新、删除单行。原有 SQL 工具和 JDBC 连接仍然只读。</li>\n  <li>在“受控写入”页面设置可写的连接和表，并为访问令牌授予插入、更新或删除权限。每次写入请求都会通过弹窗提示用户进行审批。</li>\n  <li>通过 MCP 提交写入请求后会立即收到回执。审批和执行结果可在审计页面查看。</li>\n  <li>此功能默认关闭，并受到多层权限管控。不会影响到 DataNexa 的只读保护效果。</li>\n</ul>\n<h3 id=\"v0.9.0--恢复模式\">恢复模式</h3>\n<ul>\n  <li>无法读取或解析 DataNexa 的关键配置时会自动进入恢复模式。可手动修复文件后重启，或选择“备份并重置”，恢复默认配置。</li>\n</ul>\n<h2 id=\"v0.9.0--调整与改进\">调整与改进</h2>\n<ul>\n  <li>调整“新增/编辑数据库连接”窗口的布局，优化用户体验。</li>\n  <li>选择常见 JDBC 驱动时，连接窗口会填入 URL 模板，不会覆盖手动填写的 URL。驱动类可自动识别，也可手动指定。</li>\n  <li>编辑连接时会标明密码是否已保存，可选择清除，保存后生效。</li>\n  <li>修复 PostgreSQL 只读查询中的 <code>LATERAL … WITH ORDINALITY</code> 被误拦截的问题。</li>\n</ul>",
+          "url": "https://github.com/MingoZacwu/DataNexa/blob/HEAD/CHANGELOG.md",
+          "empty": false
+        },
+        "en": {
+          "html": "<h2 id=\"v0.9.0--highlights\">Highlights</h2>\n<ul>\n  <li>Added restricted writes (preview) for SQLite, MySQL, and PostgreSQL. You can now allow agents to submit write requests through DataNexa when needed.</li>\n  <li>Added recovery mode. If the configuration file fails to load, DataNexa opens a recovery screen instead of quitting. From there, you can open the configuration folder or back up and reset the configuration.</li>\n</ul>\n<h2 id=\"v0.9.0--added\">Added</h2>\n<h3 id=\"v0.9.0--restricted-writes-preview\">Restricted Writes (Preview)</h3>\n<ul>\n  <li>Insert one row into an authorized table, or update or delete one row by its full primary key. Existing SQL tools and JDBC connections remain read-only.</li>\n  <li>Use the Restricted Writes page to select connections and tables that allow writes, and grant insert, update, or delete permissions to access tokens. DataNexa prompts you to approve each write request.</li>\n  <li>Submitting a write through MCP returns a receipt immediately. The Audit page shows approval and execution results.</li>\n  <li>Restricted writes are off by default and require explicit permission at several levels. Existing read-only protections are unchanged.</li>\n</ul>\n<h3 id=\"v0.9.0--recovery-mode\">Recovery Mode</h3>\n<ul>\n  <li>DataNexa enters recovery mode automatically if it cannot read or parse its configuration file. Fix the file and restart, or choose “Back up and reset” to restore the default configuration.</li>\n</ul>\n<h2 id=\"v0.9.0--changes-and-improvements\">Changes and Improvements</h2>\n<ul>\n  <li>Updated the layout of the dialog for adding or editing database connections.</li>\n  <li>Selecting a common JDBC driver fills in a URL template without replacing a URL you entered. The driver class can be detected automatically or set manually.</li>\n  <li>The connection editor shows whether a password is saved. You can choose to clear it the next time you save.</li>\n  <li>Valid PostgreSQL read-only queries using <code>LATERAL … WITH ORDINALITY</code> are no longer blocked by the SQL policy.</li>\n</ul>",
+          "url": "https://github.com/MingoZacwu/DataNexa/blob/HEAD/CHANGELOG.md",
+          "empty": false,
+          "fallbackFromZh": false
+        }
+      }
+    },
     {
       "tag": "v0.8.3",
       "version": "0.8.3",
@@ -36,7 +73,7 @@
           "downloadUrl": "https://github.com/MingoZacwu/DataNexa/releases/download/v0.8.3/DataNexa_0.8.3_x64-setup.exe"
         }
       ],
-      "notesSource": "changelog",
+      "notesSource": "archive",
       "notes": {
         "zh": {
           "html": "<h2 id=\"v0.8.3--版本亮点\">版本亮点</h2>\n<ul>\n  <li>MCP 服务现在可在启动 DataNexa 时自动运行，并新增后台运行提示，方便了解关闭窗口后服务仍可继续运行。</li>\n  <li>新增可选的 GitHub 下载加速，帮助网络连接不稳定的用户检查更新、下载应用安装包和 Java 运行时。</li>\n  <li>新增“帮助与反馈”页面，可直接打开在线使用手册或前往 GitHub 提交问题与建议。</li>\n</ul>\n<h2 id=\"v0.8.3--新增功能\">新增功能</h2>\n<h3 id=\"v0.8.3--mcp-自动启动与后台运行\">MCP 自动启动与后台运行</h3>\n<ul>\n  <li>新增“启动 DataNexa 时自动开启 MCP 服务”设置。启用后，每次启动应用都会自动启动 MCP 服务；开启“登录时启动 DataNexa”后，MCP 服务也会始终随应用自动启动。</li>\n  <li>首次启动 MCP 服务后，概览页会提示 DataNexa 可以在关闭窗口后继续于后台运行，并提供开启开机自启动的快捷操作。提示只显示一次。</li>\n</ul>\n<h3 id=\"v0.8.3--github-下载加速\">GitHub 下载加速</h3>\n<ul>\n  <li>设置中新增可选的 GH-Proxy 加速开关，用于应用更新检查、安装包下载和托管 Java 运行时下载。</li>\n  <li>加速请求失败时会自动改用 GitHub 直连。下载的应用安装包和 Java 运行时仍会执行签名或 SHA-256 校验。</li>\n</ul>\n<h3 id=\"v0.8.3--帮助与反馈\">帮助与反馈</h3>\n<ul>\n  <li>侧边栏新增“帮助与反馈”页面，可打开在线使用手册或 GitHub 问题反馈入口。</li>\n  <li>macOS 菜单栏菜单现已本地化，并增加打开帮助文档的入口。</li>\n</ul>\n<h2 id=\"v0.8.3--调整与问题修复\">调整与问题修复</h2>\n<ul>\n  <li>修复更新设置中的开关会响应到其他开关状态的问题；现在每个开关只控制自身选项。</li>\n</ul>",
