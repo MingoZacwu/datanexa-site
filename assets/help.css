@@ -825,10 +825,10 @@ kbd {
   margin: 24px 0 28px;
 }
 
-/* 竖长截图：画布宽度与其它图一致，图片限高并居中 */
+/* 竖长截图：画布宽度与其它图一致，图片限高并居中；图注仍沿用左对齐 */
 .doc-shot-tall { --shot-tall-height: min(640px, 68vh); }
 .doc-shot-tall .shot-frame { width: 100%; }
-.doc-shot-tall figcaption { justify-content: center; text-align: center; }
+.doc-shot-tall figcaption { justify-content: flex-start; text-align: left; }
 .doc-shot-tall .shot-placeholder {
   aspect-ratio: auto;
   height: var(--shot-tall-height);

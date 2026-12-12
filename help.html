@@ -219,19 +219,24 @@
         <section class="doc-section" id="start">
           <div class="doc-chapter"><span>01</span><span data-i18n="doc.ch.start">开始使用</span></div>
           <h2><span data-i18n="doc.start.title">第一次打开 DataNexa</span><a class="doc-anchor" href="#start" aria-label="链接到本节">#</a></h2>
-          <p class="doc-lead" data-i18n="doc.start.lead">DataNexa 是一个运行在你本机的数据库 MCP 网关。它把 SQLite、MySQL、PostgreSQL 以及通过 JDBC 接入的数据库，统一成一份 MCP 服务提供给 AI Agent；常规数据访问走只读策略、资源限制与审计，原生数据库还可选用受控写入，由本机用户逐次审批。</p>
+          <p class="doc-lead" data-i18n="doc.start.lead">DataNexa 在本机运行，为 AI Agent 提供 SQLite、MySQL、PostgreSQL 和 JDBC 数据库的 MCP 接口。查询默认只读，并受资源限制和审计记录保护；SQLite、MySQL 和 PostgreSQL 还支持逐条审批的受控写入。</p>
 
 
           <h3 class="doc-h3" data-i18n="doc.start.installTitle">安装与首次启动</h3>
           <ol>
-            <li data-i18n="doc.start.installLi1">从 <a href="https://github.com/MingoZacwu/DataNexa/releases" target="_blank" rel="noopener">GitHub Releases</a> 下载对应系统的安装包，安装后启动 DataNexa。安装包不内置 Java 运行时，JDBC 功能会在需要时单独准备。</li>
-            <li data-i18n="doc.start.installLi2">首次打开会进入<b>概览</b>页。此时 MCP 服务尚未启动，连接数为 0，属于正常状态。</li>
-            <li data-i18n="doc.start.installLi3">建议先完成<b>新建数据库连接 → 测试连接 → 启动 MCP 服务 → 接入 Agent</b> 四步。</li>
+            <li data-i18n="doc.start.installLi1">从 <a href="https://github.com/MingoZacwu/DataNexa/releases" target="_blank" rel="noopener">GitHub Releases</a> 下载对应系统的安装包并启动。安装包不含 Java 运行时；使用 JDBC 时，可在设置中下载运行时或指定本机已有的 Java。</li>
+            <li data-i18n="doc.start.installLi2">首次启动会打开「概览」页。MCP 服务尚未启动，连接数为 0。</li>
+            <li data-i18n="doc.start.installLi3">建议按顺序完成：新建数据库连接、测试连接、启动 MCP 服务，再接入 Agent。</li>
           </ol>
 
           <div class="callout callout-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>
-            <div class="callout-body"><span class="callout-title" data-i18n="doc.start.noteTitle">关闭窗口不等于停止服务</span><span data-i18n="doc.start.noteText">DataNexa 关闭窗口后会继续在后台提供 MCP 服务。如果希望开机后自动恢复，可在「设置 → 通用 → 启动与后台」中开启「开机自启动」与「启动 DataNexa 时自动开启 MCP 服务」。</span></div>
+            <div class="callout-body"><span class="callout-title" data-i18n="doc.start.noteTitle">关闭窗口后服务仍在运行</span><span data-i18n="doc.start.noteText">关闭窗口不会停止 MCP 服务。要在登录系统后自动启动应用和服务，请到「设置 → 通用 → 启动与后台」开启「开机自启动」和「启动 DataNexa 时自动开启 MCP 服务」。</span></div>
+          </div>
+
+          <div class="callout callout-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
+            <div class="callout-body"><span class="callout-title" data-i18n="doc.start.recoveryTitle">配置文件无法读取时</span><span data-i18n="doc.start.recoveryText">启动时如果无法读取或解析 <code>config.toml</code>，DataNexa 会停在恢复页面并显示文件位置和错误详情。你可以打开文件夹修复配置后重启；也可以选择「备份并重置」，恢复默认配置。重置会清除连接、访问令牌和其他设置，数据库密码仍保存在系统凭证库中。</span></div>
           </div>
 
           <figure class="doc-shot">
@@ -245,7 +250,7 @@
               </div>
               <img src="assets/help/01-overview.png" alt="DataNexa 概览页，展示服务状态、数据库连接数、MCP 工具数与最近日志" loading="lazy" decoding="async">
             </div>
-            <figcaption><span class="shot-num">图 1-1</span><span data-i18n="doc.fig.overview">概览页是每次打开应用后的起点，服务状态与调用情况都在这里汇总。</span></figcaption>
+            <figcaption><span class="shot-num">图 1-1</span><span data-i18n="doc.fig.overview">概览页显示服务状态和近期调用记录。</span></figcaption>
           </figure>
 
           <h3 class="doc-h3" data-i18n="doc.start.dataTitle">你的数据存在哪里</h3>
@@ -259,19 +264,19 @@
                   <tr><td data-i18n="doc.start.dataR1a">连接元数据</td><td data-i18n="doc.start.dataR1b">本地 TOML 配置文件</td><td data-i18n="doc.start.dataR1c">名称、类型、主机、端口、数据库、限额等；不含密码。</td></tr>
                   <tr><td data-i18n="doc.start.dataR2a">数据库密码</td><td data-i18n="doc.start.dataR2b">操作系统凭证库</td><td data-i18n="doc.start.dataR2c">macOS 钥匙串、Windows 凭据管理器。</td></tr>
                   <tr><td data-i18n="doc.start.dataR3a">审计日志</td><td data-i18n="doc.start.dataR3b">本地 SQLite（WAL）</td><td data-i18n="doc.start.dataR3c">按保留天数自动清理，可在审计日志页查看。</td></tr>
-                  <tr><td data-i18n="doc.start.dataR4a">JDBC 驱动与运行时</td><td data-i18n="doc.start.dataR4b">应用数据目录</td><td data-i18n="doc.start.dataR4c">可在「设置 → 存储与性能」查看占用并打开目录。</td></tr>
+                  <tr><td data-i18n="doc.start.dataR4a">JDBC 驱动与运行时</td><td data-i18n="doc.start.dataR4b">应用数据目录</td><td data-i18n="doc.start.dataR4c">在「设置 → 存储与性能」查看占用或打开目录。</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
-          <p data-i18n="doc.start.dataNote">导出连接文件会把数据库密码写入文件（默认要求设置加密密码）。请只在受控位置保存，迁移完成后及时删除。</p>
+          <p data-i18n="doc.start.dataNote">导出的连接文件包含数据库密码。加密导出时请记住密码；迁移完成后删除不再需要的文件。</p>
         </section>
 
         <!-- 02 界面导览 -->
         <section class="doc-section" id="interface">
           <div class="doc-chapter"><span>02</span><span data-i18n="doc.ch.interface">界面导览</span></div>
-          <h2><span data-i18n="doc.interface.title">七个页面分别做什么</span><a class="doc-anchor" href="#interface" aria-label="链接到本节">#</a></h2>
-          <p class="doc-lead" data-i18n="doc.interface.lead">DataNexa 的左侧导航固定为七项：概览、数据库连接、工具、访问控制、受控写入、审计日志、设置。日常使用基本沿着这条路径：先准备数据源与权限，再到「概览」启动服务，最后把配置交给 Agent。</p>
+          <h2><span data-i18n="doc.interface.title">导航栏中的八个入口</span><a class="doc-anchor" href="#interface" aria-label="链接到本节">#</a></h2>
+          <p class="doc-lead" data-i18n="doc.interface.lead">左侧导航栏有八个入口：概览、数据库连接、工具、访问控制、受控写入、审计日志、设置，以及分隔线下方的「帮助与反馈」。常见流程是配置数据库和权限、启动服务，再将接入配置交给 Agent。</p>
 
           <div class="doc-table-wrap">
             <div class="doc-table-scroll">
@@ -280,30 +285,31 @@
                   <tr><th data-i18n="doc.interface.th1">页面</th><th data-i18n="doc.interface.th2">用来做什么</th><th data-i18n="doc.interface.th3">对应章节</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><span data-i18n="doc.nav.overview">概览</span></td><td data-i18n="doc.interface.r1">看服务状态与近 24 小时调用，启动/停止服务，复制接入配置，处理首次使用的引导。</td><td><a href="#service" data-i18n="doc.interface.link1">MCP 服务与接入</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.connections">数据库连接</span></td><td data-i18n="doc.interface.r2">新增、编辑、启停连接，测试与诊断，紧急断连，导入导出。</td><td><a href="#connections" data-i18n="doc.interface.link2">数据库连接</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.tools">工具</span></td><td data-i18n="doc.interface.r3">开关十个 MCP 工具，控制 Agent 能看见、能调用的能力。</td><td><a href="#tools" data-i18n="doc.interface.link3">MCP 工具参考</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.access">访问控制</span></td><td data-i18n="doc.interface.r4">创建命名令牌，为不同 Agent 分配不同的数据库与工具权限。</td><td><a href="#access" data-i18n="doc.interface.link4">访问控制</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.write">受控写入</span></td><td data-i18n="doc.interface.write">为连接和令牌设置写入范围，查看待审批请求。</td><td><a href="#write" data-i18n="doc.nav.write">受控写入</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.audit">审计日志</span></td><td data-i18n="doc.interface.r5">按时间、工具、连接、状态筛选调用记录，查看 SQL 与结果详情。</td><td><a href="#audit" data-i18n="doc.interface.link5">审计日志</a></td></tr>
-                  <tr><td><span data-i18n="doc.nav.settings">设置</span></td><td data-i18n="doc.interface.r6">外观、语言、服务策略、审计保留、JDBC 驱动与运行时、存储与更新。</td><td><a href="#settings" data-i18n="doc.interface.link6">设置</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.overview">概览</span></td><td data-i18n="doc.interface.r1">查看服务状态和近 24 小时调用记录，启动或停止服务，复制接入配置。</td><td><a href="#service" data-i18n="doc.interface.link1">MCP 服务与接入</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.connections">数据库连接</span></td><td data-i18n="doc.interface.r2">新增、编辑、启用或暂停连接；测试、诊断、断连及导入导出。</td><td><a href="#connections" data-i18n="doc.interface.link2">数据库连接</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.tools">工具</span></td><td data-i18n="doc.interface.r3">启用或关闭 MCP 工具，控制 Agent 可调用的功能。</td><td><a href="#tools" data-i18n="doc.interface.link3">MCP 工具参考</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.access">访问控制</span></td><td data-i18n="doc.interface.r4">创建访问令牌，为不同 Agent 设置数据库和工具权限。</td><td><a href="#access" data-i18n="doc.interface.link4">访问控制</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.write">受控写入</span></td><td data-i18n="doc.interface.write">设置连接、数据表和令牌的写入权限，处理待审批请求。</td><td><a href="#write" data-i18n="doc.nav.write">受控写入</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.audit">审计日志</span></td><td data-i18n="doc.interface.r5">筛选调用记录，查看 SQL、状态和结果。</td><td><a href="#audit" data-i18n="doc.interface.link5">审计日志</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.settings">设置</span></td><td data-i18n="doc.interface.r6">管理外观、服务策略、审计、JDBC、存储和更新。</td><td><a href="#settings" data-i18n="doc.interface.link6">设置</a></td></tr>
+                  <tr><td><span data-i18n="doc.nav.help">帮助与反馈</span></td><td data-i18n="doc.interface.r7">查看帮助文档、更新日志和已知问题，或提交反馈。</td><td><a href="#faq" data-i18n="doc.interface.link7">常见问题</a></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <figure class="doc-shot doc-shot-tall">
-            <div class="shot-frame" style="--shot-ratio: 891 / 1687">
+            <div class="shot-frame" style="--shot-ratio: 829 / 1744">
               <div class="shot-placeholder" aria-hidden="true">
                 <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
-                <span class="shot-label" data-i18n="doc.interface.shotLabel">截图占位 · 22</span>
-                <code class="shot-name">22-sidebar-navigation.png</code>
-                <span class="shot-desc" data-i18n="doc.interface.shotDesc">左侧导航栏特写：七个菜单项、底部服务状态与主题切换。</span>
-                <span class="shot-size" data-i18n="doc.interface.shotSize">建议 720 × 1000 · PNG · 深色主题</span>
+                <span class="shot-label" data-i18n="doc.interface.shotLabel">截图占位 · 02</span>
+                <code class="shot-name">02-sidebar-navigation.png</code>
+                <span class="shot-desc" data-i18n="doc.interface.shotDesc">左侧导航栏特写：八个菜单项，分隔线下是「帮助与反馈」，底部是服务状态与启停按钮。</span>
+                <span class="shot-size" data-i18n="doc.interface.shotSize">建议 829 × 1744 · PNG · 浅色主题</span>
               </div>
-              <img src="assets/help/02-sidebar-navigation.png" alt="DataNexa 左侧导航栏，包含概览、数据库连接、工具、访问控制、受控写入、审计日志与设置" loading="lazy" decoding="async">
+              <img src="assets/help/02-sidebar-navigation.png" alt="DataNexa 左侧导航栏，包含概览、数据库连接、工具、访问控制、受控写入、审计日志、设置与帮助与反馈八个入口" loading="lazy" decoding="async">
             </div>
-            <figcaption><span class="shot-num">图 2-1</span><span data-i18n="doc.fig.sidebar">左侧导航是唯一的全局入口，底部会一直显示服务状态。</span></figcaption>
+            <figcaption><span class="shot-num">图 2-1</span><span data-i18n="doc.fig.sidebar">侧边栏列出各页面入口，底部显示服务状态。</span></figcaption>
           </figure>
 
           <h3 class="doc-h3" data-i18n="doc.interface.topTitle">顶栏与全局状态</h3>
@@ -312,9 +318,9 @@
 
           <h3 class="doc-h3" data-i18n="doc.interface.themeTitle">主题、语言与动效</h3>
           <ul>
-            <li data-i18n="doc.interface.themeLi1"><strong>主题：</strong>侧边栏底部的按钮在浅色与深色之间切换；「设置 → 通用 → 显示」还可以选择「跟随系统」。</li>
-            <li data-i18n="doc.interface.themeLi2"><strong>语言：</strong>「设置 → 通用 → 显示 → 界面语言」可在简体中文与 English 之间切换，立即生效。</li>
-            <li data-i18n="doc.interface.themeLi3"><strong>动效：</strong>「MCP 被调用时显示能量脉冲」默认开启。调用成功与失败会在概览状态卡上留下不同颜色的反馈。</li>
+            <li data-i18n="doc.interface.themeLi1"><strong>主题：</strong>在「设置 → 通用 → 显示 → 主题」选择浅色、深色或跟随系统。</li>
+            <li data-i18n="doc.interface.themeLi2"><strong>语言：</strong>在「设置 → 通用 → 显示 → 界面语言」切换简体中文或 English；概览页右上角也可切换语言。</li>
+            <li data-i18n="doc.interface.themeLi3"><strong>动效：</strong>「MCP 被调用时显示能量脉冲」默认开启；成功和失败会显示不同颜色。</li>
           </ul>
         </section>
 
@@ -322,16 +328,16 @@
         <section class="doc-section" id="quickstart">
           <div class="doc-chapter"><span>03</span><span data-i18n="doc.ch.quickstart">快速接入</span></div>
           <h2><span data-i18n="doc.quickstart.title">四步接入 Agent</span><a class="doc-anchor" href="#quickstart" aria-label="链接到本节">#</a></h2>
-          <p class="doc-lead" data-i18n="doc.quickstart.lead">如果你刚装好 DataNexa，跟着这一章走一遍即可完成最小可用配置。每一步都可以在后续章节找到更细的说明。</p>
+          <p class="doc-lead" data-i18n="doc.quickstart.lead">按以下步骤完成数据库连接、服务启动和 Agent 接入。详细设置见后续章节。</p>
 
           <div class="doc-steps">
             <div class="doc-step">
               <h4 data-i18n="doc.quickstart.s1t">新建连接</h4>
-              <p data-i18n="doc.quickstart.s1p">进入「数据库连接 → 新建连接」，选择数据库类型并填写连接信息。强烈建议使用数据库侧的只读账号；SQLite 需要选择数据库文件。</p>
+              <p data-i18n="doc.quickstart.s1p">进入「数据库连接 → 新建连接」，选择数据库类型并填写连接信息。建议使用数据库侧的只读账号；SQLite 需选择数据库文件。</p>
             </div>
             <div class="doc-step">
               <h4 data-i18n="doc.quickstart.s2t">测试连接</h4>
-              <p data-i18n="doc.quickstart.s2p">保存后点击「测试连接」，确认网络、凭证与权限都正确。失败时先看错误信息，再用「诊断连接」检查凭证状态与地址。</p>
+              <p data-i18n="doc.quickstart.s2p">保存连接后点击「测试连接」。如果失败，先查看错误信息，再用「诊断连接」检查地址和凭证。</p>
             </div>
             <div class="doc-step">
               <h4 data-i18n="doc.quickstart.s3t">启动服务</h4>
@@ -339,7 +345,7 @@
             </div>
             <div class="doc-step">
               <h4 data-i18n="doc.quickstart.s4t">接入 Agent</h4>
-              <p data-i18n="doc.quickstart.s4p">点击「复制接入配置」，把生成的内容交给支持 MCP 的客户端；或按第六章的 JSON 示例手动填写。完成后让 Agent 调用一次 list_connections 验证。</p>
+              <p data-i18n="doc.quickstart.s4p">点击「复制接入配置」并粘贴到 MCP 客户端，或按第六章的 JSON 示例手动配置。之后让 Agent 调用 <code>datanexa_list_connections</code> 确认连接成功。</p>
             </div>
           </div>
 
@@ -354,21 +360,21 @@
               </div>
               <img src="assets/help/03-quickstart-cards.png" alt="DataNexa 概览页的快速开始三张卡片" loading="lazy" decoding="async">
             </div>
-            <figcaption><span class="shot-num">图 3-1</span><span data-i18n="doc.fig.quickstart">概览页把接入流程拆成了三张卡片，点击即可跳到对应操作。</span></figcaption>
+            <figcaption><span class="shot-num">图 3-1</span><span data-i18n="doc.fig.quickstart">概览页提供连接、启动服务和接入 Agent 的快捷入口。</span></figcaption>
           </figure>
 
           <h3 class="doc-h3" data-i18n="doc.quickstart.checkTitle">完成前的自查清单</h3>
           <ul>
-            <li data-i18n="doc.quickstart.check1">连接状态为「启用」，而不是「暂停」。</li>
+            <li data-i18n="doc.quickstart.check1">连接状态为「启用」。</li>
             <li data-i18n="doc.quickstart.check2">服务状态显示「运行中」，并记下端点地址与端口。</li>
             <li data-i18n="doc.quickstart.check3">Bearer 鉴权开启时，客户端配置里带有正确的 <code>Authorization</code> 头。</li>
-            <li data-i18n="doc.quickstart.check4">至少保持 <code>datanexa_list_connections</code> 与 <code>datanexa_get_schema</code> 两个工具开启，便于 Agent 先发现数据结构。</li>
+            <li data-i18n="doc.quickstart.check4">启用 <code>datanexa_list_connections</code> 和 <code>datanexa_get_schema</code>，让 Agent 查看连接和数据结构。</li>
             <li data-i18n="doc.quickstart.check5">在「审计日志」中能看到刚才的调用记录。</li>
           </ul>
 
           <div class="callout callout-tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>
-            <div class="callout-body"><span class="callout-title" data-i18n="doc.quickstart.tipTitle">给 Agent 的提示词也很重要</span><span data-i18n="doc.quickstart.tipText">接入配置只解决「能连上」。在对话开始时告诉 Agent：先用 list_connections 和 get_schema 了解结构，再执行查询；不要用截断结果推断总量。这两句话能显著减少无效调用。</span></div>
+            <div class="callout-body"><span class="callout-title" data-i18n="doc.quickstart.tipTitle">先让 Agent 了解数据结构</span><span data-i18n="doc.quickstart.tipText">可以要求 Agent 先调用 <code>list_connections</code> 和 <code>get_schema</code>，再查询数据。结果被截断时，不要据此估算总量。</span></div>
           </div>
         </section>
 
@@ -376,13 +382,13 @@
 <section class="doc-section" id="connections">
   <div class="doc-chapter"><span>04</span><span data-i18n="doc.ch.connections">数据库连接</span></div>
   <h2><span data-i18n="doc.connections.title">添加数据库连接</span><a class="doc-anchor" href="#connections" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.connections.lead">这一章说明一条连接怎么建、怎么测、怎么停，以及密码最后落在哪里。做完之后你会得到一条「能连、能查、能停」的只读连接，后面的 MCP 服务与 Agent 才有数据可用。</p>
+  <p class="doc-lead" data-i18n="doc.connections.lead">本章介绍如何新建、测试和管理数据库连接，以及密码的保存位置。</p>
 
 
-  <h3 class="doc-h3" id="conn-list" data-i18n="doc.connections.listTitle">连接列表与右侧检查器</h3>
-  <p data-i18n="doc.connections.listP1">「数据库连接」页面分两栏：左边是全部连接，右边是当前选中连接的明细。每条记录显示数据库图标、名称、状态标签和一行地址摘要：SQLite 显示数据库文件，MySQL 与 PostgreSQL 显示 <code>host:port</code>，JDBC 显示 JDBC URL。</p>
-  <p data-i18n="doc.connections.listP2">行内右侧是五个图标按钮，鼠标悬停会显示名称：电源图标切换启用与暂停，线缆图标是「测试连接」，放大镜图标是「诊断连接」且对 JDBC 连接不可用，竖排点图标打开编辑，垃圾桶图标删除。连接被暂停后，测试与诊断都会失效。复制入口只在右侧检查器里：点那里的连接名即复制，并提示「连接名已复制。」。</p>
-  <p data-i18n="doc.connections.listP3">右侧检查器列出这台连接的全部关键参数：主机、端口、数据库、用户名、SSL 模式、最大返回行数、查询超时（毫秒）、最大连接数、最大结果大小（按 KiB 显示）。SQLite 的主机一栏固定显示 <code>LOCAL</code>；JDBC 连接只显示 JDBC URL，其余地址字段不适用。</p>
+  <h3 class="doc-h3" id="conn-list" data-i18n="doc.connections.listTitle">连接列表与详情</h3>
+  <p data-i18n="doc.connections.listP1">「数据库连接」页左侧显示连接列表，右侧显示选中连接的详情。列表项包含数据库类型、名称、状态和地址：SQLite 显示文件路径，MySQL 和 PostgreSQL 显示 <code>host:port</code>，JDBC 显示 URL。</p>
+  <p data-i18n="doc.connections.listP2">每条连接右侧有五个按钮：启用或暂停、测试、诊断（JDBC 不提供）、编辑和删除。连接暂停后不能测试或诊断。点击右侧详情中的连接名可复制名称。</p>
+  <p data-i18n="doc.connections.listP3">右侧详情显示主机、端口、数据库、用户名、SSL 模式和各项执行限制。SQLite 显示 <code>LOCAL</code>；JDBC 只显示 URL。底部可测试、诊断连接或打开当前连接对应的受控写入设置。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
@@ -395,28 +401,28 @@
       </div>
       <img src="assets/help/04-connections-list.png" alt="DataNexa 数据库连接页：左侧连接列表中有三条连接，其中一条显示为暂停，右侧是选中连接的主机、端口、限额等参数" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 4-1</span><span data-i18n="doc.fig.connectionsList">左列表右明细：状态、地址摘要和行内操作都在一屏内完成。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 4-1</span><span data-i18n="doc.fig.connectionsList">左侧为连接列表，右侧显示所选连接的详情与操作。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="conn-editor" data-i18n="doc.connections.createTitle">新建一条连接</h3>
-  <p data-i18n="doc.connections.createP">新建和编辑共用同一个弹窗，分为基础信息、连接地址、凭证与限制三段。保存前可以先点「测试连接」，用当前填写的值试连一次，不会先写入配置。</p>
+  <p data-i18n="doc.connections.createP">新建和编辑连接使用同一个窗口，内容分为基础信息、连接信息和执行限制三部分。数据库类型以四张卡片显示；选择类型后，连接信息中的字段会随之变化。保存前可以先测试连接，确认当前填写的信息是否可用。</p>
 
   <div class="doc-steps">
     <div class="doc-step">
       <h4 data-i18n="doc.connections.s1t">打开弹窗</h4>
-      <p data-i18n="doc.connections.s1p">点页面右上角的「新建连接」。名称默认填入「新的只读连接」，类型默认是 <code>MySQL</code>，主机 <code>localhost</code>，端口 <code>3306</code>，SSL 模式为「优先 / 自动」。</p>
+      <p data-i18n="doc.connections.s1p">点页面右上角的「新建连接」。名称默认填入「新的只读连接」，类型默认选中 <code>MySQL</code> 卡片，主机 <code>localhost</code>，端口 <code>3306</code>，SSL 模式为「优先 / 自动」。</p>
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.connections.s2t">选择数据库类型</h4>
-      <p data-i18n="doc.connections.s2p">可选 <code>SQLite</code>、<code>MySQL</code>、<code>PostgreSQL</code>、<code>JDBC</code>。切换类型会把不适用的字段清空，端口自动改成该类型的默认值，因此类型要最先确定。</p>
+      <p data-i18n="doc.connections.s2p">数据库类型以四张卡片显示：<code>SQLite</code>、<code>MySQL</code>、<code>PostgreSQL</code> 和 <code>JDBC</code>。切换类型时，不适用的字段会清空，端口会改为该类型的默认值。选择 JDBC 后，窗口会自动选中第一个已安装的驱动。</p>
     </div>
     <div class="doc-step">
-      <h4 data-i18n="doc.connections.s3t">填写连接地址</h4>
-      <p data-i18n="doc.connections.s3p">SQLite 只填数据库文件路径；MySQL 与 PostgreSQL 填主机、端口、数据库名；JDBC 则从已安装的驱动 Bundle 里选一个，再填以 <code>jdbc:</code> 开头的 URL。</p>
+      <h4 data-i18n="doc.connections.s3t">填写连接信息</h4>
+      <p data-i18n="doc.connections.s3p">SQLite 需要选择数据库文件；MySQL 和 PostgreSQL 需要填写主机、端口、数据库名和 SSL 模式。JDBC 连接需要选择已安装的驱动，窗口会据此填入对应的 URL 模板。你手动修改过的 URL 会保留，且必须以 <code>jdbc:</code> 开头。</p>
     </div>
     <div class="doc-step">
-      <h4 data-i18n="doc.connections.s4t">填写凭证与限额</h4>
-      <p data-i18n="doc.connections.s4p">密码框的占位文字会提示「保存到本机凭证库」，编辑已有连接时改为「留空则保留现有密码」。四项限额都有默认值，可以先不动，之后再按需调小。</p>
+      <h4 data-i18n="doc.connections.s4t">填写密码与限额</h4>
+      <p data-i18n="doc.connections.s4p">输入新密码后，已保存密码的连接会显示「已保存密码」和清除按钮。四项执行限制都有默认值，可以先使用默认设置，之后再按需要调整。</p>
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.connections.s5t">测试后保存</h4>
@@ -424,22 +430,24 @@
     </div>
   </div>
 
+  <p data-i18n="doc.connections.driverClassP">JDBC 驱动提供 Driver Class 时，DataNexa 会自动识别并显示结果。需要指定其他类名时，选择「手动指定」；要恢复自动识别，选择「恢复自动」。如果驱动提供多个类名，可以从列表中选择；如果没有提供，则需要手动填写。</p>
+
   <figure class="doc-shot">
-    <div class="shot-frame" style="--shot-ratio: 1004 / 1000">
+    <div class="shot-frame" style="--shot-ratio: 2584 / 2012">
       <div class="shot-placeholder" aria-hidden="true">
         <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
         <span class="shot-label">截图占位 · 05</span>
         <code class="shot-name">05-connection-editor.png</code>
-        <span class="shot-desc">画面内容：新建连接弹窗，类型下拉加上已填写的 MySQL 或 PostgreSQL 字段，密码输入框打码，下方是限额区域与「测试连接」「保存连接」。</span>
-        <span class="shot-size">建议 1400 × 1000 · PNG · 浅色主题</span>
+        <span class="shot-desc">画面内容：新建连接弹窗，顶部是连接名称与四张数据库类型卡片（选中 MySQL），中间是主机、端口、数据库、SSL 模式、用户名与密码，底部是四项限额与「测试连接」「保存连接」。</span>
+        <span class="shot-size">建议 2584 × 2012 · PNG · 浅色主题</span>
       </div>
-      <img src="assets/help/05-connection-editor.png" alt="新增连接弹窗：数据库类型选择、已填写的主机端口与数据库名、打码的密码框，以及最大返回行数、查询超时等限额" loading="lazy" decoding="async">
+      <img src="assets/help/05-connection-editor.png" alt="新增连接弹窗：连接名称、数据库类型卡片、主机与端口、数据库与 SSL 模式、用户名与密码，以及最大返回行数、查询超时等执行限制" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 4-2</span><span data-i18n="doc.fig.connectionEditor">三段式表单：先选类型，地址字段随之变化，凭证与限额在最后一组。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 4-2</span><span data-i18n="doc.fig.connectionEditor">窗口分为基础信息、连接信息和执行限制三部分。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="conn-fields" data-i18n="doc.connections.fieldsTitle">字段与默认值</h3>
-  <p data-i18n="doc.connections.fieldsP">下表列出弹窗里的全部字段。标注「必填」的字段留空时保存会被拒绝，并给出对应的错误提示。</p>
+  <p data-i18n="doc.connections.fieldsP">下表列出连接窗口的字段及适用类型。必填项为空时无法保存。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -448,24 +456,24 @@
           <tr><th data-i18n="doc.connections.thField">字段</th><th data-i18n="doc.connections.thApplies">适用类型</th><th data-i18n="doc.connections.thNote">说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><span data-i18n="doc.connections.fName">连接名称</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td data-i18n="doc.connections.fAll">全部</td><td data-i18n="doc.connections.fNameNote">列表、审计日志和 Agent 返回的连接清单里都用这个名字。</td></tr>
+          <tr><td><span data-i18n="doc.connections.fName">连接名称</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td data-i18n="doc.connections.fAll">全部</td><td data-i18n="doc.connections.fNameNote">显示在连接列表、审计日志和 Agent 返回的连接清单中。</td></tr>
           <tr><td data-i18n="doc.connections.fType">数据库类型</td><td data-i18n="doc.connections.fAllTypes">全部类型</td><td data-i18n="doc.connections.fTypeNote">切换类型会重置端口与不适用的地址字段。</td></tr>
           <tr><td><span data-i18n="doc.connections.fFile">数据库文件</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>SQLite</code></td><td data-i18n="doc.connections.fFileNote">文件的绝对路径，以只读方式打开，不需要用户名和密码。</td></tr>
           <tr><td><span data-i18n="doc.connections.fHost">主机</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>MySQL</code> <code>PostgreSQL</code></td><td data-i18n="doc.connections.fHostNote">数据库地址；本机可填 <code>localhost</code> 或 <code>127.0.0.1</code>。</td></tr>
           <tr><td><span data-i18n="doc.connections.fPort">端口</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>MySQL</code> <code>PostgreSQL</code></td><td data-i18n="doc.connections.fPortNote">默认 <code>3306</code> / <code>5432</code>，换类型时自动改写。</td></tr>
-          <tr><td><span data-i18n="doc.connections.fDatabase">数据库</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>MySQL</code> <code>PostgreSQL</code></td><td data-i18n="doc.connections.fDatabaseNote">库名，不是表名。SQLite 与 JDBC 不需要这一项。</td></tr>
+          <tr><td><span data-i18n="doc.connections.fDatabase">数据库</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>MySQL</code> <code>PostgreSQL</code></td><td data-i18n="doc.connections.fDatabaseNote">填写数据库名，不是表名。SQLite 与 JDBC 不使用此字段。</td></tr>
           <tr><td data-i18n="doc.connections.fUser">用户名</td><td><code>MySQL</code> <code>PostgreSQL</code> <code>JDBC</code></td><td data-i18n="doc.connections.fUserNote">可留空；建议专建一个只有读权限的账号。</td></tr>
           <tr><td data-i18n="doc.connections.fSsl">SSL 模式</td><td><code>MySQL</code> <code>PostgreSQL</code></td><td data-i18n="doc.connections.fSslNote">「禁用」「优先 / 自动」「强制」三选一，默认为「优先 / 自动」。</td></tr>
           <tr><td><span data-i18n="doc.connections.fBundle">JDBC 驱动</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>JDBC</code></td><td data-i18n="doc.connections.fBundleNote">只能从已安装的驱动 Bundle 里选，未安装时下拉框只有占位提示。</td></tr>
           <tr><td><span data-i18n="doc.connections.fUrl">JDBC URL</span><span class="is-req" data-i18n="doc.shared.req">必填</span></td><td><code>JDBC</code></td><td data-i18n="doc.connections.fUrlNote">必须以 <code>jdbc:</code> 开头，否则提示 URL 无效。</td></tr>
-          <tr><td data-i18n="doc.connections.fClass">Driver Class</td><td><code>JDBC</code></td><td data-i18n="doc.connections.fClassNote">可选。自动发现失败时才需要手填，占位提示正是「自动发现失败时填写」。</td></tr>
-          <tr><td data-i18n="doc.connections.fPassword">密码</td><td><code>MySQL</code> <code>PostgreSQL</code> <code>JDBC</code></td><td data-i18n="doc.connections.fPasswordNote">写入本机凭证库；编辑时留空表示保持不变。</td></tr>
+          <tr><td data-i18n="doc.connections.fClass">Driver Class</td><td><code>JDBC</code></td><td data-i18n="doc.connections.fClassNote">默认按驱动自动识别，并标注「自动识别」；点「手动指定」可手填，「恢复自动」还原。驱动报告多个类时变为下拉框，第一项是「自动（按 URL 匹配）」；驱动没有报告类名时只能手填。</td></tr>
+          <tr><td data-i18n="doc.connections.fPassword">密码</td><td><code>MySQL</code> <code>PostgreSQL</code> <code>JDBC</code> <code>SQLite</code></td><td data-i18n="doc.connections.fPasswordNote">保存时写入本机凭证库；编辑时留空表示保持不变。清除操作在保存后生效。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <p data-i18n="doc.connections.limitP">四项限额决定单次查询最多能返回多少内容。填超出范围的值会被自动夹到最近的边界，数值换算关系是 1 KiB = 1024 字节。</p>
+  <p data-i18n="doc.connections.limitP">执行限制控制单次查询的返回量。超出允许范围的数值会自动调整到边界；1 KiB 等于 1024 字节。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -484,36 +492,36 @@
   </div>
 
   <h3 class="doc-h3" id="conn-creds" data-i18n="doc.connections.credTitle">密码存在哪里</h3>
-  <p data-i18n="doc.connections.credP1">连接元数据保存在 TOML 配置文件里，密码单独存入本机凭证库。配置文件只保存形如 <code>vault://local_db</code> 的引用，不是密码本身；凭证库就是操作系统的凭证存储，服务名固定为 <code>com.mingo.datanexa</code>。</p>
-  <p data-i18n="doc.connections.credP2">「凭证与限制」组底部会显示当前状态，例如「当前凭证：vault://local_db。DataNexa 不会把明文密码写入配置文件。」，没有存过密码时显示「尚未保存」。点「清除已保存凭证」会把该连接在凭证库里的条目删掉，之后这条连接必须重新输入密码才能使用。</p>
+  <p data-i18n="doc.connections.credP1">连接信息保存在 TOML 配置文件中，密码保存在操作系统凭证库。配置文件只存凭证引用，例如 <code>vault://local_db</code>，不包含密码。</p>
+  <p data-i18n="doc.connections.credP2">编辑连接时，已保存的密码会显示在密码栏旁。点击垃圾桶图标可标记为清除；再次点击可以取消。更改会在保存连接时生效。SQLite 连接如果保存过密码，也会显示同样的清除入口。</p>
 
   <div class="callout callout-tip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.writeNoteTitle">只读连接的可选扩展</span><span data-i18n="doc.connections.writeNote">数据库连接默认保持只读使用。只有明确启用「受控写入」并为目标表、令牌和操作授权后，才会开放有限写入；普通 SQL 工具仍然拒绝写操作。未启用时，数据库账号建议只授予 <code>SELECT</code>。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.writeNoteTitle">只读连接的可选扩展</span><span data-i18n="doc.connections.writeNote">数据库连接默认只读。启用受控写入并授权连接、数据表和令牌后，才可通过审批执行有限的写入操作。普通 SQL 工具始终只读。未启用受控写入时，数据库账号建议只授予 <code>SELECT</code> 权限。</span></div>
   </div>
 
   <h3 class="doc-h3" id="conn-test" data-i18n="doc.connections.testTitle">「测试连接」与「诊断连接」的区别</h3>
-  <p data-i18n="doc.connections.testP1">两个按钮长得像，做的事情完全不同。「测试连接」会真的连一次数据库：成功时提示「连接可用 · 耗时」，失败时把数据库返回的错误原样带出来。原生连接测试失败后还会附上一段本地诊断信息，方便一起判断。</p>
-  <p data-i18n="doc.connections.testP2">「诊断连接」不连数据库，只读本地配置与凭证库，然后给出一行摘要：连接名称、类型和凭证状态，必要时再加一条针对性的提示。凭证状态有六种取值——「不需要」（SQLite）、「未保存」、「已保存空密码」、「已保存」、「凭证引用存在，但本机凭证库里找不到密码」、「读取本机凭证库失败」。诊断只在原生连接上可用，JDBC 连接不会显示这个按钮。</p>
+  <p data-i18n="doc.connections.testP1">「测试连接」会实际连接数据库。成功时显示耗时；失败时显示数据库错误，原生连接还会附上诊断信息。</p>
+  <p data-i18n="doc.connections.testP2">「诊断连接」只检查本地配置和凭证，不会连接数据库。结果会显示连接类型、凭证状态和相关提示。JDBC 连接不提供此功能。</p>
 
   
 
   <h3 class="doc-h3" id="conn-emergency" data-i18n="doc.connections.emergencyTitle">紧急断连</h3>
-  <p data-i18n="doc.connections.emergencyP">连接页顶部有一个三角警告图标的动作，名字是「紧急断连」。它的用途是当你怀疑 Agent 正在做不该做的事时，用一次点击切断所有数据库访问，而不是逐条去关连接。</p>
+  <p data-i18n="doc.connections.emergencyP">怀疑 Agent 正在执行不当操作时，可在连接页点击「紧急断连」立即中止数据库访问。</p>
   <ul>
-    <li data-i18n="doc.connections.emLi1"><strong>前置条件：</strong>MCP 服务必须在运行，服务已停止时按钮是灰的。</li>
-    <li data-i18n="doc.connections.emLi2"><strong>按下之后：</strong>进行中的请求被取消，已打开的原生连接池与 JDBC 会话全部关闭，界面上所有连接操作同时禁用。</li>
-    <li data-i18n="doc.connections.emLi3"><strong>恢复：</strong>同一按钮此时显示为「退出紧急断连」，再点一次即回到正常状态，连接开关回到进入前的样子。</li>
+    <li data-i18n="doc.connections.emLi1"><strong>条件：</strong>MCP 服务运行时才能使用。</li>
+    <li data-i18n="doc.connections.emLi2"><strong>断连后：</strong>进行中的请求会取消，原生连接池和 JDBC 会话会关闭，连接操作会被禁用。</li>
+    <li data-i18n="doc.connections.emLi3"><strong>恢复：</strong>点击「退出紧急断连」恢复连接原有状态。</li>
   </ul>
 
   <h3 class="doc-h3" id="conn-transfer" data-i18n="doc.connections.transferTitle">导入与导出</h3>
-  <p data-i18n="doc.connections.transferP1">入口在「设置 → 通用 → 导入/导出」，面板里只有两个动作：「导出连接」和「导入连接」。导出前必须二选一：设置加密密码，或者选择不加密导出。</p>
-  <p data-i18n="doc.connections.transferP2">加密导出需要输入两遍「加密密码」，至少 8 个字符，两次不一致会提示「两次输入的加密密码不一致。」。这个密码不会被保存，文件一旦丢失就无法恢复。选择「不加密导出」时会先弹出警告，列出三条风险，并要你勾选「我了解导出文件会以明文保存数据库密码」才允许继续。</p>
-  <p data-i18n="doc.connections.transferP3">导入是追加，不是覆盖：文件里的每条连接都会拿到一个新的内部 ID，与现有连接同名也不会覆盖。个别条目无法导入时会被跳过，提示会写成「已新建 N 个数据库连接，跳过 M 个无法导入的连接。」。加密文件会先要求输入密码，并显示文件的导出时间；密码错误提示「加密密码错误，或文件已损坏。」。单个导入文件上限 5 MB、最多 1000 条连接。</p>
+  <p data-i18n="doc.connections.transferP1">在「设置 → 通用 → 导入/导出」选择「导出连接」或「导入连接」。导出时可设置加密密码，也可选择明文导出。</p>
+  <p data-i18n="doc.connections.transferP2">加密密码需输入两次且至少 8 个字符。密码不会保存，遗失后无法恢复文件。明文导出前，需确认文件会包含数据库密码。</p>
+  <p data-i18n="doc.connections.transferP3">导入会新增连接，不会覆盖同名连接；无法导入的条目会跳过。加密文件需提供密码。单个文件最多 5 MB、1000 条连接。</p>
 
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.transferWarnTitle">导出文件里有密码</span><span data-i18n="doc.connections.transferWarnText">无论是否加密，导出的文件都带着数据库密码，已经脱离操作系统凭证库的保护。只把它存到可信、访问受控的位置，不要放进代码仓库或公共网盘，迁移完成后及时删除，并清理备份与回收站里的副本。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.connections.transferWarnTitle">导出文件包含数据库密码</span><span data-i18n="doc.connections.transferWarnText">导出的文件包含数据库密码，即使文件已加密，也需妥善保管。不要放入代码仓库或公共网盘；迁移完成后删除文件及其备份。</span></div>
   </div>
 
   <h3 class="doc-h3" id="conn-trouble" data-i18n="doc.connections.troubleTitle">排错</h3>
@@ -528,7 +536,7 @@
           <tr><td data-i18n="doc.connections.tr1a">SQLite 打不开</td><td data-i18n="doc.connections.tr1b">路径写错，或当前用户对该文件没有读权限</td><td data-i18n="doc.connections.tr1c">改成绝对路径，确认文件存在且可读；数据库文件必须已存在，应用不会替你创建。</td></tr>
           <tr><td data-i18n="doc.connections.tr2a">MySQL 报 Access denied</td><td data-i18n="doc.connections.tr2b">MySQL 授权区分 <code>user@localhost</code> 与 <code>user@127.0.0.1</code></td><td data-i18n="doc.connections.tr2c">在主机里把 <code>127.0.0.1</code> 与 <code>localhost</code> 互换再试，诊断连接会给出同样的提示。</td></tr>
           <tr><td data-i18n="doc.connections.tr3a">本地库连不上且没有明确报错</td><td data-i18n="doc.connections.tr3b">SSL 模式为「强制」，但本地库没有启用 SSL</td><td data-i18n="doc.connections.tr3c">编辑连接，把 SSL 模式改为「禁用」。</td></tr>
-          <tr><td data-i18n="doc.connections.tr4a">提示没有可用密码</td><td data-i18n="doc.connections.tr4b">凭证引用在，但凭证库里找不到对应条目</td><td data-i18n="doc.connections.tr4c">编辑连接，重新输入密码并保存；换过机器或重装过，凭证不会跟着走。</td></tr>
+          <tr><td data-i18n="doc.connections.tr4a">提示没有可用密码</td><td data-i18n="doc.connections.tr4b">凭证引用存在，但凭证库中没有对应密码</td><td data-i18n="doc.connections.tr4c">编辑连接，重新输入密码并保存。更换设备后需重新输入密码。</td></tr>
           <tr><td data-i18n="doc.connections.tr5a">测试按钮点不动</td><td data-i18n="doc.connections.tr5b">连接处于暂停状态，或审计日志迁移尚未完成</td><td data-i18n="doc.connections.tr5c">先启用连接；迁移未完成时等迁移结束再试。</td></tr>
           <tr><td data-i18n="doc.connections.tr6a">保存时被拒绝</td><td data-i18n="doc.connections.tr6b">名称、数据库名或主机为空</td><td data-i18n="doc.connections.tr6c">补全必填字段；JDBC 连接还要确认已选驱动且 URL 以 <code>jdbc:</code> 开头。</td></tr>
         </tbody>
@@ -536,19 +544,19 @@
     </div>
   </div>
 
-  <p data-i18n="doc.connections.troubleP">仍然连不上时，先点「诊断连接」确认凭证状态，再看「审计日志」里有没有对应的失败记录。开启调试日志后，连接测试失败的原因也会写进日志文件。</p>
+  <p data-i18n="doc.connections.troubleP">连接仍失败时，可运行「诊断连接」检查原生连接的配置和凭证，再查看审计日志。JDBC 连接请根据测试错误排查驱动和 URL。启用调试日志后，连接测试错误也会写入日志。</p>
 </section>
 
         <!-- 05 JDBC 支持 -->
 <section class="doc-section" id="jdbc">
   <div class="doc-chapter"><span>05</span><span data-i18n="doc.ch.jdbc">JDBC 支持</span></div>
   <h2><span data-i18n="doc.jdbc.title">通过 JDBC 连接其他数据库</span><a class="doc-anchor" href="#jdbc" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.jdbc.lead">SQLite、MySQL、PostgreSQL 之外，DataNexa 可以借 JDBC 驱动连到更多数据库。这一章讲清楚三件事的先后关系——Java 运行时、驱动 Bundle、连接，以及这项能力在哪里会失效。</p>
+  <p class="doc-lead" data-i18n="doc.jdbc.lead">JDBC 可将 DataNexa 连接到 SQLite、MySQL 和 PostgreSQL 以外的数据库。使用前需准备 Java 运行时、驱动和数据库连接。</p>
 
 
   <h3 class="doc-h3" id="jdbc-why" data-i18n="doc.jdbc.whyTitle">JDBC 支持的范围与限制</h3>
-  <p data-i18n="doc.jdbc.whyP1">原生连接只覆盖三种数据库，且每种都做了针对性适配。其他数据库（例如各类国产库、ClickHouse、Hive、Oracle 等）没有一个统一的协议，只能借 JDBC 驱动去连。设置页把这一项标成「JDBC 支持」，标签上带一个「预览」角标，意思是功能可用但还在演进。</p>
-  <p data-i18n="doc.jdbc.whyP2">代价是 DataNexa 无法替每个驱动、每个数据库版本、每种 SQL 方言做验证。设置页底部常驻两段说明：一段是「无论驱动原生能力如何，DataNexa 的只读保护与超时兜底始终生效」，另一段是风险摘要，点「查看详情」可以看到完整清单。风险归成四类：兼容性、方言、资源、驱动本身。</p>
+  <p data-i18n="doc.jdbc.whyP1">JDBC 驱动可连接 DataNexa 未原生支持的数据库，例如 ClickHouse、Hive、Oracle 等。此功能仍在预览阶段。</p>
+  <p data-i18n="doc.jdbc.whyP2">不同驱动和数据库版本的兼容性可能有差异。JDBC 页面列出 SQL 方言、资源使用和驱动安全方面的限制。</p>
 
   <div class="doc-split">
     <div class="doc-panel doc-panel-good">
@@ -570,7 +578,7 @@
   </div>
 
   <h3 class="doc-h3" id="jdbc-runtime" data-i18n="doc.jdbc.runtimeTitle">第一步：Java 运行时</h3>
-  <p data-i18n="doc.jdbc.runtimeP1">JDBC 驱动是一段 Java 代码，必须有一个 Java 运行时来跑。入口在「设置 → JDBC 支持」，页面最上方是「Java 运行时」卡片，显示可用或不可用、Java 版本、以及来源。</p>
+  <p data-i18n="doc.jdbc.runtimeP1">JDBC 驱动需要 Java 运行时。前往「设置 → JDBC 支持」查看运行时状态、版本和来源。</p>
   <ul>
     <li data-i18n="doc.jdbc.runtimeLi1"><strong>来源有两种：</strong>「DataNexa Java 运行时」（由应用下载托管）和「外部 Java 运行时」（你指定的 <code>JAVA_HOME</code>）。</li>
     <li data-i18n="doc.jdbc.runtimeLi2"><strong>下载：</strong>运行时不可用时卡片上出现「下载 DataNexa Java 运行时」，过程依次显示准备、下载、校验、解压、安装五个阶段。</li>
@@ -590,13 +598,13 @@
       </div>
       <img src="assets/help/08-jdbc-runtime.png" alt="设置页的 Java 运行时卡片：状态为可用，显示 Java 版本与来源为 DataNexa Java 运行时，右上角是选择外部运行时、检查更新、卸载与刷新按钮" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 5-1</span><span data-i18n="doc.fig.jdbcRuntime">运行时的状态、版本和来源都在一张卡上，装好之后才能安装驱动。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 5-1</span><span data-i18n="doc.fig.jdbcRuntime">安装驱动前需先准备 Java 运行时。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="jdbc-drivers" data-i18n="doc.jdbc.driversTitle">第二步：安装驱动 Bundle</h3>
-  <p data-i18n="doc.jdbc.driversP1">驱动卡片上有两个动作：「安装驱动」从 Maven 仓库拉取，「导入本地驱动」直接选本地 JAR 或目录。两者都要求 Java 运行时可用，否则按钮是灰的。安装完成后生成一个 Bundle：目录里是 JAR 与一份清单，清单记录每个 JAR 的大小与 SHA-256，每次使用前都会校验，文件被改动或缺失会直接报「驱动 Bundle 不完整或已损坏」。清单里另有一块能力探测结果，见下一节。</p>
-  <p data-i18n="doc.jdbc.driversP2">从 Maven 安装时需要填「显示名称」和「Maven 坐标」，坐标格式是 <code>groupId:artifactId:version</code>，例如 <code>org.postgresql:postgresql:42.7.4</code>。「Maven 镜像源」可选 Maven Central、Aliyun、Huawei Cloud、Tencent Cloud，或选「自定义仓库」后填自己的 HTTPS 地址。过程中依次显示：准备安装、下载运行时依赖、校验文件完整性、检测 JDBC Driver、创建驱动 Bundle。</p>
-  <p data-i18n="doc.jdbc.driversP3">导入本地驱动时填「显示名称」，再用「选择 JAR 文件」挑文件；也可以直接在路径框里写多条路径，用分号分隔，路径可以是 JAR 也可以是包含 JAR 的目录。安装时要能从 JAR 里找到至少一个 JDBC <code>Driver</code> 实现，否则会失败；成功后被发现的类就记在 Bundle 里，新建连接时不必再填。</p>
+  <p data-i18n="doc.jdbc.driversP1">在 JDBC 支持页选择「安装驱动」从 Maven 下载，或「导入本地驱动」选择 JAR。安装需要可用的 Java 运行时。DataNexa 会校验驱动文件；文件缺失或被修改时会提示驱动损坏。</p>
+  <p data-i18n="doc.jdbc.driversP2">从 Maven 安装时填写显示名称和坐标（<code>groupId:artifactId:version</code>），并选择仓库。自定义仓库需使用 HTTPS 地址。</p>
+  <p data-i18n="doc.jdbc.driversP3">导入本地驱动时填写显示名称并选择 JAR 文件。也可在路径框中填写多个 JAR 路径或目录，多个路径用分号分隔。驱动文件需包含 JDBC <code>Driver</code> 实现。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 1580 / 518">
@@ -609,20 +617,20 @@
       </div>
       <img src="assets/help/07-jdbc-drivers.png" alt="设置页的 JDBC 驱动列表：每一行显示驱动显示名称、Maven 坐标、Driver Class 与大小，下面是只读限制与超时限制两个能力标识，右上角是安装驱动按钮" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 5-2</span><span data-i18n="doc.fig.jdbcDrivers">每个驱动一行：坐标、自动发现的 Driver Class，以及探测到的原生能力。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 5-2</span><span data-i18n="doc.fig.jdbcDrivers">驱动列表显示坐标、Driver Class 和能力检测结果。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="jdbc-capability" data-i18n="doc.jdbc.capTitle">能力标识什么时候出现</h3>
-  <p data-i18n="doc.jdbc.capP1">每行驱动下方有「驱动原生支持」一栏，后面跟两枚标识：「只读限制」和「超时限制」。对勾表示驱动接受 <code>setReadOnly</code> 或 <code>setQueryTimeout</code>，叉号表示驱动拒绝，未探测时显示「测试连接后检测」。</p>
-  <p data-i18n="doc.jdbc.capP2">探测不是安装时做的，而是在真正用到驱动的时候：在连接页对这条 JDBC 连接执行一次「测试连接」，或者让 Agent 发起一次查询。结果写回 Bundle 清单里的能力字段，之后一直显示，不需要重复探测（只改写这一块，JAR 文件本身不动，SHA-256 校验也就不会失效）。驱动拒绝某项能力只会让查询继续跑，不会让查询失败，这也是为什么「叉号」不等于「不能用」。</p>
+  <p data-i18n="doc.jdbc.capP1">驱动列表中的「只读限制」和「超时限制」标识显示驱动是否接受 <code>setReadOnly</code> 和 <code>setQueryTimeout</code>。首次安装时会显示「测试连接后检测」。</p>
+  <p data-i18n="doc.jdbc.capP2">首次测试连接或执行 MCP 查询后，DataNexa 会记录检测结果。该结果只更新驱动清单，不修改 JAR。驱动不支持上述设置时，SQL 策略和 DataNexa 的超时控制仍会生效。</p>
 
   <div class="callout callout-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.jdbc.capNoteTitle">叉号不是故障</span><span data-i18n="doc.jdbc.capNoteText">两枚标识只描述驱动的原生支持情况。即使两项都是叉号，DataNexa 仍会通过 SQL 策略与结果截断来限制读写和资源消耗，只是驱动侧少了一层保险。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.jdbc.capNoteTitle">驱动支持标识不代表连接不可用</span><span data-i18n="doc.jdbc.capNoteText">叉号表示驱动不支持对应的功能。DataNexa 仍会通过 SQL 策略和结果限制保护查询，但驱动侧少了一层限制。</span></div>
   </div>
 
   <h3 class="doc-h3" id="jdbc-connect" data-i18n="doc.jdbc.connectTitle">第三步：新建 JDBC 连接</h3>
-  <p data-i18n="doc.jdbc.connectP">在「数据库连接」页新建连接，类型选 <code>JDBC</code>，地址区域会变成四个字段。底部会提示一句：JDBC 技术预览支持通过 MCP 执行受控只读查询，未知方言或无法确认安全的语句会被拒绝。</p>
+  <p data-i18n="doc.jdbc.connectP">新建连接时选择 <code>JDBC</code> 类型，连接信息会显示驱动、Driver Class、URL、用户名和密码。选择驱动后，DataNexa 会填入对应的 URL 模板，并自动识别 Driver Class；通常只需填写 URL 中未包含的连接信息和凭证。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -631,22 +639,22 @@
           <tr><th data-i18n="doc.jdbc.thField">字段</th><th data-i18n="doc.jdbc.thRequired">必填</th><th data-i18n="doc.jdbc.thNote">说明</th></tr>
         </thead>
         <tbody>
-          <tr><td data-i18n="doc.jdbc.rUrl">JDBC URL</td><td data-i18n="doc.jdbc.reqYes">是</td><td data-i18n="doc.jdbc.rUrlNote">必须以 <code>jdbc:</code> 开头。主机、端口、库名、时区、字符集等参数全部写在这条 URL 里。</td></tr>
+          <tr><td data-i18n="doc.jdbc.rUrl">JDBC URL</td><td data-i18n="doc.jdbc.reqYes">是</td><td data-i18n="doc.jdbc.rUrlNote">必须以 <code>jdbc:</code> 开头。主机、端口、库名、时区、字符集等参数全部写在这条 URL 里。选中驱动时，如果 URL 为空或仍是上一个驱动的模板，会自动填入该厂商的模板，手写过的 URL 不会被覆盖。</td></tr>
           <tr><td data-i18n="doc.jdbc.rDriver">JDBC 驱动</td><td data-i18n="doc.jdbc.reqYes2">是</td><td data-i18n="doc.jdbc.rDriverNote">从已安装的 Bundle 中选。没装驱动时下拉框只有占位文字，保存按钮不可用。</td></tr>
           <tr><td data-i18n="doc.jdbc.rUser">用户名</td><td data-i18n="doc.jdbc.reqNo">否</td><td data-i18n="doc.jdbc.rUserNote">部分驱动允许写在 URL 里，此时这里可以留空。</td></tr>
-          <tr><td data-i18n="doc.jdbc.rClass">Driver Class</td><td data-i18n="doc.jdbc.reqNo2">否</td><td data-i18n="doc.jdbc.rClassNote">通常留空，用 Bundle 里自动发现的类；自动发现失败时才手填完整类名。</td></tr>
+          <tr><td data-i18n="doc.jdbc.rClass">Driver Class</td><td data-i18n="doc.jdbc.reqNo2">否</td><td data-i18n="doc.jdbc.rClassNote">一般不用动：默认按驱动自动识别，结果标注「自动识别」。需要时点「手动指定」手填，「恢复自动」还原。驱动报告多个类时变为下拉框，第一项是「自动（按 URL 匹配）」；驱动没有报告类名时只能手填。</td></tr>
           <tr><td data-i18n="doc.jdbc.rPass">密码</td><td data-i18n="doc.jdbc.reqNo3">否</td><td data-i18n="doc.jdbc.rPassNote">与原生连接一样存进本机凭证库，配置文件里只留引用。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <p data-i18n="doc.jdbc.diffP">与原生连接相比，JDBC 连接少了主机、端口、数据库、SSL 模式四项——这些都在 URL 里——也少了「诊断连接」这个按钮，因为诊断依赖原生驱动才会有的本地信息。限额、启用状态、测试连接、审计记录的行为与原生连接一致。</p>
+  <p data-i18n="doc.jdbc.diffP">JDBC 连接将主机、端口、数据库和 SSL 信息写在 URL 中，因此不显示这些字段，也不提供「诊断连接」。其他限额、启停、测试和审计功能与原生连接相同。</p>
 
   <h3 class="doc-h3" id="jdbc-limits" data-i18n="doc.jdbc.limitsTitle">只读与超时是怎么兜底的</h3>
-  <p data-i18n="doc.jdbc.limitsP1">JDBC 路径没有方言专用的解析器，用的是通用 SQL 解析。策略引擎会先尝试解析这条语句：解析不了就拒绝，能解析但不是单条语句也拒绝，解析出来又不是只读形态（DDL、DML、带副作用的函数等）同样拒绝。也就是说，宽松的方向不可选，只会在「能确认安全」时才放行。</p>
-  <p data-i18n="doc.jdbc.limitsP2">行数上限在 JDBC 路径下不是通过改写 SQL 加的 <code>LIMIT</code>，而是在读取结果集时逐行计数，达到上限就停止并标记为「截断」；结果大小超限时同样截断。查询本身可能已经在数据库侧执行完，行数限制并不会减少数据库的负载。</p>
-  <p data-i18n="doc.jdbc.limitsP3">超时是双份的：DataNexa 侧给整次操作设一个上限，驱动侧再尝试设置语句级超时。驱动不支持语句超时（例如某些只读文件型驱动）时，第一条仍然生效，只是粒度更粗。</p>
+  <p data-i18n="doc.jdbc.limitsP1">JDBC 使用通用 SQL 解析器。无法解析、多条语句或不符合只读策略的 SQL 会被拒绝。</p>
+  <p data-i18n="doc.jdbc.limitsP2">JDBC 查询在读取结果时执行行数和结果大小限制，不会改写 SQL。达到上限后会停止读取并标记为「截断」；查询仍可能已在数据库端完成。</p>
+  <p data-i18n="doc.jdbc.limitsP3">DataNexa 会限制整次操作的时长，并尝试设置驱动级查询超时。若驱动不支持查询超时，整次操作的时限仍然生效。</p>
 
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
@@ -675,28 +683,28 @@
     </div>
   </div>
 
-  <p data-i18n="doc.jdbc.troubleP">JDBC 的失败原因通常只出现在提示条和调试日志里。开启调试日志后，驱动解析、超时、JDBC 辅助进程（sidecar）意外退出等问题都会留下记录，反馈问题时一并附上。</p>
+  <p data-i18n="doc.jdbc.troubleP">JDBC 错误会显示在提示条，也会写入已启用的调试日志。反馈问题时可附上相关日志。</p>
 </section>
 
         <!-- 06 MCP 服务与接入 -->
 <section class="doc-section" id="service">
   <div class="doc-chapter"><span>06</span><span data-i18n="doc.ch.service">MCP 服务与接入</span></div>
   <h2><span data-i18n="doc.service.title">启动 MCP 服务并接入 Agent</span><a class="doc-anchor" href="#service" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.service.lead">这一章说明 MCP 服务怎么启动、端点长什么样、鉴权如何开启，以及「复制接入配置」到底生成了什么。照着走一遍，你的 Agent 就能通过本机地址访问已启用的只读连接。</p>
+  <p class="doc-lead" data-i18n="doc.service.lead">本章介绍如何启动服务、配置端点和鉴权，并将连接信息提供给 Agent。</p>
 
 
   <h3 class="doc-h3" id="svc-lifecycle" data-i18n="doc.service.lifeTitle">服务生命周期</h3>
-  <p data-i18n="doc.service.lifeP1">入口在概览页顶部的状态卡。按钮在「启动服务」与「停止服务」之间切换，同一张卡片上还显示已启用的连接数、已启用的工具数和近 24 小时调用次数。侧边栏底部始终显示服务状态与端口，任何页面都能看到。</p>
-  <p data-i18n="doc.service.lifeP2">关闭窗口不会停止服务：窗口会被隐藏到托盘，MCP 服务继续在后台响应请求。只有从托盘菜单选择退出，进程才会真正结束。</p>
+  <p data-i18n="doc.service.lifeP1">概览页状态卡显示服务状态、已启用的连接和工具数量，以及近 24 小时调用次数。侧边栏底部也会显示服务状态和端口。</p>
+  <p data-i18n="doc.service.lifeP2">关闭窗口后，服务会继续在托盘运行。选择托盘菜单中的「退出」才会结束进程。</p>
 
   <div class="doc-steps">
     <div class="doc-step">
       <h4 data-i18n="doc.service.s1t">启动或停止</h4>
-      <p data-i18n="doc.service.s1p">在概览页点击状态卡按钮，或点侧边栏底部状态旁的按钮。两处调用的是同一个操作，任选其一。</p>
+      <p data-i18n="doc.service.s1p">可在概览页状态卡或侧边栏底部启动、停止服务。</p>
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.service.s2t">确认状态</h4>
-      <p data-i18n="doc.service.s2p">正常时显示「运行中」。启动失败会显示「启动失败」，把鼠标停在状态卡上可以看到失败原因；每次启动失败也会写入一条审计记录。</p>
+      <p data-i18n="doc.service.s2p">服务运行时显示「运行中」。启动失败时，悬停状态卡可查看原因；失败记录也会写入审计日志。</p>
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.service.s3t">让它在后台待命</h4>
@@ -715,11 +723,11 @@
       </div>
       <img src="assets/help/09-service-card.png" alt="DataNexa 概览页：服务运行中，状态卡显示连接数、工具数与近 24 小时调用次数，下方是快速开始三步" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 6-1</span><span data-i18n="doc.fig.serviceCard">服务状态、可用连接与工具、调用次数集中在一张卡上，启停按钮就在右侧。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 6-1</span><span data-i18n="doc.fig.serviceCard">在概览页查看服务状态、可用连接和近期调用。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" id="svc-endpoint" data-i18n="doc.service.endpointTitle">监听地址与端点</h3>
-  <p data-i18n="doc.service.endpointP1">端点由监听地址、端口和固定路径 <code>/mcp</code> 组成。默认是 <code>http://127.0.0.1:17321/mcp</code>；监听地址和端口在「设置 → 通用 → MCP 服务策略」中修改，服务运行中修改会重启监听，绑定失败会自动回滚到原设置。</p>
+  <p data-i18n="doc.service.endpointP1">服务端点由监听地址、端口和固定路径 <code>/mcp</code> 组成，默认地址为 <code>http://127.0.0.1:17321/mcp</code>。在「设置 → 通用 → MCP 服务策略」修改地址或端口；服务运行时保存会重新绑定。绑定失败会恢复原设置。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -770,8 +778,8 @@
   </div>
 
   <h3 class="doc-h3" id="svc-config" data-i18n="doc.service.configTitle">复制接入配置</h3>
-  <p data-i18n="doc.service.configP1">在「概览 → 快速开始 → 接入 Agent」卡片上点「复制接入配置」。复制到剪贴板的内容由三段组成：一句说明、一行配置引导，以及下面这份 JSON。粘贴给 Agent，它就能据此写入你所用客户端的配置。</p>
-  <p data-i18n="doc.service.configP2">生成的 JSON 结构固定为 <code>mcpServers.datanexa</code>：<code>transport</code> 写 <code>streamable-http</code>，<code>url</code> 是当前端点，开启 Bearer 时再带上 <code>headers.Authorization</code>。它是一份通用配置，不针对某个客户端做字段转换。</p>
+  <p data-i18n="doc.service.configP1">在「概览 → 快速开始 → 接入 Agent」点击「复制接入配置」，再将剪贴板内容粘贴到 Agent 客户端。配置包含服务地址和鉴权信息。</p>
+  <p data-i18n="doc.service.configP2">配置使用 <code>mcpServers.datanexa</code> 结构，包含传输方式 <code>streamable-http</code> 和当前服务 URL。启用 Bearer 鉴权时还会包含 <code>headers.Authorization</code>。这是通用格式，部分客户端可能需要按其文档调整字段。</p>
 
   <div class="doc-code" data-lang="json">
 <pre><code>{
@@ -796,7 +804,7 @@
 
   <div class="callout callout-tip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.service.configTipTitle">手动填写时保留完整 URL</span><span data-i18n="doc.service.configTipText">配置里没有 <code>command</code> 与 <code>args</code>，因为服务是一个 HTTP 端点而不是本地进程。手动抄写时不要漏掉 <code>/mcp</code>，也不要把 <code>127.0.0.1</code> 换成局域网地址或 <code>::1</code>。若客户端不识别 <code>transport</code> 字段，按该客户端文档确认远程 MCP 的写法，但 <code>url</code> 与 <code>Authorization</code> 的值保持不变。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.service.configTipTitle">手动配置时检查 URL</span><span data-i18n="doc.service.configTipText">URL 必须包含 <code>/mcp</code>，主机使用 <code>127.0.0.1</code> 或 <code>localhost</code>。如果客户端不接受 <code>transport</code> 字段，请按客户端文档调整格式，并保留正确的 <code>url</code> 与 <code>Authorization</code> 值。</span></div>
   </div>
 
   <div class="callout callout-danger">
@@ -807,7 +815,7 @@
   
 
   <h3 class="doc-h3" id="svc-verify" data-i18n="doc.service.verifyTitle">首次验证</h3>
-  <p data-i18n="doc.service.verifyP1">配置写入客户端后，不要急着让它查业务数据，先按下面的顺序验证：</p>
+  <p data-i18n="doc.service.verifyP1">接入后，依次确认连接、数据结构和审计记录：</p>
   <ol>
     <li data-i18n="doc.service.verifyLi1">让 Agent 调用 <code>datanexa_list_connections</code>。返回的是已启用的连接清单，不含密码；看不到某个连接，说明它被暂停或该令牌无权访问。</li>
     <li data-i18n="doc.service.verifyLi2">再调用 <code>datanexa_get_schema</code> 查看表与视图，确认 Agent 看到的结构范围符合预期。</li>
@@ -845,7 +853,7 @@
           <tr><td data-i18n="doc.service.troubleR3a">401，<code>Unauthorized</code></td><td data-i18n="doc.service.troubleR3b">没带密钥、密钥已轮换，或令牌被停用、删除</td><td data-i18n="doc.service.troubleR3c">重新「复制接入配置」；在访问控制确认令牌状态为启用。</td></tr>
           <tr><td data-i18n="doc.service.troubleR4a">403，<code>Host is not allowed</code></td><td data-i18n="doc.service.troubleR4b">用了局域网 IP、<code>::1</code> 或经由代理访问</td><td data-i18n="doc.service.troubleR4c">把 <code>url</code> 改为 <code>http://127.0.0.1:&lt;port&gt;/mcp</code> 或 <code>localhost</code>。</td></tr>
           <tr><td data-i18n="doc.service.troubleR5a">405 / 406 / 415</td><td data-i18n="doc.service.troubleR5b">用 GET 访问，或请求头不满足要求</td><td data-i18n="doc.service.troubleR5c">改成 POST；补齐 <code>Content-Type</code> 与 <code>Accept</code>，见上面的请求头表。</td></tr>
-          <tr><td data-i18n="doc.service.troubleR6a">客户端不识别配置</td><td data-i18n="doc.service.troubleR6b">生成的是通用 HTTP 配置，不是某客户端专属格式</td><td data-i18n="doc.service.troubleR6c">按客户端文档确认远程 MCP 的字段写法，保留 <code>url</code> 与 <code>Authorization</code> 的值。</td></tr>
+          <tr><td data-i18n="doc.service.troubleR6a">客户端不识别配置</td><td data-i18n="doc.service.troubleR6b">客户端不支持生成配置中的字段格式</td><td data-i18n="doc.service.troubleR6c">按客户端文档调整配置字段，保留正确的 <code>url</code> 与 <code>Authorization</code> 值。</td></tr>
         </tbody>
       </table>
     </div>
@@ -856,12 +864,12 @@
 <section class="doc-section" id="access">
   <div class="doc-chapter"><span>07</span><span data-i18n="doc.ch.access">访问控制</span></div>
   <h2><span data-i18n="doc.access.title">创建和管理访问令牌</span><a class="doc-anchor" href="#access" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.access.lead">访问控制把同一个本地服务的权限拆成多个命名令牌：每个 Agent 用自己的密钥，只能看到被允许的连接与工具。这一章讲清楚令牌怎么建、密钥什么时候失效，以及熔断之后怎么恢复。</p>
+  <p data-i18n="doc.access.lead">访问令牌用于限制不同 Agent 可访问的数据库和工具。本章说明令牌的创建、权限管理和失效处理。</p>
 
 
   <h3 class="doc-h3" id="acl-prereq" data-i18n="doc.access.preTitle">前提：先开启 Bearer</h3>
-  <p data-i18n="doc.access.preP1">访问控制依赖 Bearer 鉴权。开启 Bearer 时，请求先由密钥识别出令牌身份，再按令牌的权限过滤数据库和工具；关闭 Bearer 时，请求没有身份，令牌也就无从约束。</p>
-  <p data-i18n="doc.access.preP2">如果 Bearer 是关闭的，打开「访问控制」只会看到一块提示，而不是令牌列表。点提示里的「开启 Bearer 密钥」即可，它会同时改写服务配置。</p>
+  <p data-i18n="doc.access.preP1">访问控制依赖 Bearer 鉴权。开启后，DataNexa 根据请求中的令牌限制可访问的数据库和工具；关闭后，请求不再关联令牌，令牌权限也不会生效。</p>
+  <p data-i18n="doc.access.preP2">Bearer 关闭时，访问控制页会显示开启鉴权的提示。点击「开启 Bearer 密钥」即可启用鉴权并更新服务配置。</p>
 
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
@@ -869,7 +877,7 @@
   </div>
 
   <h3 class="doc-h3" id="acl-list" data-i18n="doc.access.listTitle">令牌列表与操作</h3>
-  <p data-i18n="doc.access.listP1">访问控制页分左右两栏：左侧列表显示名称、启用状态、短 ID 与最近使用时间，右侧面板显示创建时间、权限与接入入口。行内四个按钮分别对应停用/启用、重命名、轮换与删除，危险操作都会先弹确认框。</p>
+  <p data-i18n="doc.access.listP1">访问控制页左侧列出令牌名称、状态、短 ID 和最近使用时间；右侧显示令牌信息、权限和接入入口。每行可启用或停用、重命名、轮换密钥或删除令牌。删除和轮换前会要求确认。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
@@ -882,7 +890,7 @@
       </div>
       <img src="assets/help/11-access-tokens.png" alt="访问控制页，左侧是访问令牌列表与状态，右侧是选中令牌的数据库与工具权限摘要" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 7-1</span><span data-i18n="doc.fig.accessTokens">列表负责区分身份，右侧面板负责收紧权限。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 7-1</span><span data-i18n="doc.fig.accessTokens">左侧管理令牌，右侧查看所选令牌的权限。</span></figcaption>
   </figure>
 
   <div class="doc-table-wrap">
@@ -896,14 +904,14 @@
           <tr><td data-i18n="doc.access.opR2a">重命名</td><td data-i18n="doc.access.opR2b">只改显示名称，用于区分请求来源。</td><td data-i18n="doc.access.opR2c">审计日志按令牌 ID 关联，历史记录也会显示新名称。</td></tr>
           <tr><td data-i18n="doc.access.opR3a">轮换密钥</td><td data-i18n="doc.access.opR3b">生成新密钥并写入剪贴板。</td><td data-i18n="doc.access.opR3c">旧密钥在同一刻失效，正在使用它的 Agent 需要更新配置。</td></tr>
           <tr><td data-i18n="doc.access.opR4a">删除</td><td data-i18n="doc.access.opR4b">令牌立即失效，权限记录一并清除。</td><td data-i18n="doc.access.opR4c">删除不可恢复；历史审计仍保留名称并标注「已删除」。</td></tr>
-          <tr><td data-i18n="doc.access.opR5a">复制 Agent Prompt</td><td data-i18n="doc.access.opR5b">取回密钥并生成完整接入配置。</td><td data-i18n="doc.access.opR5c">令牌停用时按钮不可用；这是界面里唯一能重新拿到密钥的入口。</td></tr>
+          <tr><td data-i18n="doc.access.opR5a">复制 Agent Prompt</td><td data-i18n="doc.access.opR5b">重新复制令牌并生成接入配置。</td><td data-i18n="doc.access.opR5c">令牌停用时不可用。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <h3 class="doc-h3" id="acl-create" data-i18n="doc.access.createTitle">创建令牌</h3>
-  <p data-i18n="doc.access.createP1">入口在「访问控制」页顶部右侧的「创建令牌」按钮。创建过程只有一步：给令牌起一个能区分用途的名字。</p>
+  <p data-i18n="doc.access.createP1">点击访问控制页右上角的「创建令牌」，输入用途名称即可创建。</p>
   <ol>
     <li data-i18n="doc.access.createLi1">起名时写清使用者和用途，例如「笔记本 Cursor」「报表 Agent」。名称长度 1–80 个字符，之后还能改。</li>
     <li data-i18n="doc.access.createLi2">确认后令牌立即创建，新密钥同时写入剪贴板，界面不会回显明文。</li>
@@ -914,8 +922,9 @@
   
 
   <h3 class="doc-h3" id="acl-perm" data-i18n="doc.access.permTitle">权限粒度</h3>
-  <p data-i18n="doc.access.permP1">权限分两栏：数据库权限控制这个令牌能看到、能查哪些连接；工具权限控制它能调用哪些 MCP 工具。两栏都显示「已允许 / 全局已启用」的数量。</p>
+  <p data-i18n="doc.access.permP1">数据库权限控制令牌可访问的连接，工具权限控制令牌可调用的 MCP 工具。页面会分别显示已授权数量和全局启用数量。</p>
   <p data-i18n="doc.access.permP2">关闭某个连接后，它不会再出现在该令牌的 <code>datanexa_list_connections</code> 结果里；即使 Agent 拿着连接 ID 直接调用，也会被拒绝并记录为拦截。关闭某个工具后，它不会出现在 <code>tools/list</code> 中，直接调用同样会被拒绝。</p>
+  <p data-i18n="doc.access.writeGroupP">访问控制页将三个受控写入工具合并为一个「受控写入」开关。开关会同时控制查看可写表、提交写入请求和查询请求状态这三项工具。允许令牌新增、修改或删除数据，需要在「受控写入」页单独设置。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -934,7 +943,7 @@
 
   <h3 class="doc-h3" id="acl-secret" data-i18n="doc.access.secretTitle">密钥、轮换与失效</h3>
   <p data-i18n="doc.access.secretP1">密钥不在页面上回显。创建或轮换后，新密钥会直接写入系统剪贴板；之后需要重新获取时，用该令牌的「复制 Agent Prompt」，它会取出密钥并拼成完整配置，同样只进剪贴板。</p>
-  <p data-i18n="doc.access.secretP2">所以「密钥只给你一次」并不准确：只要你还能复制 Prompt，就还能拿到密钥。真正的控制手段是停用、轮换与删除——三者都立即生效，不需要重启服务。</p>
+  <p data-i18n="doc.access.secretP2">创建或轮换后，密钥会复制到剪贴板，页面不会显示明文。之后可通过「复制 Agent Prompt」再次复制。停用、轮换或删除令牌都会立即生效，无需重启服务。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -986,24 +995,24 @@
 
   <div class="callout callout-danger">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.access.breakerDangerTitle">熔断只止血，不解决问题</span><span data-i18n="doc.access.breakerDangerText">直接重新启用很可能再次触发。先到审计日志按该令牌筛选，看清被拦截的是什么工具、什么 SQL、是权限不足还是只读策略拒绝，改完权限或提示词后再启用。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.access.breakerDangerTitle">重新启用前先检查原因</span><span data-i18n="doc.access.breakerDangerText">如果问题没有解决，令牌可能再次触发熔断。先按令牌筛选审计记录，查看被拒绝的工具、SQL 和原因，调整权限或 Agent 指令后再启用。</span></div>
   </div>
 
   <h3 class="doc-h3" id="acl-audit" data-i18n="doc.access.auditTitle">审计里怎么认出令牌</h3>
   <p data-i18n="doc.access.auditP1">审计记录按令牌归属，列表与详情显示「名称（短 ID）」，短 ID 是令牌 UUID 去掉连接符后的前 8 位。筛选项里也能直接按令牌过滤。</p>
   <ul>
-    <li data-i18n="doc.access.auditLi1"><strong>没有令牌身份的记录：</strong>用来源标注区分——「系统」表示应用自身的动作，「未鉴权请求」表示 Bearer 关闭期间进来的调用，「旧版请求」表示历史遗留数据。</li>
+    <li data-i18n="doc.access.auditLi1"><strong>没有令牌身份的记录：</strong>来源会标为「系统」「未鉴权请求」或「旧版请求」，分别表示应用操作、关闭 Bearer 时的调用和历史记录。</li>
     <li data-i18n="doc.access.auditLi2"><strong>已删除的令牌：</strong>名称后追加「已删除」，用于把历史记录与现存令牌区分开。</li>
     <li data-i18n="doc.access.auditLi3"><strong>熔断事件：</strong>工具列显示「自动熔断」，状态为拦截，可作为这条令牌的出问题起点。</li>
   </ul>
 
   <h3 class="doc-h3" id="acl-best" data-i18n="doc.access.bestTitle">最佳实践</h3>
   <ul>
-    <li data-i18n="doc.access.bestLi1"><strong>一个 Agent 一个令牌。</strong>便于单独停用与追责，也能在审计里一眼看出是谁在查。</li>
-    <li data-i18n="doc.access.bestLi2"><strong>从最小权限开始。</strong>只留这个 Agent 真正需要的连接与工具；不确定时先关掉 <code>datanexa_execute_readonly_sql</code>，用结构发现类工具跑通流程。</li>
-    <li data-i18n="doc.access.bestLi3"><strong>定期轮换。</strong>把轮换当作换密码：怀疑泄露时立刻轮换，而不是只停用再启用。</li>
-    <li data-i18n="doc.access.bestLi4"><strong>换机或离职即处理。</strong>对应令牌直接删除；需要留档时先导出审计，再删。</li>
-    <li data-i18n="doc.access.bestLi5"><strong>不要把同一个令牌发给多个 Agent。</strong>共享密钥会让审计失去区分度，也无法单独收回某一方的权限。</li>
+    <li data-i18n="doc.access.bestLi1"><strong>每个 Agent 使用独立令牌。</strong>这样可以分别管理权限，并在审计记录中区分请求来源。</li>
+    <li data-i18n="doc.access.bestLi2"><strong>从最小权限开始。</strong>只开放 Agent 所需的连接和工具；不确定时，先关闭 <code>datanexa_execute_readonly_sql</code>。</li>
+    <li data-i18n="doc.access.bestLi3"><strong>定期轮换密钥。</strong>怀疑密钥泄露时立即轮换。</li>
+    <li data-i18n="doc.access.bestLi4"><strong>不再需要时删除令牌。</strong>如需保留记录，先导出审计日志。</li>
+    <li data-i18n="doc.access.bestLi5"><strong>不要共用令牌。</strong>每个 Agent 使用独立令牌，便于追踪和单独撤销权限。</li>
   </ul>
 
   <h3 class="doc-h3" id="acl-trouble" data-i18n="doc.access.troubleTitle">排错</h3>
@@ -1030,21 +1039,21 @@
 <section class="doc-section" id="write">
   <div class="doc-chapter"><span>08</span><span data-i18n="doc.ch.write">受控写入</span></div>
   <h2><span data-i18n="doc.write.title">Agent 提交修改，你在 DataNexa 确认</span><a class="doc-anchor" href="#write" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.write.lead">DataNexa 0.9 加入了受控写入（预览功能）。Agent 可以请求新增、修改或删除一条记录，但不能直接提交 SQL。每次请求都会在 DataNexa 打开确认窗口；你点「批准」后才会执行。原来的 SQL 查询仍然只能读取数据。</p>
+  <p class="doc-lead" data-i18n="doc.write.lead">受控写入允许 Agent 对获准的数据表新增、修改或删除单条记录。每次请求都要经过本机审批；SQL 查询工具仍为只读。</p>
 
 
-  <h3 class="doc-h3" data-i18n="doc.write.gatesTitle">使用前先打开这些设置</h3>
-  <p data-i18n="doc.write.prereq">在「访问控制」页点击「开启 Bearer 密钥」，让 DataNexa 通过访问令牌识别 Agent。受控写入支持 SQLite、MySQL 和 PostgreSQL；JDBC 暂不支持。</p>
+  <h3 class="doc-h3" data-i18n="doc.write.gatesTitle">启用条件</h3>
+  <p data-i18n="doc.write.prereq">先在「访问控制」启用 Bearer 鉴权。受控写入支持 SQLite、MySQL 和 PostgreSQL，不支持 JDBC。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
         <thead><tr><th data-i18n="doc.write.gateTh1">需要设置的项目</th><th data-i18n="doc.write.gateTh2">怎么设置</th><th data-i18n="doc.write.gateTh3">初始状态</th></tr></thead>
         <tbody>
-          <tr><td data-i18n="doc.write.gate1a">受控写入总开关</td><td data-i18n="doc.write.gate1b">可在「工具」页或「受控写入」页顶部操作。这是同一个开关，两处状态会同步，任选一处打开即可。打开后，Agent 才能查看可写表、提交修改请求和查询结果。</td><td data-i18n="doc.write.gate1c">关闭</td></tr>
-          <tr><td data-i18n="doc.write.gate2a">数据库连接</td><td data-i18n="doc.write.gate2b">在「受控写入」页选中一个已启用的连接，打开「允许此连接申请写入」。</td><td data-i18n="doc.write.gate2c">关闭</td></tr>
-          <tr><td data-i18n="doc.write.gate3a">可写的表</td><td data-i18n="doc.write.gate3b">点击「添加表」并选择要开放的表。列表会说明每张表支持新增、修改、删除中的哪些操作。</td><td data-i18n="doc.write.gate3c">未添加</td></tr>
-          <tr><td data-i18n="doc.write.gate4a">Agent 的访问令牌</td><td data-i18n="doc.write.gate4b">为令牌打开该连接和写入工具的权限，再选择允许新增、修改或删除。</td><td data-i18n="doc.write.gate4c">未授权</td></tr>
-          <tr><td data-i18n="doc.write.gate5a">每次确认</td><td data-i18n="doc.write.gate5b">Agent 每次请求修改数据，都会等你在 DataNexa 窗口检查并点击「批准」。60 秒内未处理会自动拒绝。</td><td data-i18n="doc.write.gate5c">每次都需要</td></tr>
+          <tr><td data-i18n="doc.write.gate1a">受控写入总开关</td><td data-i18n="doc.write.gate1b">在「工具」页或「受控写入」页打开。两处开关同步控制全部三个写入工具。</td><td data-i18n="doc.write.gate1c">关闭</td></tr>
+          <tr><td data-i18n="doc.write.gate2a">数据库连接</td><td data-i18n="doc.write.gate2b">在「受控写入」页选择已启用的连接，并允许该连接申请写入。</td><td data-i18n="doc.write.gate2c">关闭</td></tr>
+          <tr><td data-i18n="doc.write.gate3a">可写的表</td><td data-i18n="doc.write.gate3b">点击「添加表」，选择允许操作的表。</td><td data-i18n="doc.write.gate3c">未添加</td></tr>
+          <tr><td data-i18n="doc.write.gate4a">访问令牌</td><td data-i18n="doc.write.gate4b">允许令牌访问该连接和受控写入工具，并选择可执行的操作。</td><td data-i18n="doc.write.gate4c">未授权</td></tr>
+          <tr><td data-i18n="doc.write.gate5a">审批</td><td data-i18n="doc.write.gate5b">每次请求都要在 DataNexa 确认。60 秒内未处理会自动拒绝。</td><td data-i18n="doc.write.gate5c">每次审批</td></tr>
         </tbody>
       </table>
     </div>
@@ -1052,15 +1061,14 @@
 
   <h3 class="doc-h3" data-i18n="doc.write.setupTitle">配置步骤</h3>
   <ol>
-    <li data-i18n="doc.write.setup1">先确认 MySQL 或 PostgreSQL 账号有 <code>SELECT</code>，以及这次需要的 <code>INSERT</code>、<code>UPDATE</code> 或 <code>DELETE</code> 权限，只授予实际需要的权限。使用 SQLite 时，DataNexa 所在系统账号还要能写数据库文件。然后到「访问控制」页点击「开启 Bearer 密钥」，为 Agent 创建一个访问令牌。</li>
-    <li data-i18n="doc.write.setup2">在「工具」页或「受控写入」页顶部任选一处打开受控写入开关。两处开关控制同一项设置，状态会同步；打开后，查看可写表、提交请求和查询结果所需的三个工具也会启用。</li>
-    <li data-i18n="doc.write.setup3">打开「受控写入」页，选择数据库连接，开启「允许此连接申请写入」，再点「添加表」选择需要的表。列表会说明每张表支持哪些操作；有些表不能写时也会显示原因。改动会自动保存，不用再点保存按钮。</li>
-    <li data-i18n="doc.write.setup4">在「令牌授权」区域，给 Agent 使用的令牌选择允许的新增、修改或删除操作。再到「访问控制」确认这个令牌能访问刚才选的连接和受控写入工具。</li>
-    <li data-i18n="doc.write.setup5">让 Agent 先调用 <code>datanexa_list_write_targets</code> 查看可用的表，再提交修改请求。请求会在 DataNexa 打开确认窗口；你批准后，Agent 可以调用 <code>datanexa_get_write_status</code> 查询结果。</li>
+    <li data-i18n="doc.write.setup1">MySQL 或 PostgreSQL 账号需有 <code>SELECT</code> 及所需的 <code>INSERT</code>、<code>UPDATE</code> 或 <code>DELETE</code> 权限。SQLite 需要 DataNexa 所在系统账号能写数据库文件。启用 Bearer 并为 Agent 创建令牌。</li>
+    <li data-i18n="doc.write.setup2">打开受控写入总开关，在「受控写入」页选择连接并启用写入权限，再添加可写表。</li>
+    <li data-i18n="doc.write.setup3">在「令牌授权」中选择允许 Agent 执行的操作，并在访问控制中允许该令牌使用相应连接和工具。</li>
+    <li data-i18n="doc.write.setup4">Agent 可先调用 <code>datanexa_list_write_targets</code> 查看获准的表，再提交请求。批准后，用 <code>datanexa_get_write_status</code> 查询结果。</li>
   </ol>
 
   <figure class="doc-shot">
-    <div class="shot-frame" style="--shot-ratio: 1600 / 1000">
+    <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
       <div class="shot-placeholder" aria-hidden="true">
         <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
         <span class="shot-label" data-i18n="doc.write.shot1Label">截图占位 · 19</span>
@@ -1068,30 +1076,31 @@
         <span class="shot-desc" data-i18n="doc.write.shot1Desc">受控写入页：连接开关、可写表及令牌的操作授权。</span>
         <span class="shot-size" data-i18n="doc.write.shotSize">建议 1600 × 1000 · PNG · 显示已配置的演示连接和令牌</span>
       </div>
+      <img src="assets/help/19-write-center.png" alt="DataNexa 受控写入页：连接开关、可写表清单与令牌操作授权" loading="lazy" decoding="async">
     </div>
     <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 8-1</span><span data-i18n="doc.write.fig1">在这里选择哪些连接、表和操作可以申请修改。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.write.scopeTitle">可以新增、修改或删除什么</h3>
   <ul>
-    <li data-i18n="doc.write.scope1"><strong>新增（INSERT）：</strong>添加一条记录。编号、时间等由数据库自动生成的字段可以不填，审批窗口会列出来。</li>
-    <li data-i18n="doc.write.scope2"><strong>修改（UPDATE）：</strong>修改一条记录。必须提供完整主键；不能修改主键，也不能再添加其他筛选条件。</li>
-    <li data-i18n="doc.write.scope3"><strong>删除（DELETE）：</strong>按完整主键删除一条记录。删除提交后，DataNexa 无法撤销。</li>
-    <li data-i18n="doc.write.scope4">只有普通数据表可以写，而且必须有不会为空的主键。视图、没有主键的表、启用了 PostgreSQL 行级安全策略或改写规则的表，以及 MySQL 非 InnoDB 表都不支持。JDBC 连接也不支持。</li>
-    <li data-i18n="doc.write.scope5">有触发器、外键或 CHECK/唯一约束时，页面会给出提示。数据库仍可能拒绝操作；触发器也可能连带修改其他数据。</li>
+    <li data-i18n="doc.write.scope1"><strong>新增：</strong>插入一条记录。可省略由数据库自动生成的字段，审批窗口会列出这些字段。</li>
+    <li data-i18n="doc.write.scope2"><strong>修改：</strong>按完整主键修改一条记录。不能修改主键或添加其他筛选条件。</li>
+    <li data-i18n="doc.write.scope3"><strong>删除：</strong>按完整主键删除一条记录。删除后无法通过 DataNexa 撤销。</li>
+    <li data-i18n="doc.write.scope4">仅支持有非空主键的普通表。视图、无主键表、启用 PostgreSQL 行级安全或改写规则的表，以及 MySQL 非 InnoDB 表不支持受控写入；JDBC 连接也不支持。</li>
+    <li data-i18n="doc.write.scope5">有触发器、外键、CHECK 或唯一约束的表会显示提示。数据库仍可能拒绝写入，触发器也可能修改关联数据。</li>
   </ul>
 
   <h3 class="doc-h3" data-i18n="doc.write.approvalTitle">收到请求后怎么确认</h3>
-  <p data-i18n="doc.write.approvalP">确认窗口会显示 Agent 用的数据库连接和访问令牌、要修改的表和记录、字段变化，以及 Agent 填写的修改理由。理由由 Agent 提供，只作参考；请按实际修改内容判断。</p>
+  <p data-i18n="doc.write.approvalP">确认窗口显示连接、令牌、目标表和记录、字段变化，以及 Agent 提供的修改理由。理由仅供参考，请按实际变更内容审批。</p>
   <ul>
     <li data-i18n="doc.write.approval1">修改记录时会并排显示修改前后的值；新增时显示将写入的值；删除时显示用来定位记录的主键。</li>
-    <li data-i18n="doc.write.approval2">窗口会标出由数据库自动填写的字段和表的相关提示。展开「SQL 与请求编号」可查看 DataNexa 将执行的语句。</li>
+    <li data-i18n="doc.write.approval2">窗口会列出数据库自动填写的字段和表相关提示。展开「SQL 与请求编号」可查看待执行语句。</li>
     <li data-i18n="doc.write.approval3">确认无误后，点「批准插入」「批准更新」或「批准删除」；有疑问就点「拒绝」。每个请求有 60 秒处理时间，过期后会自动拒绝。</li>
-    <li data-i18n="doc.write.approval4">点批准后，DataNexa 会在事务中再次检查记录当前的值。如果你查看期间记录已经变化，这次修改会失败，避免覆盖新数据。</li>
+    <li data-i18n="doc.write.approval4">批准后，DataNexa 会在事务中核对记录当前值。如果记录在审批期间发生变化，本次操作会失败，避免覆盖新数据。</li>
   </ul>
 
   <figure class="doc-shot">
-    <div class="shot-frame" style="--shot-ratio: 1200 / 760">
+    <div class="shot-frame" style="--shot-ratio: 1532 / 1172">
       <div class="shot-placeholder" aria-hidden="true">
         <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
         <span class="shot-label" data-i18n="doc.write.shot2Label">截图占位 · 20</span>
@@ -1099,6 +1108,7 @@
         <span class="shot-desc" data-i18n="doc.write.shot2Desc">独立审批窗口：操作类型、请求来源、主键、字段变更、倒计时和批准/拒绝按钮。</span>
         <span class="shot-size" data-i18n="doc.write.shot2Size">建议 1200 × 760 · PNG · 使用脱敏的演示数据</span>
       </div>
+      <img src="assets/help/20-write-approval.png" alt="DataNexa 写入审批窗口：操作类型、请求来源、主键、字段变更、倒计时与批准拒绝按钮" loading="lazy" decoding="async">
     </div>
     <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 8-2</span><span data-i18n="doc.write.fig2">批准前查看要修改的记录和字段。</span></figcaption>
   </figure>
@@ -1129,8 +1139,8 @@
   "reason": "Update a demo inventory threshold."
 }</code></pre>
   </div>
-  <p data-i18n="doc.write.valuesNote">字段值会注明类型：文本、布尔值、数字或 <code>null</code>。数字以十进制文本传送，例如 <code>"12.50"</code>，避免金额精度丢失。<code>idempotency_key</code> 用来识别重复请求：同一请求重试时沿用原值；新的修改请求要使用新的值。</p>
-  <p data-i18n="doc.write.asyncNote"><code>datanexa_submit_write</code> 会先返回请求编号，不会等你确认。状态为 <code>pending</code> 时，请在 DataNexa 确认窗口处理请求，然后让 Agent 调用 <code>datanexa_get_write_status</code> 查看结果。等待期间不要再次提交同一请求。</p>
+  <p data-i18n="doc.write.valuesNote">字段值需注明类型：文本、布尔值、数字或 <code>null</code>。数字以十进制文本传递（如 <code>"12.50"</code>），避免精度损失。同一请求重试时沿用 <code>idempotency_key</code>；新请求需使用新值。</p>
+  <p data-i18n="doc.write.asyncNote"><code>datanexa_submit_write</code> 会立即返回请求编号，不会等待审批。请求处于 <code>pending</code> 时，请在 DataNexa 处理审批，再查询状态。等待期间不要重复提交。</p>
 
   <h3 class="doc-h3" data-i18n="doc.write.statusTitle">请求结果怎么处理</h3>
   <div class="doc-table-wrap">
@@ -1150,18 +1160,18 @@
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.write.auditTitle">写入记录和敏感信息</h3>
-  <p data-i18n="doc.write.auditP">审计日志会记录每次写入的操作、数据表、结果、Agent 填写的理由和 SQL。理由会保存在本机。「设置 → 通用 → 审计日志」里的「脱敏 SQL 字面量」开关默认关闭；关闭时，写入的具体值可能出现在审计详情和 <code>audit.db</code> 中。处理敏感数据时请打开脱敏，也不要把个人信息或机密内容写进修改理由。</p>
+  <p data-i18n="doc.write.auditP">审计日志会记录写入操作、目标表、结果、请求理由和 SQL。SQL 脱敏默认关闭，具体值可能出现在审计详情和 <code>audit.db</code> 中。处理敏感数据时请启用脱敏，并避免在修改理由中填写个人信息或机密内容。</p>
 </section>
 
         <!-- 09 MCP 工具参考 -->
 <section class="doc-section" id="tools">
   <div class="doc-chapter"><span>09</span><span data-i18n="doc.ch.tools">MCP 工具参考</span></div>
   <h2><span data-i18n="doc.tools.title">MCP 工具参数与用法</span><a class="doc-anchor" href="#tools" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.tools.lead">Agent 能做什么，取决于你开放了哪些工具。本章逐个说明七个结构发现、数据访问和分析工具的参数与限制；三个受控写入工具及其审批流程见「受控写入」一章。</p>
+  <p class="doc-lead" data-i18n="doc.tools.lead">本章介绍七个结构发现、数据访问和分析工具的参数与限制。三个受控写入工具见<a href="#write">受控写入</a>一章。</p>
 
 
   <h3 class="doc-h3" data-i18n="doc.tools.overviewTitle">工具总表</h3>
-  <p data-i18n="doc.tools.overviewP">十个工具分为四组，与「工具」页上的分组一致。受控写入工具的专门说明见<a href="#write">受控写入</a>。关闭任意一个工具，Agent 的 <code>tools/list</code> 里就不会再出现它。</p>
+  <p data-i18n="doc.tools.overviewP">十个工具分为四组，与「工具」页的分组一致。前三组的工具可以分别开关；「受控写入」组使用一个总开关，统一控制组内三项工具。关闭工具后，Agent 的 <code>tools/list</code> 中不会再列出该工具。受控写入的具体操作权限见<a href="#write">受控写入</a>一章。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -1174,9 +1184,9 @@
           <tr><td><code>datanexa_get_schema</code><br><span data-i18n="doc.tools.schemaName">读取 Schema</span></td><td data-i18n="doc.tools.gDiscovery">结构发现</td><td data-i18n="doc.tools.schemaP">列出指定连接下的表与视图，让 Agent 先了解结构边界。</td><td data-i18n="doc.tools.no">否</td></tr>
           <tr><td><code>datanexa_describe_table</code><br><span data-i18n="doc.tools.describeName">描述表结构</span></td><td data-i18n="doc.tools.gDiscovery">结构发现</td><td data-i18n="doc.tools.describeP">读取单张表的列名、类型、可空与主键信息。</td><td data-i18n="doc.tools.no">否</td></tr>
           <tr><td><code>datanexa_sample_rows</code><br><span data-i18n="doc.tools.sampleName">采样行</span></td><td data-i18n="doc.tools.gAccess">数据访问</td><td data-i18n="doc.tools.sampleP">从指定表读取少量样本行，用于快速判断数据长什么样。</td><td data-i18n="doc.tools.yes">是</td></tr>
-          <tr><td><code>datanexa_execute_readonly_sql</code><br><span data-i18n="doc.tools.executeName">执行只读 SQL</span></td><td data-i18n="doc.tools.gAccess">数据访问</td><td data-i18n="doc.tools.executeP">执行一条经过策略校验的只读查询，能力最强，也最需要谨慎开放。</td><td data-i18n="doc.tools.yes">是</td></tr>
-          <tr><td><code>datanexa_explain_sql</code><br><span data-i18n="doc.tools.explainName">解释 SQL</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.explainP">返回查询计划，帮助 Agent 分析 SQL，而不是读取业务数据。</td><td data-i18n="doc.tools.no">否</td></tr>
-          <tr><td><code>datanexa_policy_check</code><br><span data-i18n="doc.tools.policyName">策略检查</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.policyP">只做静态策略预检，不连接数据库；适合在真正执行前验证一条 SQL。</td><td data-i18n="doc.tools.no">否</td></tr>
+          <tr><td><code>datanexa_execute_readonly_sql</code><br><span data-i18n="doc.tools.executeName">执行只读 SQL</span></td><td data-i18n="doc.tools.gAccess">数据访问</td><td data-i18n="doc.tools.executeP">执行一条通过只读策略检查的查询。请按需开放。</td><td data-i18n="doc.tools.yes">是</td></tr>
+          <tr><td><code>datanexa_explain_sql</code><br><span data-i18n="doc.tools.explainName">解释 SQL</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.explainP">返回查询计划，不读取业务数据。</td><td data-i18n="doc.tools.no">否</td></tr>
+          <tr><td><code>datanexa_policy_check</code><br><span data-i18n="doc.tools.policyName">策略检查</span></td><td data-i18n="doc.tools.gAnalysis">分析与策略</td><td data-i18n="doc.tools.policyP">预检 SQL 策略，不连接数据库，但会写入审计记录。</td><td data-i18n="doc.tools.no">否</td></tr>
           <tr><td><code>datanexa_list_write_targets</code><br><span data-i18n="doc.write.targetsName">发现可写目标</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeTargetsPurpose">列出该令牌获准写入的表和目标标识。</td><td data-i18n="doc.tools.no">否</td></tr>
           <tr><td><code>datanexa_submit_write</code><br><span data-i18n="doc.write.submitName">提交写入请求</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeSubmitPurpose">提交单行插入、更新或删除，须经本机用户审批。</td><td data-i18n="doc.tools.write">写入</td></tr>
           <tr><td><code>datanexa_get_write_status</code><br><span data-i18n="doc.write.statusName">查询写入状态</span></td><td data-i18n="doc.write.group">受控写入</td><td data-i18n="doc.tools.writeStatusPurpose">查询审批进度和执行结果，不执行写入。</td><td data-i18n="doc.tools.no">否</td></tr>
@@ -1191,15 +1201,16 @@
         <span class="shot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
         <span class="shot-label" data-i18n="doc.tools.shotLabel">截图占位 · 21</span>
         <code class="shot-name">21-tools-grid.png</code>
-        <span class="shot-desc" data-i18n="doc.tools.shotDesc">工具页全貌：四个分组、十张工具卡与开关，顶部显示已启用数量。</span>
-        <span class="shot-size" data-i18n="doc.tools.shotSize">建议 1600 × 1000 · PNG · 深色主题</span>
+        <span class="shot-desc" data-i18n="doc.tools.shotDesc">工具页全貌：四个分组（末组「受控写入」共用一开关）、十张工具卡，顶部显示已启用数量。</span>
+        <span class="shot-size" data-i18n="doc.tools.shotSize">建议 2584 × 1744 · PNG · 浅色主题</span>
       </div>
+      <img src="assets/help/21-tools-grid.png" data-i18n-attr="alt:doc.tools.shotAlt" alt="DataNexa 工具页：四个分组与十张工具卡及开关，顶部显示已启用数量" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 9-1</span><span data-i18n="doc.fig.toolsGrid">工具页是全局的能力开关入口，分组与这里的工具总表一一对应。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 9-1</span><span data-i18n="doc.fig.toolsGrid">工具页可全局启用或关闭工具。</span></figcaption>
   </figure>
 
-  <h3 class="doc-h3" data-i18n="doc.tools.discoveryTitle">结构发现：先看清有什么</h3>
-  <p data-i18n="doc.tools.discoveryLead">三个工具都不读业务行，只读元数据。建议在提示词里要求 Agent 先调用它们，再决定查哪张表。</p>
+  <h3 class="doc-h3" data-i18n="doc.tools.discoveryTitle">查看数据库结构</h3>
+      <p data-i18n="doc.tools.discoveryLead">这三个工具读取数据库结构，不读取业务数据。Agent 可先用它们了解连接、表和列。</p>
 
   <div class="doc-tool">
     <div class="doc-tool-head">
@@ -1264,7 +1275,7 @@
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.tools.accessTitle">数据访问：读样本与执行查询</h3>
-  <p data-i18n="doc.tools.accessLead">这两个工具会真正读到业务数据。是否开放、开放给哪个令牌，需要单独决定。</p>
+      <p data-i18n="doc.tools.accessLead">这两个工具会读取业务数据。只向需要它们的令牌开放。</p>
 
   <div class="doc-tool">
     <div class="doc-tool-head">
@@ -1289,7 +1300,7 @@
         </div>
       </div>
       <p><strong data-i18n="doc.tools.returnsLabel">返回：</strong><span data-i18n="doc.tools.sampleReturns">与只读查询相同的结果对象：列、行、<code>row_count</code>、<code>truncated</code>、<code>returned_bytes</code>、<code>elapsed_ms</code> 与实际执行的 <code>rewritten_sql</code>。</span></p>
-      <p data-i18n="doc.tools.sampleJdbc">通过 JDBC 接入的连接不支持这个工具，调用会返回 <code>unsupported</code> 说明，而不是假装成功。</p>
+      <p data-i18n="doc.tools.sampleJdbc">JDBC 连接不支持此工具，调用会返回 <code>unsupported</code>。</p>
     </div>
   </div>
 
@@ -1301,7 +1312,7 @@
       <span class="doc-badge doc-badge-green" data-i18n="doc.tools.gAccess">数据访问</span>
     </div>
     <div class="doc-tool-body">
-      <p data-i18n="doc.tools.executeP">执行一条经过策略校验的只读查询，能力最强，也最需要谨慎开放。</p>
+      <p data-i18n="doc.tools.executeP">执行一条通过只读策略检查的 SQL 查询。此工具权限较大，请按需开放。</p>
       <div class="doc-table-wrap">
         <div class="doc-table-scroll">
           <table class="doc-table">
@@ -1314,7 +1325,7 @@
         </div>
       </div>
       <p data-i18n="doc.tools.executeReturns">返回 <code>policy</code> 与 <code>result</code>：策略放行时，<code>result</code> 是查询结果；策略拒绝时，<code>result</code> 为 <code>null</code>，原因写在 <code>policy.reason</code> 里。</p>
-      <p data-i18n="doc.tools.executeDenied">注意：被策略拒绝时，MCP 调用本身仍是成功的（<code>isError</code> 为 <code>false</code>），Agent 必须读取 <code>policy.allowed</code> 才能知道语句没有执行。</p>
+      <p data-i18n="doc.tools.executeDenied">策略拒绝时，工具调用本身仍返回成功（<code>isError</code> 为 <code>false</code>）。Agent 需检查 <code>policy.allowed</code>，确认查询是否执行。</p>
     </div>
   </div>
 
@@ -1395,7 +1406,7 @@
       <span class="doc-badge doc-badge-amber" data-i18n="doc.tools.gAnalysis">分析与策略</span>
     </div>
     <div class="doc-tool-body">
-      <p data-i18n="doc.tools.explainP">返回查询计划，帮助 Agent 分析 SQL，而不是读取业务数据。</p>
+      <p data-i18n="doc.tools.explainP">返回查询计划，不返回业务数据。</p>
       <div class="doc-table-wrap">
         <div class="doc-table-scroll">
           <table class="doc-table">
@@ -1407,7 +1418,7 @@
           </table>
         </div>
       </div>
-      <p data-i18n="doc.tools.explainReturns">返回同样的 <code>policy</code> / <code>result</code> 结构，<code>result</code> 中是执行计划而不是业务行。只接受 <code>EXPLAIN</code>，带 <code>ANALYZE</code> 的写法会被拒绝。</p>
+      <p data-i18n="doc.tools.explainReturns">返回 <code>policy</code> 和 <code>result</code>。<code>result</code> 包含查询计划。只接受 <code>EXPLAIN</code>；带 <code>ANALYZE</code> 的语句会被拒绝。</p>
       <p data-i18n="doc.tools.explainJdbc">JDBC 连接不支持解释查询，会返回 <code>unsupported</code> 说明。</p>
     </div>
   </div>
@@ -1420,7 +1431,7 @@
       <span class="doc-badge doc-badge-amber" data-i18n="doc.tools.gAnalysis">分析与策略</span>
     </div>
     <div class="doc-tool-body">
-      <p data-i18n="doc.tools.policyP">只做静态策略预检，不连接数据库；适合在真正执行前验证一条 SQL。</p>
+      <p data-i18n="doc.tools.policyP">预检 SQL 策略，不连接数据库，但会写入审计记录。</p>
       <div class="doc-table-wrap">
         <div class="doc-table-scroll">
           <table class="doc-table">
@@ -1435,7 +1446,7 @@
         </div>
       </div>
       <p data-i18n="doc.tools.policyReturns">返回 <code>policy</code>：<code>allowed</code>、<code>reason</code>，以及会被实际执行的 <code>rewritten_sql</code>。</p>
-      <p data-i18n="doc.tools.policyAudit">这个工具不会连接数据库，但同样会留下一条审计记录；用它可以放心地试错，不会碰到真实数据。</p>
+      <p data-i18n="doc.tools.policyAudit">调用会写入审计记录，但不会连接数据库或修改数据。</p>
     </div>
   </div>
 
@@ -1465,14 +1476,14 @@
     </div>
   </div>
 
-  <p data-i18n="doc.tools.limitP">放行之后还有三层限制：最外层行数会被收紧到 <code>max_rows + 1</code>，多取的一行只用于判断是否截断；结果超过连接允许的字节数时同样标记 <code>truncated</code>，并可能返回被截断的单元格；查询超过时限会中止并记为「超时」。这些都在结果对象里如实反映，Agent 不应该拿截断结果推断总量。</p>
+  <p data-i18n="doc.tools.limitP">查询通过策略检查后，DataNexa 会限制返回行数、结果大小和执行时间。行数上限会额外读取一行以判断结果是否截断。结果对象会标明截断或超时；截断结果不适合用于统计总量。</p>
 
   
 
   <h3 class="doc-h3" data-i18n="doc.tools.switchTitle">工具开关、令牌权限与 JDBC 差异</h3>
-  <p data-i18n="doc.tools.switchP1">工具开关是全局的：关闭后，<code>tools/list</code> 不再返回该工具，直接调用会收到「工具已关闭」的错误。它适合长期限制 Agent 能做什么。</p>
+  <p data-i18n="doc.tools.switchP1">工具开关是全局设置。关闭后，工具不会出现在 <code>tools/list</code> 中，直接调用会返回「工具已关闭」。</p>
   <p data-i18n="doc.tools.tokenP">如果开了 Bearer 鉴权，还可以在「访问控制」里为每个令牌单独勾选数据库与工具。令牌没被授权的工具，调用会返回「未授权给该访问令牌」，与全局关闭的报错不同，便于在审计里区分。</p>
-  <p data-i18n="doc.tools.jdbcP">JDBC 连接的能力取决于驱动：<code>datanexa_list_connections</code> 返回的 <code>capabilities</code> 会列出该连接支持与不支持的工具。不要假设所有连接都能采样行或解释查询。</p>
+  <p data-i18n="doc.tools.jdbcP">JDBC 连接支持的工具因驱动而异。查看 <code>datanexa_list_connections</code> 返回的 <code>capabilities</code>，确认具体连接支持哪些工具。</p>
   <p data-i18n="doc.tools.adviceP">实践建议：始终保留 <code>datanexa_list_connections</code> 与 <code>datanexa_get_schema</code>；<code>datanexa_sample_rows</code> 按需开放；<code>datanexa_execute_readonly_sql</code> 只给确实需要自由查询的 Agent，并配合最小权限令牌。</p>
 </section>
 
@@ -1480,12 +1491,12 @@
 <section class="doc-section" id="audit">
   <div class="doc-chapter"><span>10</span><span data-i18n="doc.ch.audit">审计日志</span></div>
   <h2><span data-i18n="doc.audit.title">查看审计日志</span><a class="doc-anchor" href="#audit" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.audit.lead">把数据库交给 Agent 之后，最想知道的是它到底做了什么。审计日志按时间记录每一次工具调用：谁发起的、查了哪个库、执行了什么 SQL、结果如何。</p>
+  <p data-i18n="doc.audit.lead">审计日志按时间记录工具调用，包括调用者、连接、SQL 和执行结果。</p>
 
 
   <h3 class="doc-h3" data-i18n="doc.audit.recordTitle">记录了什么</h3>
-  <p data-i18n="doc.audit.recordP">每次工具调用都会写入本地 SQLite，包括成功、被策略拒绝、超时、结果被截断与执行出错。服务启动等系统动作也会记录，来源显示为「系统」。审计写入失败会直接让调用失败，不会出现「执行了但没有记录」的情况。</p>
-  <p data-i18n="doc.audit.fieldsP">一条记录包含：时间、令牌、工具、连接、状态、原因、耗时、返回行数与 SQL 文本。SQL 会保存实际执行的版本（策略改写后的 SQL），因此你能看到行数限制是怎么加上去的。</p>
+  <p data-i18n="doc.audit.recordP">工具调用和服务启动等系统操作都会写入本地审计库，记录成功、拒绝、超时、截断和错误状态。审计写入失败时，本次调用也会失败。</p>
+  <p data-i18n="doc.audit.fieldsP">记录包含时间、令牌、工具、连接、状态、原因、耗时、返回行数和 SQL。SQL 保存策略处理后的实际执行版本。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -1499,14 +1510,15 @@
           <tr><td><span class="doc-badge doc-badge-red" data-i18n="doc.audit.statusDenied">拒绝</span></td><td data-i18n="doc.audit.statusDeniedDesc">被只读策略、令牌权限或自动熔断拦下，语句没有执行。</td></tr>
           <tr><td><span class="doc-badge doc-badge-amber" data-i18n="doc.audit.statusTimeout">超时</span></td><td data-i18n="doc.audit.statusTimeoutDesc">超过连接的查询时限，连接被丢弃。</td></tr>
           <tr><td><span class="doc-badge doc-badge-red" data-i18n="doc.audit.statusError">错误</span></td><td data-i18n="doc.audit.statusErrorDesc">连接、SQL、驱动或数据库返回错误，原因里保留原始信息。</td></tr>
+          <tr><td><span class="doc-badge doc-badge-blue" data-i18n="doc.audit.statusWrite">写入类状态</span></td><td data-i18n="doc.audit.statusWriteDesc">受控写入记录使用独立的状态，例如「等待审批」「已提交」「已回滚」「执行失败」或「结果未知」。各状态的含义和处理方法见<a href="#write">受控写入</a>一章。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.audit.listTitle">列表与筛选</h3>
-  <p data-i18n="doc.audit.listP1">列表按时间倒序展示「时间、令牌、工具、连接、状态、详情」六列。详情列显示简短原因或「{rows} 行 / {elapsed}ms」，一眼能看出哪些调用没有返回数据。</p>
-  <p data-i18n="doc.audit.listP2">右上角「筛选」支持开始日期、结束日期、工具、连接、状态与令牌六个条件，可组合使用；「清除筛选」恢复全量。列表每页 50 条，单次最多加载 5000 条，超出后请用筛选或时间范围缩小范围。</p>
+  <p data-i18n="doc.audit.listP1">列表按时间倒序显示时间、令牌、工具、连接、状态和详情。详情列显示原因，或返回行数与耗时。</p>
+  <p data-i18n="doc.audit.listP2">右上角「筛选」可以按开始日期、结束日期、工具、连接、状态和令牌组合筛选。状态分为「访问」和「写入」两组，分别显示访问调用状态和受控写入请求状态。点击「清除筛选」可恢复完整列表。每页显示 50 条记录，单次最多加载 5000 条；记录较多时可缩小时间范围。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
@@ -1519,12 +1531,12 @@
       </div>
       <img src="assets/help/15-audit-list.png" alt="DataNexa 审计日志列表，展示时间、令牌、工具、连接、状态和详情列" loading="lazy" decoding="async">
     </div>
-    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-1</span><span data-i18n="doc.fig.auditList">审计列表把每次调用压成一行，失败与截断会直接用状态色标出来。</span></figcaption>
+    <figcaption><span class="shot-num"><span data-i18n="doc.shared.figure">图</span> 10-1</span><span data-i18n="doc.fig.auditList">列表按时间显示调用记录，可从状态栏识别失败或截断的结果。</span></figcaption>
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.audit.detailTitle">详情：一次调用到底发生了什么</h3>
-  <p data-i18n="doc.audit.detailP1">点击任意一行打开「日志详情」，可以看到完整令牌、工具、连接、状态、耗时与行数；被拒绝或出错时还有「原因」，SQL 区域保留可复制的原始语句。</p>
-  <p data-i18n="doc.audit.detailP2">SQL 文本最多保存 20000 个字符，超出会被截断并标注；原因最多保留 500 个字符。需要完整 SQL 时，应在调用方或调试日志里另行留存。</p>
+  <p data-i18n="doc.audit.detailP1">点击记录可查看令牌、工具、连接、状态、耗时和行数；拒绝或出错的记录还会显示原因，SQL 区域保留可复制的语句。受控写入记录则显示操作类型、目标表（<code>schema.table</code>）、更新时间、影响行数、原因码和请求理由。请求理由由 Agent 提供，详情页会标明它是未经验证的输入；结果未知时也会显示相应提示。</p>
+  <p data-i18n="doc.audit.detailP2">SQL 最多保存 20,000 个字符，超出部分会截断；原因最多保存 500 个字符。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
@@ -1541,18 +1553,18 @@
   </figure>
 
   <h3 class="doc-h3" data-i18n="doc.audit.redactTitle">脱敏与保留</h3>
-  <p data-i18n="doc.audit.redactP1">SQL 字面量脱敏默认关闭，日志会按原样保存语句。开启后，字符串、数字等字面量会被统一替换为 <code>REDACTED</code>，结构、表名与函数名保留，仍然可以判断语句类型。</p>
-  <p data-i18n="doc.audit.redactP2">开启脱敏后，解析失败的语句记为 <code>[SQL REDACTED: PARSE FAILED]</code>，方言无法识别的记为 <code>[SQL REDACTED: DIALECT UNKNOWN]</code>，不会退回到明文保存。</p>
+  <p data-i18n="doc.audit.redactP1">SQL 脱敏默认关闭。开启后，字符串和数字等字面量替换为 <code>REDACTED</code>，表名、函数名和 SQL 结构保留。</p>
+  <p data-i18n="doc.audit.redactP2">开启脱敏后，无法解析的 SQL 会记录为 <code>[SQL REDACTED: PARSE FAILED]</code>；无法识别方言时记录为 <code>[SQL REDACTED: DIALECT UNKNOWN]</code>。</p>
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
     <div class="callout-body"><span class="callout-title" data-i18n="doc.audit.redactWarnTitle">日志里可能有业务数据</span><span data-i18n="doc.audit.redactWarnText">未开启脱敏时，SQL 里的字符串常量、身份证号、手机号等都会原样写入 <code>audit.db</code>。处理生产数据时建议开启「脱敏 SQL 字面量」，并避免把审计文件上传到公共位置。</span></div>
   </div>
 
-  <p data-i18n="doc.audit.retentionP1">保留天数默认 7 天，可选 3、7、15、30 天。每次写入新记录时，应用会顺手删除早于截止时间的记录，所以日志不会无限增长；修改保留天数不会找回已删除的历史。</p>
-  <p data-i18n="doc.audit.retentionP2">审计页的「清理日志」用于手动清空全部记录，通常在交接或排障后使用，操作前请确认不再需要这些证据。审计库与配置在同一目录，备份时不要只拷 <code>config.toml</code>。</p>
+  <p data-i18n="doc.audit.retentionP1">审计日志默认保留 7 天，可设为 3、7、15 或 30 天。新记录写入时会删除过期记录；缩短期限不会恢复已删除的记录。</p>
+  <p data-i18n="doc.audit.retentionP2">「清理日志」会删除全部审计记录。审计数据库与配置文件位于同一目录，备份时也应保存 <code>audit.db</code>。</p>
 
   <h3 class="doc-h3" data-i18n="doc.audit.sourcesTitle">三种拦截来源</h3>
-  <p data-i18n="doc.audit.sourcesP">「拒绝」状态可能来自三个完全不同的地方。看原因文案就能区分，处理方式也不同。</p>
+  <p data-i18n="doc.audit.sourcesP">「拒绝」记录可能来自只读策略、令牌权限或自动熔断。可根据原因判断处理方式。</p>
 
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
@@ -1578,7 +1590,7 @@
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.audit.step2t">读原因</h4>
-      <p data-i18n="doc.audit.step2p">原因文案已经区分策略、权限、连接与数据库错误。先按原因去对应章节处理，不要急着重装或改限额。</p>
+      <p data-i18n="doc.audit.step2p">根据原因判断问题属于策略、权限、连接还是数据库，再查看对应章节。</p>
     </div>
     <div class="doc-step">
       <h4 data-i18n="doc.audit.step3t">看 SQL 与策略</h4>
@@ -1595,16 +1607,16 @@
 <section class="doc-section" id="settings">
   <div class="doc-chapter"><span>11</span><span data-i18n="doc.ch.settings">设置</span></div>
   <h2><span data-i18n="doc.settings.title">设置项说明</span><a class="doc-anchor" href="#settings" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.settings.lead">设置页决定 DataNexa 怎样运行：服务开不开、Agent 手里有多少权限、日志留多久、驱动与运行时放在哪里。下面按 5 个标签页说明每组选项改的是什么、会影响哪些地方，以及什么时候需要改。</p>
+  <p class="doc-lead" data-i18n="doc.settings.lead">本章按标签说明设置项及其影响，涵盖服务、权限、日志、JDBC、存储和更新。</p>
 
 
   <div class="callout callout-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.saveTitle">改完就写入配置</span><span data-i18n="doc.settings.saveText">开关与下拉框在点击后立即写入配置文件；「监听地址」「端口」在输入框失焦后保存，端口会被限制在 1–65535。保存失败时会回退到上一次的取值，并弹出错误提示。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.saveTitle">设置会自动保存</span><span data-i18n="doc.settings.saveText">开关和下拉框在更改后立即保存；监听地址和端口在输入框失焦后保存。端口范围为 1–65535。保存失败时会恢复原值并显示错误。</span></div>
   </div>
 
   <h3 class="doc-h3" id="set-general" data-i18n="doc.settings.generalTitle">通用：服务策略、显示、启动、审计、导入导出</h3>
-  <p data-i18n="doc.settings.generalP">通用分 5 组。第一组直接影响 MCP 服务本身，后面几组影响本机体验与数据留存；每组的改动范围各不相同，改之前先对照下表。</p>
+  <p data-i18n="doc.settings.generalP">通用设置分为五组，分别管理服务策略、显示、启动、审计日志和连接导入导出。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -1613,10 +1625,10 @@
         </thead>
         <tbody>
           <tr><td data-i18n="doc.settings.r1a">MCP 服务策略</td><td data-i18n="doc.settings.r1b">监听地址、端口、要求 Bearer 密钥</td><td data-i18n="doc.settings.r1c">服务端点与鉴权方式。服务运行中改地址会重新绑定监听，绑定失败会自动回滚。</td><td data-i18n="doc.settings.r1d">端口被占用、需要与其他服务共存，或要收紧/放宽鉴权时。</td></tr>
-          <tr><td data-i18n="doc.settings.r2a">显示</td><td data-i18n="doc.settings.r2b">界面语言、界面动效、主题</td><td data-i18n="doc.settings.r2c">只影响本机界面，不改变 Agent 能做什么。</td><td data-i18n="doc.settings.r2d">换语言、夜间使用，或觉得「能量脉冲」光效干扰时。</td></tr>
-          <tr><td data-i18n="doc.settings.r3a">启动与后台</td><td data-i18n="doc.settings.r3b">登录时启动 DataNexa、启动时自动开启 MCP 服务、自动激活轻量模式</td><td data-i18n="doc.settings.r3c">决定重启或重新登录后 Agent 是否还连得上，以及关闭窗口后是否释放界面资源。</td><td data-i18n="doc.settings.r3d">希望开机后 Agent 直接可用，或想让常驻进程更省资源时。</td></tr>
-          <tr><td data-i18n="doc.settings.r4a">审计日志</td><td data-i18n="doc.settings.r4b">日志保留天数、脱敏 SQL 字面量</td><td data-i18n="doc.settings.r4c">历史记录能回溯多久，以及 SQL 里的字面量是否原样落盘。</td><td data-i18n="doc.settings.r4d">排查周期长于默认保留期，或要把日志交给别人看时。</td></tr>
-          <tr><td data-i18n="doc.settings.r5a">导入/导出</td><td data-i18n="doc.settings.r5b">导入连接、导出连接</td><td data-i18n="doc.settings.r5c">导入只追加、不覆盖现有连接；导出默认要求加密密码，也可以选择明文导出。</td><td data-i18n="doc.settings.r5d">换机、备份，或要把一套连接交给同事时。</td></tr>
+          <tr><td data-i18n="doc.settings.r2a">显示</td><td data-i18n="doc.settings.r2b">界面语言、动效和主题</td><td data-i18n="doc.settings.r2c">仅影响本机界面。</td><td data-i18n="doc.settings.r2d">需要切换语言或主题时。</td></tr>
+          <tr><td data-i18n="doc.settings.r3a">启动与后台</td><td data-i18n="doc.settings.r3b">登录启动、自动启动 MCP、轻量模式</td><td data-i18n="doc.settings.r3c">控制登录后服务是否启动及窗口关闭后的资源释放。</td><td data-i18n="doc.settings.r3d">需要登录后自动启动服务，或减少界面资源占用时。</td></tr>
+          <tr><td data-i18n="doc.settings.r4a">审计日志</td><td data-i18n="doc.settings.r4b">保留天数、SQL 字面量脱敏</td><td data-i18n="doc.settings.r4c">控制记录保留时间及 SQL 是否脱敏。</td><td data-i18n="doc.settings.r4d">调整排查周期或分享日志前。</td></tr>
+          <tr><td data-i18n="doc.settings.r5a">导入/导出</td><td data-i18n="doc.settings.r5b">导入或导出连接</td><td data-i18n="doc.settings.r5c">导入会追加连接；导出可加密或明文保存。</td><td data-i18n="doc.settings.r5d">备份连接或迁移到另一台设备时。</td></tr>
         </tbody>
       </table>
     </div>
@@ -1624,19 +1636,19 @@
 
   <ul>
     <li data-i18n="doc.settings.general1"><strong>监听地址与端口：</strong>端口输入框接受 1–65535，越界的取值会被夹回范围；监听地址只接受 127.0.0.1 或 localhost。</li>
-    <li data-i18n="doc.settings.general2"><strong>启动与后台：</strong>勾选「登录时启动 DataNexa」后，「启动 DataNexa 时自动开启 MCP 服务」会自动打开并锁定，因为开机自启动后，服务会随登录一起常驻。</li>
-    <li data-i18n="doc.settings.general3"><strong>轻量模式：</strong>开启后，窗口关闭 5 分钟会自动释放窗口界面资源，后台 MCP 服务与已建连接不受影响。</li>
-    <li data-i18n="doc.settings.general4"><strong>审计日志：</strong>保留天数可选 3 / 7 / 15 / 30 天；「脱敏 SQL 字面量」默认关闭，关闭时 SQL 里的字符串与数字原样写入，打开后字面量统一替换为占位符；解析失败或方言未知时，整条 SQL 会被替换为对应的 REDACTED 标记，不会回退到明文。</li>
+    <li data-i18n="doc.settings.general2"><strong>启动与后台：</strong>开启「登录时启动 DataNexa」后，MCP 服务也会随应用启动，相关开关无法单独关闭。</li>
+    <li data-i18n="doc.settings.general3"><strong>轻量模式：</strong>窗口关闭 5 分钟后释放界面资源，MCP 服务和数据库连接继续运行。</li>
+    <li data-i18n="doc.settings.general4"><strong>审计日志：</strong>保留期限可设为 3、7、15 或 30 天。SQL 脱敏默认关闭；开启后会替换 SQL 字面量。解析失败或方言未知时，整条 SQL 都会被替换。</li>
   </ul>
 
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.generalWarnTitle">两处改动要先看清影响</span><span data-i18n="doc.settings.generalWarnText">关闭「要求 Bearer 密钥」前会弹确认框：服务端点将失去令牌保护，访问控制与自动熔断同时失效。监听地址只接受 127.0.0.1 或 localhost，填其他值保存会失败并回退。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.generalWarnTitle">修改前请确认影响</span><span data-i18n="doc.settings.generalWarnText">关闭 Bearer 鉴权会让本机程序无需令牌即可访问服务，令牌权限和自动熔断也会失效。监听地址仅支持 <code>127.0.0.1</code> 或 <code>localhost</code>；不支持的地址无法保存。</span></div>
   </div>
 
   <div class="callout callout-tip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.tipTitle">改服务策略不用重启应用</span><span data-i18n="doc.settings.tipText">监听地址或端口保存后会自动重新绑定；如果新端口已被占用，界面会报错并保留原来的监听，处理掉冲突后再改一次即可。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.settings.tipTitle">服务地址更改后自动生效</span><span data-i18n="doc.settings.tipText">保存监听地址或端口后，服务会重新绑定。如果新端口被占用，应用会显示错误并保留原设置。</span></div>
   </div>
 
   <figure class="doc-shot">
@@ -1654,13 +1666,13 @@
   </figure>
 
   <h3 class="doc-h3" id="set-security" data-i18n="doc.settings.securityTitle">安全：拦截统计、六层防护、自动熔断</h3>
-  <p data-i18n="doc.settings.securityP">安全标签页是一块仪表盘，不是开关面板：顶部数字是过去 24 小时内被拒绝的数据库操作数，取自界面已加载的审计记录（最多 5000 条，达到上限会显示加号提示实际次数可能更多）。两个按钮分别打开「策略检查台」和「审计日志」。这一页只有熔断参数可以改，其余各层由程序固定。</p>
+  <p data-i18n="doc.settings.securityP">安全页显示近 24 小时的拦截数量，并提供策略检查台和审计日志入口。只有自动熔断参数可以在此修改；其他防护设置由 DataNexa 固定。</p>
   <ul>
     <li data-i18n="doc.settings.sec1"><strong>六层防护：</strong>L1 网络、L2 认证、L3 语法、L4 数据库、L5 资源、L6 审计。只有 L2 会随 Bearer 开关变化，关闭时标题变成「全链路数据安全防护未完全启用」，并标出「未启用」。</li>
-    <li data-i18n="doc.settings.sec2"><strong>自动熔断：</strong>同一令牌在统计窗口（1/5/10/30/60 分钟，默认 10）内被拒次数达到阈值（3/5/10/20/50 次，默认 5）就自动停用并写一条审计。调用量大、Agent 常写错 SQL 时可以把阈值调高；Bearer 未开启时整组不可用。</li>
-    <li data-i18n="doc.settings.sec3"><strong>策略检查台：</strong>只做静态预检，选 MySQL / PostgreSQL / SQLite 方言，得到「允许执行」或「已拒绝」、原因，必要时还有改写后的 SQL。它不连接真实数据库，也不写审计日志。</li>
+    <li data-i18n="doc.settings.sec2"><strong>自动熔断：</strong>令牌在设定时间内被拒次数达到阈值后会自动停用，并写入审计日志。可调整统计窗口和阈值；Bearer 关闭时无法启用。</li>
+    <li data-i18n="doc.settings.sec3"><strong>策略检查台：</strong>选择 MySQL、PostgreSQL 或 SQLite 方言，预检 SQL 并查看策略结果和改写语句。检查不会连接数据库，也不会写入审计日志。</li>
   </ul>
-  <p data-i18n="doc.settings.securityMore">六层防护各自的机制、能挡什么、挡不住什么，见<a href="#security">安全模型</a>；令牌被熔断后如何恢复，见<a href="#access">访问控制</a>；拦截记录怎么筛，见<a href="#audit">审计日志</a>。</p>
+  <p data-i18n="doc.settings.securityMore">各防护层的作用和限制见<a href="#security">安全模型</a>；熔断后的处理见<a href="#access">访问控制</a>；审计筛选见<a href="#audit">审计日志</a>。</p>
 
   <figure class="doc-shot">
     <div class="shot-frame" style="--shot-ratio: 2584 / 1744">
@@ -1677,11 +1689,11 @@
   </figure>
 
   <h3 class="doc-h3" id="set-jdbc" data-i18n="doc.settings.jdbcTitle">JDBC 支持：只在这里管运行时与驱动</h3>
-  <p data-i18n="doc.settings.jdbcP">这个标签页带「预览」徽标，负责 Java 运行时与驱动 Bundle 两件事。新建 JDBC 连接、填 Driver Class、拼 JDBC URL 以及排错都在<a href="#jdbc">JDBC 支持</a>一章，这里只说它与设置的关系；只有在需要连接原生不支持的数据库时，才需要进这一页。</p>
+  <p data-i18n="doc.settings.jdbcP">JDBC 支持页用于安装和管理 Java 运行时及驱动。连接配置和排错步骤见<a href="#jdbc">JDBC 支持</a>一章。</p>
   <ul>
-    <li data-i18n="doc.settings.jdbc1"><strong>Java 运行时：</strong>显示是否可用、版本与来源（DataNexa 下载或外部）。可以下载托管运行时、检查更新、选择外部运行时、切回托管或卸载托管运行时；卸载只删除 DataNexa 下载的那一份，外部运行时不受影响。</li>
-    <li data-i18n="doc.settings.jdbc2"><strong>JDBC 驱动：</strong>按 Maven 坐标安装，或导入本地 JAR。列表显示 Driver Class、体积与两项「驱动原生支持」标识（只读限制、超时限制）；未探测时显示「测试连接后检测」，执行一次测试连接或 MCP 查询后才会记录结果。</li>
-    <li data-i18n="doc.settings.jdbc3"><strong>保证与风险：</strong>底部固定写明「无论驱动原生能力如何，DataNexa 的只读保护与超时兜底始终生效」，旁边可展开风险详情，列出方言解析与资源消耗方面的限制。</li>
+    <li data-i18n="doc.settings.jdbc1"><strong>Java 运行时：</strong>查看状态、版本和来源；可下载或更新托管运行时，也可选择外部运行时。卸载只会删除 DataNexa 管理的运行时。</li>
+    <li data-i18n="doc.settings.jdbc2"><strong>JDBC 驱动：</strong>可通过 Maven 坐标安装，也可导入本地 JAR。列表显示 Driver Class、文件大小及驱动对只读和超时限制的支持情况。</li>
+    <li data-i18n="doc.settings.jdbc3"><strong>限制说明：</strong>页面列出 JDBC 方言解析和资源使用方面的风险。</li>
   </ul>
   <div class="callout callout-warn">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
@@ -1689,33 +1701,33 @@
   </div>
 
   <h3 class="doc-h3" id="set-storage" data-i18n="doc.settings.storageTitle">存储与性能：磁盘、缓存与资源</h3>
-  <p data-i18n="doc.settings.storageP">顶部两张卡片切换视图：空间占用看磁盘，资源监控看 CPU 与内存。数据每 5 秒自动刷新一次，不需要手动点刷新。磁盘吃紧、或怀疑某次查询把内存吃满时，先来这里看。</p>
+  <p data-i18n="doc.settings.storageP">「空间占用」显示磁盘使用情况；「资源监控」显示 CPU 和内存用量。数据每 5 秒刷新一次。</p>
   <ul>
-    <li data-i18n="doc.settings.storage1"><strong>空间占用：</strong>给出总大小、占比条与逐项明细（Java 运行时、JDBC 驱动、Maven 仓库、审计与日志、访问控制、配置文件、调试日志、其他文件），每项都标出真实路径。</li>
-    <li data-i18n="doc.settings.storage2"><strong>释放空间：</strong>只清理 Maven 下载缓存和调试日志；已安装驱动、审计日志与配置不受影响。没有可清理项时，弹窗会直接说明。</li>
-    <li data-i18n="doc.settings.storage3"><strong>资源监控：</strong>总 CPU 与内存按 DataNexa、JDBC 驱动、系统其他占用拆分；下面按进程列出 PID、CPU 与内存，驱动运行时状态异常或卡住时可以「停止运行时」。</li>
+    <li data-i18n="doc.settings.storage1"><strong>空间占用：</strong>查看运行时、驱动、缓存、日志和配置文件等项目的大小与路径。</li>
+    <li data-i18n="doc.settings.storage2"><strong>释放空间：</strong>可清理 Maven 缓存和调试日志，不会删除已安装驱动、审计日志或配置。</li>
+    <li data-i18n="doc.settings.storage3"><strong>资源监控：</strong>按 DataNexa、JDBC 驱动和其他进程显示 CPU 与内存占用。驱动进程异常时可停止运行时。</li>
     <li data-i18n="doc.settings.storage4"><strong>打开数据目录：</strong>在文件管理器里打开 DataNexa 的数据目录，明细里的路径可以在这里逐一核对。</li>
   </ul>
 
   <h3 class="doc-h3" id="set-about" data-i18n="doc.settings.aboutTitle">关于：版本、更新与调试入口</h3>
-  <p data-i18n="doc.settings.aboutP">版本号、更新通道与应用入口都集中在这个面板，页脚放官方主页与 GitHub 项目页。版本对不上、或要反馈问题时，从这里取信息。</p>
+  <p data-i18n="doc.settings.aboutP">此处显示版本、更新通道和应用链接，也可查看更新信息或开启调试日志。</p>
   <ul>
     <li data-i18n="doc.settings.about1"><strong>更新：</strong>可手动检查；有新版本时能看更新说明或立即更新。本地编译版本不显示更新日志链接，只提供 Releases 入口。</li>
-    <li data-i18n="doc.settings.about2"><strong>更新偏好：</strong>「每天自动检查更新」默认开启；「更新下载加速」由 GH-Proxy 提供，开启后检查更新、下载安装包与 Java 运行时都经该服务访问 GitHub，只转发公开的 Release 文件，安装包与运行时仍会校验签名与 SHA-256。</li>
-    <li data-i18n="doc.settings.about3"><strong>调试日志：</strong>默认隐藏，连续点 5 次版本号才会出现。开启前会弹出确认框（仅用于排查问题、有轻微性能开销、内容已脱敏），开启后可按旁边的按钮直接打开日志文件夹。</li>
+    <li data-i18n="doc.settings.about2"><strong>更新偏好：</strong>可设置每日检查更新。开启下载加速后，更新和 Java 运行时下载会通过 GH-Proxy 获取；下载内容仍会校验签名和 SHA-256。</li>
+    <li data-i18n="doc.settings.about3"><strong>调试日志：</strong>连续点击版本号 5 次显示此选项。开启后可从设置页打开日志文件夹。</li>
   </ul>
 </section>
 
         <!-- 12 安全模型 -->
 <section class="doc-section" id="security">
   <div class="doc-chapter"><span>12</span><span data-i18n="doc.ch.security">安全模型</span></div>
-  <h2><span data-i18n="doc.security.title">它防什么，不防什么</span><a class="doc-anchor" href="#security" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.security.lead">这一章把 DataNexa 的防护拆成可以逐条核对的清单：假设了什么前提、每一道防护各挡什么、哪些风险留在防护之外，以及凭据到底放在哪里。看完你应该能判断自己的部署还差哪一层。</p>
+  <h2><span data-i18n="doc.security.title">安全防护的适用范围</span><a class="doc-anchor" href="#security" aria-label="链接到本节">#</a></h2>
+  <p data-i18n="doc.security.lead">本章说明 DataNexa 的防护措施、适用范围和剩余风险，并列出凭据与数据的保存位置。</p>
 
 
-  <h3 class="doc-h3" id="sec-threat" data-i18n="doc.security.threatTitle">威胁模型：三个前提</h3>
-  <p data-i18n="doc.security.threatP1">DataNexa 的假设很具体：本机的操作系统与登录账户可信，安装包没有被替换，数据库账号由你在连接里配置。在这些前提下，它要保证的是「Agent 提议的操作在到达数据库之前被检查」。</p>
-  <p data-i18n="doc.security.threatP2">它不假设 Agent 一定有恶意，但即使 Agent 有 bug 或被诱导，也只能拿到你授权的那些数据库与工具。</p>
+  <h3 class="doc-h3" id="sec-threat" data-i18n="doc.security.threatTitle">适用前提</h3>
+  <p data-i18n="doc.security.threatP1">DataNexa 假设本机操作系统、登录账户和安装包可信，数据库账号由你配置。它会在请求到达数据库前检查 Agent 发起的操作。</p>
+  <p data-i18n="doc.security.threatP2">即使 Agent 出错或受到误导，它能访问的数据库和工具也受令牌权限限制。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -1734,7 +1746,7 @@
   </div>
 
   <h3 class="doc-h3" id="sec-layers" data-i18n="doc.security.layersTitle">DataNexa 会检查哪些环节</h3>
-  <p data-i18n="doc.security.layersP">一次请求会依次经过网络、身份验证、SQL 检查、数据库权限、资源限制和审计。访问令牌还会限制 Agent 能使用哪些连接和工具；任何一步不通过，请求都会被拒绝。</p>
+  <p data-i18n="doc.security.layersP">请求会经过网络、身份验证、SQL 检查、数据库权限、资源限制和审计。令牌权限还会限制 Agent 可使用的连接和工具。任何一项检查未通过，请求都会被拒绝。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -1744,10 +1756,10 @@
         <tbody>
           <tr><td data-i18n="doc.security.L1a">L1 网络</td><td data-i18n="doc.security.L1b">只绑定 127.0.0.1 或 localhost；每个 MCP 请求校验 Host 与 Origin；界面使用严格 CSP。</td><td data-i18n="doc.security.L1c">其他机器与网页发起的请求。</td></tr>
           <tr><td data-i18n="doc.security.L2a">L2 认证</td><td data-i18n="doc.security.L2b">默认要求 Bearer 密钥；令牌可免重启轮换，停用或轮换后旧密钥立即失效。</td><td data-i18n="doc.security.L2c">本机其他程序随手调用你的服务。</td></tr>
-          <tr><td data-i18n="doc.security.L3a">L3 语法</td><td data-i18n="doc.security.L3b">基于 SQL 语法树的校验：只放行单条 SELECT、安全的 WITH SELECT 与只读 EXPLAIN，拒绝 DDL、DML、SELECT INTO、锁、文件读写、dblink 与 sleep 类函数。</td><td data-i18n="doc.security.L3c">Agent 写错语句，或借函数产生副作用。</td></tr>
+          <tr><td data-i18n="doc.security.L3a">L3 语法</td><td data-i18n="doc.security.L3b">解析 SQL 结构，只允许单条 SELECT、安全的 WITH SELECT 和只读 EXPLAIN；拒绝写操作、锁、文件读写及有副作用的函数。</td><td data-i18n="doc.security.L3c">阻止写入语句和可能产生副作用的查询。</td></tr>
           <tr><td data-i18n="doc.security.L4a">L4 数据库</td><td data-i18n="doc.security.L4b">只读查询使用数据库只读设置；受控写入使用独立事务，仍受数据库账号授予的表权限约束。</td><td data-i18n="doc.security.L4c">数据库权限是最后一道边界；不要授予受控写入不需要的操作权限。</td></tr>
-          <tr><td data-i18n="doc.security.L5a">L5 资源</td><td data-i18n="doc.security.L5b">最大行数、查询超时、连接池、结果字节上限；工具调用限速 2 次/秒（突发 20），并发上限 8。</td><td data-i18n="doc.security.L5c">一次调用拖垮数据库或本机。</td></tr>
-          <tr><td data-i18n="doc.security.L6a">L6 审计</td><td data-i18n="doc.security.L6b">每次工具调用写本地审计库：工具、连接、状态、耗时、行数、SQL；可脱敏字面量，按天裁剪。</td><td data-i18n="doc.security.L6c">事后无法还原 Agent 做过什么。</td></tr>
+          <tr><td data-i18n="doc.security.L5a">L5 资源</td><td data-i18n="doc.security.L5b">限制行数、查询时间、连接数、结果大小、调用速率和并发数。</td><td data-i18n="doc.security.L5c">控制单次调用的资源消耗。</td></tr>
+          <tr><td data-i18n="doc.security.L6a">L6 审计</td><td data-i18n="doc.security.L6b">记录工具、连接、状态、耗时、行数和 SQL；支持 SQL 脱敏及按天清理。</td><td data-i18n="doc.security.L6c">保留调用记录供后续排查。</td></tr>
           <tr><td data-i18n="doc.security.tokenA">令牌权限</td><td data-i18n="doc.security.tokenB">每个令牌可以单独禁用某些数据库连接与工具，改动即时生效。</td><td data-i18n="doc.security.tokenC">一个 Agent 越权到别的库，或调用它用不到的工具。</td></tr>
           <tr><td data-i18n="doc.security.breakerA">自动熔断</td><td data-i18n="doc.security.breakerB">同一令牌在统计窗口内被拒次数达到阈值，自动停用并写一条审计。</td><td data-i18n="doc.security.breakerC">失控的令牌持续重试。</td></tr>
         </tbody>
@@ -1755,7 +1767,7 @@
     </div>
   </div>
 
-  <h3 class="doc-h3" id="sec-split" data-i18n="doc.security.splitTitle">能防与不能防</h3>
+  <h3 class="doc-h3" id="sec-split" data-i18n="doc.security.splitTitle">防护措施与剩余风险</h3>
   <div class="doc-split">
     <div class="doc-panel doc-panel-good">
       <h4 data-i18n="doc.security.goodTitle">这些情况会被挡住</h4>
@@ -1775,7 +1787,7 @@
         <li data-i18n="doc.security.bad2">恶意 JDBC 驱动：它以你的权限运行本地 Java 代码。</li>
         <li data-i18n="doc.security.bad3">Agent 通过受控写入获批的操作：审批代表你明确授权该单行变更，提交后不能由 DataNexa 撤回。</li>
         <li data-i18n="doc.security.bad4">未知方言的隐蔽副作用：JDBC 路径只能做有限的语法与词法判断。</li>
-        <li data-i18n="doc.security.bad5">数据本身敏感：只读不等于不泄露，读到的内容仍然会交给 Agent。</li>
+        <li data-i18n="doc.security.bad5">只读查询仍会将查询结果提供给 Agent。</li>
         <li data-i18n="doc.security.bad6">审计日志被本机用户修改或删除：日志是本地文件，没有远端副本。</li>
       </ul>
     </div>
@@ -1804,7 +1816,7 @@
   <p data-i18n="doc.security.credMore">导出连接与紧急断连的操作见<a href="#connections">数据库连接</a>；令牌的权限勾选、轮换与恢复见<a href="#access">访问控制</a>。</p>
 
   <h3 class="doc-h3" id="sec-jdbc" data-i18n="doc.security.jdbcTitle">JDBC 的额外风险</h3>
-  <p data-i18n="doc.security.jdbcP">JDBC 是唯一能连接 DataNexa 没有原生支持的数据库的通道，代价是防护从结构化的语法规则退化为有限判断。</p>
+  <p data-i18n="doc.security.jdbcP">JDBC 可连接更多数据库，但 SQL 策略对不同方言的检查能力有限。</p>
   <ul>
     <li data-i18n="doc.security.jdbc1">驱动及其依赖以本地 Java 代码运行，与你同权限，安装即等于信任。</li>
     <li data-i18n="doc.security.jdbc2">未知方言下，只读策略可能只能做有限的检查，无法保证识别所有写入或其他副作用。</li>
@@ -1817,9 +1829,9 @@
 
   <h3 class="doc-h3" id="sec-checklist" data-i18n="doc.security.checklistTitle">建议这样配置</h3>
   <ol>
-    <li data-i18n="doc.security.checklist1">不启用受控写入时，给 DataNexa 使用只读账号，仅授予 SELECT 与读取元数据所需权限；启用时只增加确实需要的 DML 权限。</li>
+    <li data-i18n="doc.security.checklist1">关闭受控写入时，建议使用仅有 <code>SELECT</code> 和元数据读取权限的账号。启用后只授予实际需要的写入权限。</li>
     <li data-i18n="doc.security.checklist2">保持「要求 Bearer 密钥」开启，一个 Agent 一个令牌。</li>
-    <li data-i18n="doc.security.checklist3">只勾选该 Agent 真正需要的数据库连接与工具，不要一律全开。</li>
+    <li data-i18n="doc.security.checklist3">只启用 Agent 需要的数据库连接和工具。</li>
     <li data-i18n="doc.security.checklist4">开启自动熔断，并按调用量调整统计窗口与阈值。</li>
     <li data-i18n="doc.security.checklist5">审计保留期选得比排查周期长；需要把日志交给别人看时，打开 SQL 字面量脱敏。</li>
     <li data-i18n="doc.security.checklist6">能走原生连接就不走 JDBC；确实要用时，只用可信来源、版本明确的驱动。</li>
@@ -1829,36 +1841,36 @@
   <h3 class="doc-h3" id="sec-limit" data-i18n="doc.security.limitTitle">边界声明</h3>
   <div class="callout callout-danger">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.security.limitCalloutTitle">不能保证的事</span><span data-i18n="doc.security.limitText">这些防护只是风险缓解措施，不能保证所有危险操作都被拦截。你仍然需要约束 Agent，不要要求或允许它执行危险行为。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.security.limitCalloutTitle">防护范围</span><span data-i18n="doc.security.limitText">这些措施可以降低风险，但无法保证拦截所有危险操作。请审慎设置数据库账号权限，并限制 Agent 可使用的连接和工具。</span></div>
   </div>
-  <p data-i18n="doc.security.limitP1">换个说法：DataNexa 把「Agent 直接连数据库」变成「Agent 通过一个会检查、会限流、会记账的网关连数据库」，但它不改变数据库账号本身的权限。</p>
-  <p data-i18n="doc.security.limitP2">需要更强保证时，请在数据库侧收紧权限与网络访问，而不是只依赖 DataNexa。发现可疑记录，先从<a href="#audit">审计日志</a>找到那次调用，再到<a href="#access">访问控制</a>核对该令牌的权限是否合理。</p>
+  <p data-i18n="doc.security.limitP1">DataNexa 在 Agent 与数据库之间提供检查、限流和审计，但不会改变数据库账号本身的权限。</p>
+  <p data-i18n="doc.security.limitP2">需要更强的限制时，请同时收紧数据库权限和网络访问。发现可疑记录后，在<a href="#audit">审计日志</a>定位调用，并到<a href="#access">访问控制</a>核对令牌权限。</p>
 </section>
 
         <!-- 13 常见问题 -->
 <section class="doc-section" id="faq">
   <div class="doc-chapter"><span>13</span><span data-i18n="doc.ch.faq">常见问题</span></div>
   <h2><span data-i18n="doc.faq.title">常见问题</span><a class="doc-anchor" href="#faq" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.faq.lead">这一章按「症状 → 原因 → 处理」整理排错路径。多数问题在概览页状态、审计日志和调试日志里就能定位，不需要重装。</p>
+  <p class="doc-lead" data-i18n="doc.faq.lead">按错误现象查找原因和处理方法。可先查看概览页状态、审计记录和调试日志。</p>
 
   <div class="callout callout-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></svg>
-    <div class="callout-body"><span class="callout-title" data-i18n="doc.faq.noteTitle">先看这三处</span><span data-i18n="doc.faq.noteText">概览页的服务状态与原始错误、审计日志里状态为「拒绝」或「超时」的那条记录、以及开启调试日志后写下的日志文件。错误提示里的英文原文通常已经指明了方向，它来自数据库或驱动，不是 DataNexa 自己的错误码。</span></div>
+    <div class="callout-body"><span class="callout-title" data-i18n="doc.faq.noteTitle">排查时先查看</span><span data-i18n="doc.faq.noteText">查看概览页的服务状态和错误信息、审计日志中的失败记录，以及调试日志。错误提示通常会包含数据库或驱动返回的原因。</span></div>
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.faq.startTitle">应用打不开，或 MCP 服务起不来</h3>
-  <p data-i18n="doc.faq.startSymptom"><strong>症状：</strong>双击图标没有窗口；或窗口打开了，但概览页服务状态一直是「启动失败」，托盘菜单提醒「MCP 服务启动失败」。</p>
-  <p data-i18n="doc.faq.startCause"><strong>原因：</strong>通常是端口被其他程序占用，或者 <code>config.toml</code> 被手工改坏、无法通过配置校验。</p>
+  <p data-i18n="doc.faq.startSymptom"><strong>症状：</strong>双击图标后没有窗口；或窗口打开后，概览页一直显示「启动失败」，托盘菜单提示「MCP 服务启动失败」；也可能停在「配置文件无法读取」页面。</p>
+  <p data-i18n="doc.faq.startCause"><strong>原因：</strong>端口被其他程序占用会导致 MCP 服务启动失败；配置文件损坏或格式无法解析时，应用会进入恢复页面。</p>
   <ol>
     <li data-i18n="doc.faq.startFix1">把指针停在概览页服务状态上读取原始错误；端口冲突一般带有 <code>Address already in use</code>。</li>
     <li data-i18n="doc.faq.startFix2">换一个端口：<strong>设置 → 通用 → MCP 服务策略 → 端口</strong>，保存后回到概览页点「启动服务」。端口范围 1–65535，监听地址只能是 <code>127.0.0.1</code> 或 <code>localhost</code>。</li>
-    <li data-i18n="doc.faq.startFix3">仍然打不开时，退出应用，把 <code>config.toml</code> 改名备份后重新启动，应用会写回默认配置；连接需要重新添加，数据库密码仍保存在系统凭证库中。</li>
+    <li data-i18n="doc.faq.startFix3">如果应用停在恢复页面，可以打开配置文件所在文件夹，修复 <code>config.toml</code> 后重启。无法修复时，选择「备份并重置」恢复默认配置；连接、令牌和设置会被清除，数据库密码仍保存在系统凭证库中。</li>
     <li data-i18n="doc.faq.startFix4">如果开启开机自启动时提示登录项注册失败，macOS 需要应用已签名并从 <code>.app</code> 中运行；签名与系统权限问题只能由安装方式解决。</li>
   </ol>
 
   <h3 class="doc-h3" data-i18n="doc.faq.agentTitle">Agent 连不上，或收到 401 / 403</h3>
   <p data-i18n="doc.faq.agentSymptom"><strong>症状：</strong>Agent 报连接被拒绝、请求超时，或返回 <code>401</code>、<code>403</code>。</p>
-  <p data-i18n="doc.faq.agentCause"><strong>原因：</strong>服务没有运行；客户端填的端口与实际监听端口不一致；Bearer 鉴权开启但请求没带密钥，或密钥在「手动轮换」后已失效；访问令牌被停用或自动熔断；请求的 Host / Origin 不是本机地址。</p>
+  <p data-i18n="doc.faq.agentCause"><strong>原因：</strong>服务未运行、端口不匹配、Bearer 密钥缺失或失效、令牌停用，或请求使用了非本机 Host / Origin。</p>
   <ol>
     <li data-i18n="doc.faq.agentFix1">在概览页确认状态是「运行中」，端点形如 <code>http://127.0.0.1:17321/mcp</code>；需要核对时以「设置 → 通用 → MCP 服务策略」里的监听地址与端口为准。</li>
     <li data-i18n="doc.faq.agentFix2"><code>401</code> 表示缺少或无效的 Bearer 密钥：在客户端配置 <code>Authorization: Bearer &lt;token&gt;</code>，密钥可到「访问控制」用该令牌的「复制 Agent Prompt」重新取回；轮换后所有客户端都要同步更新。</li>
@@ -1870,9 +1882,9 @@
   <p data-i18n="doc.faq.deniedSymptom"><strong>症状：</strong>Agent 报告语句被拒绝，例如「只读策略已阻止 DDL、DML、破坏性语句和可能产生副作用的 SQL。」或「每次工具调用只允许一条 SQL 语句。」</p>
   <p data-i18n="doc.faq.deniedCause"><strong>原因：</strong>语句不是单条只读查询；工具或数据库连接不在该令牌的权限内；工具在工具页被关闭；紧急断连正在生效。</p>
   <ol>
-    <li data-i18n="doc.faq.deniedFix1">改成单条 <code>SELECT</code>、安全的 <code>WITH ... SELECT</code> 或 <code>EXPLAIN</code>；不要拼接多条语句，<code>SELECT INTO</code>、文件导入导出和明显有副作用的函数都会被拦。</li>
-    <li data-i18n="doc.faq.deniedFix2">先用「设置 → 安全 → 策略检查台」以相同方言预检，确认是策略问题还是权限问题。</li>
-    <li data-i18n="doc.faq.deniedFix3">到「访问控制」核对该令牌的数据库与工具权限；提示会区分「工具未授权」与「连接未授权」。</li>
+    <li data-i18n="doc.faq.deniedFix1">只提交一条 <code>SELECT</code>、安全的 <code>WITH ... SELECT</code> 或 <code>EXPLAIN</code>。写操作、多条语句、<code>SELECT INTO</code> 和有副作用的函数会被拒绝。</li>
+    <li data-i18n="doc.faq.deniedFix2">在「设置 → 安全 → 策略检查台」选择相同方言，预检 SQL。</li>
+    <li data-i18n="doc.faq.deniedFix3">在「访问控制」检查令牌的数据库和工具权限；错误原因会指出权限问题。</li>
     <li data-i18n="doc.faq.deniedFix4">到「工具」页确认工具开关；被关闭的工具不会出现在 Agent 的工具列表里。</li>
     <li data-i18n="doc.faq.deniedFix5">若提示紧急断连生效，先在「数据库连接」页顶部或概览页服务状态卡退出紧急断连，再让 Agent 重试。</li>
   </ol>
@@ -1890,10 +1902,10 @@
   <p data-i18n="doc.faq.timeoutSymptom"><strong>症状：</strong>审计记录状态为「超时」或「截断」；提示「查询超过 8000ms 超时上限。该连接已丢弃，下次调用会重新建立连接。」</p>
   <p data-i18n="doc.faq.timeoutCause"><strong>原因：</strong>连接默认限制为查询超时 8000ms、最大返回行数 500、单次结果上限 1 MiB。扫描大表或返回大字段时，会先撞上其中一个上限。</p>
   <ol>
-    <li data-i18n="doc.faq.timeoutFix1">缩小范围：加过滤条件、只取需要的列、先聚合再取数，比直接放宽限额更有效。</li>
+    <li data-i18n="doc.faq.timeoutFix1">缩小查询范围：添加筛选条件、只查询所需列，或先聚合再返回结果。</li>
     <li data-i18n="doc.faq.timeoutFix2">在连接编辑里调整「查询超时毫秒」与「最大返回行数」（上限 60000ms、5000 行），需要时再放宽「最大结果大小」。</li>
-    <li data-i18n="doc.faq.timeoutFix3">返回结果里 <code>truncated</code> 为 <code>true</code> 时不完整，不要用它推断总行数或做全量统计。</li>
-    <li data-i18n="doc.faq.timeoutFix4">超时后连接会被丢弃，下一次调用会自动重连，不需要重启服务或重新保存连接。</li>
+    <li data-i18n="doc.faq.timeoutFix3">若 <code>truncated</code> 为 <code>true</code>，结果不完整，不能据此计算总量。</li>
+    <li data-i18n="doc.faq.timeoutFix4">超时后连接会被丢弃，下次调用会自动重连。</li>
   </ol>
 
   <h3 class="doc-h3" data-i18n="doc.faq.sqliteTitle">SQLite 数据库打不开</h3>
@@ -1937,7 +1949,7 @@
 
   <h3 class="doc-h3" data-i18n="doc.faq.auditTitle">审计日志没有记录</h3>
   <p data-i18n="doc.faq.auditSymptom"><strong>症状：</strong>审计页一直显示「暂无访问记录。」</p>
-  <p data-i18n="doc.faq.auditCause"><strong>原因：</strong>没有发生真正的工具调用；筛选条件把已有记录过滤掉了；记录已超过保留天数被自动清理；审计存储迁移未完成时 MCP 服务不会启动。</p>
+  <p data-i18n="doc.faq.auditCause"><strong>原因：</strong>尚无工具调用、筛选条件隐藏了记录、记录已过期，或审计日志迁移尚未完成。</p>
   <ol>
     <li data-i18n="doc.faq.auditFix1">先清除筛选条件：时间范围、工具、连接、状态或令牌都可能把记录过滤掉。</li>
     <li data-i18n="doc.faq.auditFix2">让 Agent 调用一次 <code>datanexa_list_connections</code> 或执行一条只读查询，再刷新审计页。</li>
@@ -1960,7 +1972,7 @@
   <p data-i18n="doc.faq.dataDirSymptom"><strong>症状：</strong>想备份或彻底重置配置；或卸载重装后，旧连接、旧审计记录仍然存在。</p>
   <p data-i18n="doc.faq.dataDirCause"><strong>原因：</strong>配置、审计与访问控制数据库在配置目录，驱动、Maven 缓存、Java 运行时与调试日志在数据目录。卸载程序不会删除这些目录，也不会清理系统凭证库。</p>
   <ol>
-    <li data-i18n="doc.faq.dataDirFix1">打开目录：<strong>设置 → 存储与性能 → 打开数据目录</strong>；具体路径见第 13 章，macOS 与 Windows 上配置目录和数据目录是同一个文件夹。</li>
+    <li data-i18n="doc.faq.dataDirFix1">在「设置 → 存储与性能」点击「打开数据目录」。macOS 和 Windows 的配置目录与数据目录相同；具体路径见本章附录。</li>
     <li data-i18n="doc.faq.dataDirFix2">备份优先用「导入/导出 → 导出连接」；导出文件包含明文密码，用完及时删除。</li>
     <li data-i18n="doc.faq.dataDirFix3">彻底重置：退出应用后重命名或删除 <code>config.toml</code>、<code>audit.db</code>、<code>access-control.db</code> 再启动，应用会重建默认配置；连接和审计记录会丢失，密码仍留在系统凭证库。</li>
     <li data-i18n="doc.faq.dataDirFix4">卸载后要清理干净，删除上述目录，并在系统「钥匙串访问」或「凭据管理器」中删除 <code>com.mingo.datanexa</code> 条目。</li>
@@ -1969,7 +1981,7 @@
   <h3 class="doc-h3" data-i18n="doc.faq.feedbackTitle">如何反馈问题</h3>
   <p data-i18n="doc.faq.feedbackSymptom"><strong>症状：</strong>以上路径都试过仍然失败，或界面给出的错误无法判断原因。这时请带上可复现的信息一起反馈。</p>
   <ol>
-    <li data-i18n="doc.faq.feedbackFix1">在 <a href="https://github.com/MingoZacwu/DataNexa/issues">GitHub Issues</a> 提交，写清复现步骤、期望结果和实际结果。</li>
+    <li data-i18n="doc.faq.feedbackFix1">到 <a href="https://github.com/MingoZacwu/DataNexa/issues">GitHub Issues</a> 提交问题，并说明复现步骤、预期结果和实际结果。</li>
     <li data-i18n="doc.faq.feedbackFix2">附上环境信息：操作系统、数据库类型与版本；涉及 JDBC 时补充驱动名称与版本。</li>
     <li data-i18n="doc.faq.feedbackFix3">附调试日志：<strong>设置 → 关于</strong>连续点按版本号区域 5 次开启「启用调试日志」，复现问题后在设置中打开日志文件夹取文件。</li>
     <li data-i18n="doc.faq.feedbackFix4">提交前移除连接字符串、数据库名、账号、Token、SQL 字面量和业务数据；安全问题不要发公开 Issue。</li>
@@ -1980,10 +1992,10 @@
 <section class="doc-section" id="appendix">
   <div class="doc-chapter"><span>14</span><span data-i18n="doc.ch.appendix">附录</span></div>
   <h2><span data-i18n="doc.appendix.title">附录</span><a class="doc-anchor" href="#appendix" aria-label="链接到本节">#</a></h2>
-  <p class="doc-lead" data-i18n="doc.appendix.lead">这一章把散落在各章的查表信息集中起来：文件位置、配置示例、默认值、工具名、术语与链接。排错时可以把它当作对照表使用。</p>
+  <p class="doc-lead" data-i18n="doc.appendix.lead">本章汇总文件路径、配置示例、默认值、工具名称、术语和相关链接，便于查阅。</p>
 
   <h3 class="doc-h3" data-i18n="doc.appendix.pathsTitle">文件与目录位置</h3>
-  <p data-i18n="doc.appendix.pathsP">配置、审计与访问控制数据库放在配置目录，驱动、Maven 缓存、Java 运行时与调试日志放在数据目录。macOS 与 Windows 上两者是同一个文件夹。应用内的「设置 → 存储与性能 → 打开数据目录」直接打开数据目录。</p>
+  <p data-i18n="doc.appendix.pathsP">配置文件、审计库和访问控制数据库保存在配置目录；驱动、Maven 缓存、Java 运行时和调试日志保存在数据目录。macOS 和 Windows 共用同一目录。点击「设置 → 存储与性能 → 打开数据目录」可打开该文件夹。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -2011,7 +2023,7 @@
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.appendix.configTitle">配置文件示例</h3>
-  <p data-i18n="doc.appendix.configP">下面是 <code>config.toml</code> 的等价示例，字段与默认值来自应用本身。密码不会写入该文件，连接只保存一个指向系统凭证库的引用。修改前请先退出应用，改坏后应用可能无法启动。</p>
+  <p data-i18n="doc.appendix.configP">下面是 <code>config.toml</code> 的示例，字段和默认值与应用一致。密码不会写入该文件，连接只保存系统凭证库中的引用。修改前请先退出应用。若配置文件无法读取，应用会停在恢复页面；你可以修复文件后重新启动，或备份并重置配置。</p>
   <div class="doc-code" data-lang="toml">
 <pre><code>version = 1
 
@@ -2079,7 +2091,7 @@ max_result_bytes = 1048576</code></pre>
   </div>
 
   <h3 class="doc-h3" data-i18n="doc.appendix.toolsTitle">工具名速查</h3>
-  <p data-i18n="doc.appendix.toolsP">十个工具分为四组；工具名需要在客户端或提示词里精确引用，区分大小写。关闭的工具不会出现在 Agent 的工具列表里，详细参数见第 09 章，受控写入说明见第 08 章。</p>
+  <p data-i18n="doc.appendix.toolsP">工具名区分大小写。关闭的工具不会出现在 Agent 工具列表中。参数见第 09 章，受控写入见第 08 章。</p>
   <div class="doc-table-wrap">
     <div class="doc-table-scroll">
       <table class="doc-table">
@@ -2114,7 +2126,7 @@ max_result_bytes = 1048576</code></pre>
           <tr><td><span data-i18n="doc.appendix.glHttp">Streamable HTTP</span></td><td data-i18n="doc.appendix.glHttpDesc">MCP 的 HTTP 传输方式，用 POST 发送 JSON-RPC 请求。</td></tr>
           <tr><td><span data-i18n="doc.appendix.glRpc">JSON-RPC</span></td><td data-i18n="doc.appendix.glRpcDesc">请求与响应都带 <code>jsonrpc</code>、<code>id</code>、<code>method</code> 或 <code>error</code> 的轻量协议。</td></tr>
           <tr><td><span data-i18n="doc.appendix.glBearer">Bearer</span></td><td data-i18n="doc.appendix.glBearerDesc">放在 <code>Authorization</code> 头里的令牌方案；访问控制依赖它。</td></tr>
-          <tr><td><span data-i18n="doc.appendix.glAst">AST</span></td><td data-i18n="doc.appendix.glAstDesc">抽象语法树。只读策略解析 SQL 后按语句类型判断，而不是匹配字符串。</td></tr>
+          <tr><td><span data-i18n="doc.appendix.glAst">AST</span></td><td data-i18n="doc.appendix.glAstDesc">抽象语法树。只读策略根据 SQL 结构和语句类型进行校验。</td></tr>
           <tr><td><span data-i18n="doc.appendix.glTx">只读事务</span></td><td data-i18n="doc.appendix.glTxDesc">数据库层的第二道防线；MySQL / PostgreSQL 连接以只读事务执行查询。</td></tr>
           <tr><td><span data-i18n="doc.appendix.glToken">访问令牌</span></td><td data-i18n="doc.appendix.glTokenDesc">带数据库与工具权限的 Bearer 密钥，一 Agent 一枚。</td></tr>
           <tr><td><span data-i18n="doc.appendix.glBreaker">熔断</span></td><td data-i18n="doc.appendix.glBreakerDesc">同一令牌在窗口内被拒次数达到阈值后自动停用，避免持续误用。</td></tr>
@@ -2157,7 +2169,7 @@ max_result_bytes = 1048576</code></pre>
       </article>
 
       <!-- 页脚上方的文档说明 -->
-      <p class="doc-disclaimer" data-i18n="doc.help.disclaimer"><b>说明：</b>帮助文档中的界面截图、功能说明及操作步骤可能随软件版本更新而有所调整，请以当前版本的实际界面与功能为准。帮助文档将定期更新，恕不另行通知。</p>
+      <p class="doc-disclaimer" data-i18n="doc.help.disclaimer"><b>说明：</b>界面和功能可能随版本变化，请以当前版本为准。</p>
     </div>
   </main>
 
