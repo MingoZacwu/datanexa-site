@@ -10,6 +10,8 @@
   --ink: #172033;
   --muted: #667085;
   --line: rgba(105, 120, 145, 0.18);
+  --line-strong: color-mix(in srgb, var(--ink) 22%, var(--line));
+  --control-height: 36px;
   --blue: #2563eb;
   --blue-2: #0ea5e9;
   --green: #16a064;
@@ -159,10 +161,12 @@ ul { list-style: none; }
   -webkit-backdrop-filter: blur(20px);
   transition: max-height 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease, visibility 0s linear 0.35s;
 }
-.nav-compact .nav-drawer { display: block; }
+.nav.open .nav-drawer { display: block; }
+@supports (height: 100dvh) {
+  .nav.open .nav-drawer { max-height: min(520px, calc(100dvh - 64px)); }
+}
 .nav.open .nav-drawer {
   max-height: min(520px, calc(100vh - 64px));
-  max-height: min(520px, calc(100dvh - 64px));
   border-top-color: var(--line);
   box-shadow: var(--soft-shadow);
   visibility: visible;
@@ -539,6 +543,14 @@ ul { list-style: none; }
   border: 1px solid rgba(37, 99, 235, 0.20);
 }
 :root.dark .section-tag { background: rgba(96, 165, 250, 0.10); border-color: rgba(96, 165, 250, 0.24); }
+.section-tag-with-preview { display: inline-flex; align-items: center; gap: 8px; padding-right: 5px; }
+.section-tag-preview {
+  padding: 1px 8px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: #6d28d9; font-size: 10px; letter-spacing: 0.04em;
+}
+:root.dark .section-tag-preview { color: #c4b5fd; }
 
 /* ---------- Features ---------- */
 .feature-grid {
@@ -834,6 +846,686 @@ ul { list-style: none; }
 :root.dark .pill-green { color: #4ade80; }
 :root.dark .pill-red { color: #fb7185; }
 :root.dark .pill-slate { color: #94a3b8; }
+
+/* Reuse the actual write-center SwitchField, table picker, and token-grant controls. */
+.write-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.write-grid .ui-card { min-width: 0; }
+@media (max-width: 1080px) {
+  .write-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.write-approval-showcase {
+  width: min(100%, 760px); margin: 0 auto 28px;
+  overflow: hidden; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16),
+    0 0 0 1px color-mix(in srgb, var(--blue) 8%, transparent),
+    var(--shadow);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.write-approval-showcase img { width: 100%; height: auto; }
+.write-approval-showcase .preview-img-dark { display: none; }
+:root.dark .write-approval-showcase .preview-img-dark { display: block; }
+:root.dark .write-approval-showcase .preview-img-light { display: none; }
+.write-switch-stage {
+  --write-glow: var(--green);
+  --surface-muted: var(--surface);
+  --glass-edge: var(--line);
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  padding: 16px;
+}
+.write-switch-demo-control {
+  width: 100%; min-height: 58px; padding: 0 12px;
+  display: flex; align-items: center; gap: 9px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface-strong);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+}
+.write-switch-name { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.write-demo-refresh {
+  position: relative; isolation: isolate;
+  width: 38px; height: 38px; flex: 0 0 38px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--surface);
+}
+.write-demo-refresh svg { position: relative; z-index: 2; width: 17px; height: 17px; }
+.write-top-switch + .write-demo-refresh {
+  transition: box-shadow 240ms ease;
+}
+.write-top-switch + .write-demo-refresh::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 9px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--write-glow) 42%, transparent) 0%,
+    color-mix(in srgb, var(--write-glow) 12%, transparent) 30%,
+    transparent 62%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 240ms ease;
+}
+.write-top-switch.on + .write-demo-refresh {
+  box-shadow: inset 0 1px 0 var(--glass-edge),
+    -4px 0 10px -4px color-mix(in srgb, var(--write-glow) 24%, transparent);
+}
+.write-top-switch.on + .write-demo-refresh::before { opacity: 1; }
+:root:not(.dark) .write-top-switch.on + .write-demo-refresh {
+  box-shadow: inset 0 1px 0 var(--glass-edge),
+    -5px 0 14px -3px color-mix(in srgb, var(--write-glow) 36%, transparent);
+}
+:root:not(.dark) .write-top-switch.on + .write-demo-refresh::before {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--write-glow) 70%, transparent) 0%,
+    color-mix(in srgb, var(--write-glow) 26%, transparent) 32%,
+    transparent 64%);
+}
+.write-top-switch {
+  --lever-face: color-mix(in srgb, var(--ink) 12%, transparent);
+  --lever-face-hover: color-mix(in srgb, var(--ink) 15%, transparent);
+  --lever-face-on: color-mix(in srgb, var(--ink) 15%, transparent);
+  --lever-face-on-hover: color-mix(in srgb, var(--ink) 18%, transparent);
+  --lever-edge: color-mix(in srgb, var(--ink) 8%, transparent);
+  --lever-bottom-shadow: rgba(0, 0, 0, 0.10);
+  --lever-drop-shadow: rgba(0, 0, 0, 0.18);
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+/* On white, a grey lever reads as a dirty block. The light theme turns it into
+   a pale glass tab that separates by its edge and shadow instead of by weight. */
+:root:not(.dark) .write-top-switch {
+  --lever-face: var(--surface-muted);
+  --lever-face-hover: color-mix(in srgb, var(--surface-muted) 82%, #ffffff);
+  --lever-face-on: var(--surface-muted);
+  --lever-face-on-hover: color-mix(in srgb, var(--surface-muted) 82%, #ffffff);
+  --lever-edge: rgba(62, 79, 105, 0.14);
+  --lever-bottom-shadow: rgba(0, 0, 0, 0.04);
+  --lever-drop-shadow: rgba(29, 45, 70, 0.12);
+}
+
+.write-top-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.write-top-switch:hover:not(:disabled) .write-top-switch-lever {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 48%, rgba(0, 0, 0, 0.07)),
+    var(--lever-face-hover);
+}
+
+.write-top-switch.on:hover:not(:disabled) .write-top-switch-lever {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06) 48%, rgba(0, 0, 0, 0.07)),
+    var(--lever-face-on-hover);
+}
+
+/* The lever is neutral, but not flat: a glass sheen on top and a thin inner
+   shadow give it the weight of a physical slider without turning green. */
+.write-top-switch-lever {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 6px;
+  width: 22px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.06)),
+    var(--lever-face);
+  box-shadow:
+    inset 0 0 0 1px var(--lever-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px var(--lever-bottom-shadow),
+    0 1px 2px var(--lever-drop-shadow);
+  transition:
+    transform 220ms cubic-bezier(0.3, 1.15, 0.5, 1),
+    background 180ms ease;
+}
+
+/* The indicator keeps its original raised-bar shape; green is reserved for the
+   lit state. */
+.write-top-switch-lever i {
+  width: 3px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: color-mix(in srgb, var(--muted) 58%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.write-top-switch.on .write-top-switch-lever {
+  transform: translateX(22px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.05) 48%, rgba(0, 0, 0, 0.06)),
+    var(--lever-face-on);
+}
+
+.write-top-switch.on .write-top-switch-lever i {
+  background: var(--green);
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--green) 80%, transparent),
+    0 0 3px var(--green),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Edge light borrowed from an active audit filter: a bright rim that fades
+   across the control, plus a blurred outer glow. Mirrored so the half under
+   the lever is the lit half. */
+.write-top-switch::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--surface-strong), var(--surface-strong)) padding-box,
+    linear-gradient(270deg,
+      var(--write-glow) 0%,
+      color-mix(in srgb, var(--write-glow) 70%, transparent) 24%,
+      color-mix(in srgb, var(--write-glow) 34%, transparent) 46%,
+      color-mix(in srgb, var(--write-glow) 10%, transparent) 64%,
+      transparent 80%) border-box;
+  box-shadow:
+    4px 0 10px color-mix(in srgb, var(--write-glow) 40%, transparent),
+    2px -2px 7px color-mix(in srgb, var(--write-glow) 16%, transparent),
+    2px 2px 7px color-mix(in srgb, var(--write-glow) 16%, transparent);
+  transition: opacity 220ms ease;
+}
+
+.write-top-switch.on::before {
+  opacity: 1;
+}
+
+.write-top-switch::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -4px;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(270deg,
+    color-mix(in srgb, var(--write-glow) 50%, transparent) 0%,
+    color-mix(in srgb, var(--write-glow) 18%, transparent) 38%,
+    transparent 74%);
+  filter: blur(6px);
+  transition: opacity 240ms ease;
+}
+
+.write-top-switch.on::after {
+  opacity: 0.82;
+}
+
+.write-top-switch:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.write-table-stage { padding: 18px 14px; }
+.write-picker-demo { display: flex; flex-direction: column; gap: 5px; width: 100%; max-width: 410px; }
+.write-picker-demo .write-picker-row {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; min-height: 38px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  font: inherit;
+}
+.write-picker-demo .write-picker-row:hover { background: var(--surface-strong); }
+.write-picker-demo .write-picker-row.selected {
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--line));
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+.write-picker-demo .write-picker-check {
+  display: grid; place-items: center; width: 18px; height: 18px;
+  border: 1px solid var(--line-strong, var(--line)); border-radius: 5px;
+  background: var(--surface); color: #fff;
+}
+.write-picker-demo .write-picker-check.checked { border-color: var(--blue); background: var(--blue); }
+.write-picker-demo .write-picker-check svg { display: block; width: 12px; height: 12px; }
+.write-picker-demo .write-picker-row code { min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.write-picker-ops { display: inline-flex; align-items: center; gap: 4px; }
+.write-op-pill {
+  padding: 1px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+.write-op-pill.insert { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.write-op-pill.update { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--blue); }
+.write-op-pill.delete { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red); }
+.write-picker-demo .write-picker-row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.write-token-stage { padding: 14px 6px; }
+.write-token-demo { display: block; width: 100%; max-width: 410px; }
+.write-token-demo .write-token { display: flex; grid-template-columns: unset; gap: 12px; padding: 0 12px; }
+.write-token-demo .write-token-name { min-height: 24px; }
+@media (max-width: 680px) {
+  .write-switch-stage { padding: 12px; }
+  .write-switch-demo-control { padding: 0 8px; gap: 7px; }
+  .write-switch-name { font-size: 12px; }
+  .write-token-stage { padding: 10px 0; }
+}
+.write-token-demo .write-grants { justify-content: flex-start; gap: 8px; min-height: 36px; margin-left: 0; }
+.write-token-demo .write-grants:hover,
+.write-token-demo .write-grants:has(.write-grant:focus-visible) { gap: 5px; }
+.write-token-demo .write-grant:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.write-token-demo .write-grant-label { font-family: inherit; }
+@media (max-width: 360px) {
+  .write-token-demo .write-grants:hover .write-grant,
+  .write-token-demo .write-grants:has(.write-grant:focus-visible) .write-grant { width: 52px; padding-inline: 5px; }
+  .write-token-demo .write-grants:hover .write-grant-label,
+  .write-token-demo .write-grants:has(.write-grant:focus-visible) .write-grant-label { width: 32px; max-width: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  "write-top-switch, .write-top-switch::before, .write-top-switch::after,
+  .write-top-switch-lever, .write-top-switch-lever i, .write-token-demo .write-grant, .write-token-demo .write-grant::before,
+  .write-token-demo .write-grant-label { transition: none; }
+}
+
+.switch-row > span {
+  color: #536176;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root.dark .field > span,
+:root.dark .switch-row > span {
+  color: #b9c4d6;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.switch-row {
+  align-self: end;
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+}
+
+.switch-label {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.switch-info {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  cursor: help;
+}
+
+.switch-info:hover,
+.switch-info:focus-visible {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.switch[data-state="checked"] {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.switch-thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  transform: translateX(1px);
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 160ms ease;
+}
+
+.switch-thumb[data-state="checked"] {
+  transform: translateX(19px);
+}
+
+.write-token-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.write-token {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.write-token:hover {
+  border-color: color-mix(in srgb, var(--blue) 22%, var(--line));
+  background: color-mix(in srgb, var(--blue) 5%, var(--surface-strong));
+}
+
+.write-token-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.write-token-name svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.write-token-name strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hint that sits opposite the section title. */
+.write-grants {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 40px;
+  margin-left: auto;
+  transition: gap 300ms cubic-bezier(.32, 1.2, .48, 1);
+}
+
+.write-grants:hover,
+.write-grants:has(.write-grant:focus-visible) {
+  gap: 5px;
+}
+
+/* The bead has a translucent body, a lit upper edge and a deeper lower rim.
+   There is deliberately no radial highlight or opaque colour stop. */
+.write-grant {
+  --glass-rgb: 128, 128, 128;
+  --glass-deep-rgb: 88, 88, 88;
+  --glass-edge: rgba(192, 192, 192, .95);
+  --glass-highlight: rgba(255, 255, 255, .52);
+  --glass-reflection: rgba(255, 255, 255, .58);
+  --glass-ink: #626262;
+  --glass-body-top: .68;
+  --glass-body-middle: .42;
+  --glass-body-bottom: .52;
+  /* Neutral stand-in so the expanded chip's colour math always resolves; each
+     operation overrides it while the grant is on. */
+  --grant-solid-rgb: 112, 118, 128;
+  --grant-fill-strength: 0%;
+  --grant-edge-strength: 0%;
+  --grant-fill-hover: 0%;
+  --grant-edge-hover: 0%;
+  --grant-chip-ink: var(--muted);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, var(--glass-highlight) 0%, rgba(255, 255, 255, .10) 42%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, rgba(var(--glass-rgb), var(--glass-body-top)) 0%, rgba(var(--glass-rgb), var(--glass-body-middle)) 48%, rgba(var(--glass-deep-rgb), var(--glass-body-bottom)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .70),
+    inset 0 -1px 2px rgba(var(--glass-deep-rgb), .32),
+    0 1px 2px rgba(28, 38, 52, .12);
+  color: var(--glass-ink);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    width 300ms cubic-bezier(.32, 1.2, .48, 1),
+    height 300ms cubic-bezier(.32, 1.2, .48, 1),
+    padding 300ms cubic-bezier(.32, 1.2, .48, 1),
+    border-radius 300ms cubic-bezier(.32, 1.2, .48, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 180ms ease;
+}
+
+/* A lit grant must read as colour first: the body is more opaque and the two
+   white layers are pulled back so they light the lip without greying the hue. */
+.write-grant.on {
+  --glass-highlight: rgba(255, 255, 255, .30);
+  --glass-reflection: rgba(255, 255, 255, .34);
+  --glass-body-top: .96;
+  --glass-body-middle: .84;
+  --glass-body-bottom: .90;
+  /* Fill and edge strength of the expanded chip, mixed over --surface-strong. */
+  --grant-fill-strength: 11%;
+  --grant-edge-strength: 32%;
+  --grant-fill-hover: 19%;
+  --grant-edge-hover: 50%;
+  --grant-chip-ink: rgb(var(--grant-solid-rgb));
+}
+
+.write-grant.on.insert {
+  --glass-rgb: 47, 207, 110;
+  --glass-deep-rgb: 20, 156, 78;
+  --glass-edge: rgba(122, 226, 165, .95);
+  --glass-ink: #189a52;
+  --grant-solid-rgb: 22, 124, 70;
+}
+
+.write-grant.on.update {
+  --glass-rgb: 61, 139, 255;
+  --glass-deep-rgb: 22, 94, 214;
+  --glass-edge: rgba(128, 176, 252, .95);
+  --glass-ink: #1f6fdb;
+  --grant-solid-rgb: 32, 90, 188;
+}
+
+.write-grant.on.delete {
+  --glass-rgb: 255, 90, 95;
+  --glass-deep-rgb: 214, 40, 48;
+  --glass-edge: rgba(252, 152, 154, .95);
+  --glass-ink: #de3a40;
+  --grant-solid-rgb: 192, 52, 58;
+}
+
+/* A shallow curved reflection along the upper lip, not a spot in the middle.
+   It belongs to the bead only; the expanded button uses a plain surface. */
+.write-grant::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  left: 2px;
+  height: 38%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--glass-reflection), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  transition:
+    top 300ms cubic-bezier(.32, 1.2, .48, 1),
+    right 300ms cubic-bezier(.32, 1.2, .48, 1),
+    left 300ms cubic-bezier(.32, 1.2, .48, 1),
+    height 300ms cubic-bezier(.32, 1.2, .48, 1),
+    border-radius 300ms cubic-bezier(.32, 1.2, .48, 1);
+}
+
+:root.dark .write-grant {
+  --glass-edge: rgba(174, 181, 191, .62);
+  --glass-highlight: rgba(255, 255, 255, .12);
+  --glass-reflection: rgba(255, 255, 255, .18);
+  --glass-ink: #d0d0d0;
+  --glass-body-top: .58;
+  --glass-body-middle: .34;
+  --glass-body-bottom: .48;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    inset 0 -1px 2px rgba(0, 0, 0, .30),
+    0 1px 2px rgba(0, 0, 0, .28);
+}
+
+:root.dark .write-grant.on {
+  --glass-body-top: .94;
+  --glass-body-middle: .82;
+  --glass-body-bottom: .88;
+  /* On a dark surface the low-strength tint needs a lighter base colour to show
+     at all, and the label has to clear the background. */
+  --grant-fill-strength: 20%;
+  --grant-edge-strength: 45%;
+  --grant-fill-hover: 28%;
+  --grant-edge-hover: 62%;
+  --grant-chip-ink: var(--glass-ink);
+}
+
+:root.dark .write-grant.on.insert {
+  --glass-edge: rgba(118, 224, 162, .78);
+  --glass-ink: #a8efc4;
+  --grant-solid-rgb: 118, 216, 158;
+}
+
+:root.dark .write-grant.on.update {
+  --glass-edge: rgba(126, 174, 250, .78);
+  --glass-ink: #9dc4ff;
+  --grant-solid-rgb: 130, 174, 246;
+}
+
+:root.dark .write-grant.on.delete {
+  --glass-edge: rgba(250, 146, 149, .78);
+  --glass-ink: #ffb3b6;
+  --grant-solid-rgb: 242, 154, 158;
+}
+
+/* Every measurement has a numeric endpoint: no auto-sized width, scale trick,
+   overlay, or second button. The eighteen-pixel height increase stays inside
+   the group's existing box, so only the control's silhouette changes. */
+.write-grants:hover .write-grant,
+.write-grants:has(.write-grant:focus-visible) .write-grant {
+  width: 64px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 38, 52, .06);
+}
+
+.write-grants:hover .write-grant::before,
+.write-grants:has(.write-grant:focus-visible) .write-grant::before {
+  display: none;
+}
+
+/* Expanded state, where the label is actually readable, needs a second signal
+   besides hue: a live grant is a filled chip of its own deep tint, a dead one is
+   an empty hairline button. The tint is mixed from the solid (darker) value and
+   kept at low strength on purpose — a large block of the bright dot colour reads
+   cheap, so only the 14px bead is allowed to be that vivid. */
+.write-grants:hover .write-grant.on,
+.write-grants:has(.write-grant:focus-visible) .write-grant.on {
+  border-color: color-mix(in srgb, rgb(var(--grant-solid-rgb)) var(--grant-edge-strength), transparent);
+  background: color-mix(in srgb, rgb(var(--grant-solid-rgb)) var(--grant-fill-strength), var(--surface-strong));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .40),
+    0 1px 2px rgba(28, 38, 52, .06);
+  color: var(--grant-chip-ink);
+}
+
+.write-grants:hover .write-grant:not(.on),
+.write-grants:has(.write-grant:focus-visible) .write-grant:not(.on) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+/* Pointer on the expanded chip itself deepens the tint, so the button still
+   answers the cursor the way the bead did. */
+.write-grants .write-grant.on:hover:not(:disabled) {
+  border-color: color-mix(in srgb, rgb(var(--grant-solid-rgb)) var(--grant-edge-hover), transparent);
+  background: color-mix(in srgb, rgb(var(--grant-solid-rgb)) var(--grant-fill-hover), var(--surface-strong));
+}
+
+.write-grant:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .48),
+    inset 0 -1px 2px rgba(var(--glass-deep-rgb), .30),
+    0 1px 1px rgba(28, 38, 52, .08);
+}
+
+.write-grant:disabled {
+  cursor: not-allowed;
+}
+
+/* At rest the text has no box at all. It is revealed by the same geometric
+   expansion as its parent, with clipping instead of an opacity transition. */
+.write-grant-label {
+  width: 0;
+  max-width: 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    width 300ms cubic-bezier(.32, 1.2, .48, 1),
+    max-width 300ms cubic-bezier(.32, 1.2, .48, 1);
+}
+
+.write-grants:hover .write-grant-label,
+.write-grants:has(.write-grant:focus-visible) .write-grant-label {
+  width: 42px;
+  max-width: 42px;
+}
 
 /* 系统窗口材质（macOS Vibrancy / Windows Mica 意象） */
 .glass-stage {
@@ -1348,13 +2040,6 @@ sup.footnote-mark { font-size: 0.72em; line-height: 0; vertical-align: super; }
 /* ---------- JDBC support ---------- */
 .db-dot.jdbc { background: linear-gradient(135deg, #7c3aed, #0ea5e9); }
 
-.tag-new {
-  display: inline-block; margin-right: 7px; padding: 1.5px 8px; border-radius: 999px;
-  font-size: 10px; font-weight: 750; letter-spacing: 0.1em; line-height: 1.4;
-  color: #fff; background: linear-gradient(135deg, #2563eb, #0ea5e9);
-  vertical-align: 1px;
-}
-
 .jdbc-panel {
   display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
   padding: 38px 42px; margin-bottom: 20px;
@@ -1364,19 +2049,8 @@ sup.footnote-mark { font-size: 0.72em; line-height: 0; vertical-align: super; }
 }
 .jdbc-panel h3 {
   font-size: clamp(22px, 2.6vw, 28px); font-weight: 740; letter-spacing: -0.015em;
-  /* 中文按词断行，避免「连接」等词被拆到两行、版本胶囊孤悬行尾 */
   word-break: keep-all;
 }
-.jdbc-ver {
-  display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 650; vertical-align: 3px; letter-spacing: 0.02em;
-  white-space: nowrap;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.10);
-  border: 1px solid rgba(124, 58, 237, 0.25);
-  white-space: nowrap;
-}
-:root.dark .jdbc-ver { color: #c4b5fd; }
 .jdbc-panel > div > p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
 
 .driver-chips { margin-top: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
