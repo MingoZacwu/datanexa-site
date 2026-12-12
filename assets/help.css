@@ -424,13 +424,6 @@ body.docs-page { background: var(--bg); }
 /* ---------- 05 正文排版 ---------- */
 .docs-main { min-width: 0; }
 
-/* 桌面端：随视口高度给正文底部留白，滚到底时右侧帮助卡与左侧提示卡底部齐平 */
-@media screen and (min-width: 901px) and (min-height: 761px) {
-  .docs-main {
-    padding-bottom: max(4px, calc(100vh - 969px));
-  }
-}
-
 .doc-section {
   position: relative;
   padding: 34px 0 46px;
