@@ -382,7 +382,7 @@
       "footer.tag": "MCP Database Gateway",
       "footer.changelog": "Changelog",
       "footer.friends": "Links & Credits",
-      "footer.copy1": "Copyright © 2026 Zachary Wu All Rights Reserved.",
+      "footer.copy1": "Copyright © 2026–2027 Zachary Wu All Rights Reserved.",
       "footer.copy2": "MySQL, PostgreSQL, SQLite and other names and trademarks belong to their respective owners"
     }
   };
